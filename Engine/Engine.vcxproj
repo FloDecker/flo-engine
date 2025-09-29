@@ -784,19 +784,19 @@
     <ClCompile Include="Source\Util\asset_loader.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Util\BoundingBoxHelper.cpp">
+    <ClCompile Include="Source\Util\bounding_box_helper.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Util\math_util.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Util\RayIntersectionHelper.cpp">
+    <ClCompile Include="Source\Util\ray_intersection_helper.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Util\Remesh.cpp">
+    <ClCompile Include="Source\Util\remesh.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Util\StackedBB.cpp">
+    <ClCompile Include="Source\Util\stacked_bb.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClInclude Include="Source\Content\material.h" />
@@ -909,11 +909,11 @@
     <ClInclude Include="Source\External\imgui\imstb_truetype.h" />
     <ClInclude Include="Source\Util\angle_utils.h" />
     <ClInclude Include="Source\Util\asset_loader.h" />
-    <ClInclude Include="Source\Util\BoundingBoxHelper.h" />
+    <ClInclude Include="Source\Util\bounding_box_helper.h" />
     <ClInclude Include="Source\Util\math_util.h" />
-    <ClInclude Include="Source\Util\RayIntersectionHelper.h" />
-    <ClInclude Include="Source\Util\Remesh.h" />
-    <ClInclude Include="Source\Util\StackedBB.h" />
+    <ClInclude Include="Source\Util\ray_intersection_helper.h" />
+    <ClInclude Include="Source\Util\remesh.h" />
+    <ClInclude Include="Source\Util\stacked_bb.h" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="EngineContent\Arrow.fbx">

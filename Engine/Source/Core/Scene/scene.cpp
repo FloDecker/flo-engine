@@ -3,7 +3,7 @@
 #include <gtx/string_cast.hpp>
 
 #include "handle.h"
-#include "../../Util/BoundingBoxHelper.h"
+#include "../../Util/bounding_box_helper.h"
 #include "Lighting/SkyBox/sky_box.h"
 #include "../PhysicsEngine/physics_engine.h"
 #include "Modifiers/Implementations/Colliders/mesh_collider.h"
@@ -35,7 +35,7 @@ scene::scene(global_context* global_context, const std::string& name)
 
 	for (const auto c : all_collision_channels)
 	{
-		scene_bb[c] = new StackedBB(this);
+		scene_bb[c] = new stacked_bb(this);
 	}
 
 	scene_root_ = new scene_root(global_context, this);
@@ -121,8 +121,8 @@ struct_ray_cast_result scene::ray_cast_in_scene_unoptimized(glm::vec3 origin, gl
 	for (auto collider : get_colliders(collision_channel))
 	{
 		auto bb = collider->get_world_space_bounding_box();
-		if (BoundingBoxHelper::is_in_bounding_box(bb, origin) ||
-			BoundingBoxHelper::ray_axis_aligned_bb_intersection(bb, origin, direction, &temp_result))
+		if (bounding_box_helper::is_in_bounding_box(bb, origin) ||
+			bounding_box_helper::ray_axis_aligned_bb_intersection(bb, origin, direction, &temp_result))
 		{
 			collider->ray_intersection_world_space(origin, direction, max_distance, true, &temp_result);
 			if (temp_result.hit && temp_result.distance_from_origin < min_distance)
@@ -363,7 +363,7 @@ physics_engine* scene::get_physics_engine() const
 	return physics_engine_;
 }
 
-StackedBB* scene::get_bb(collision_channel c) const
+stacked_bb* scene::get_bb(collision_channel c) const
 {
 	return scene_bb.at(c);
 }
@@ -402,7 +402,7 @@ void scene::get_colliders_in_bounding_box(struct_bounding_box* bounding_box, col
 {
 	for (auto element : get_colliders(channel))
 	{
-		if (BoundingBoxHelper::are_overlapping(element->get_world_space_bounding_box(), bounding_box))
+		if (bounding_box_helper::are_overlapping(element->get_world_space_bounding_box(), bounding_box))
 		{
 			result->push_back(element);
 		}

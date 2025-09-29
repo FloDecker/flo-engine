@@ -2,7 +2,7 @@
 #include "../../../../PhysicsEngine/physics_engine.h"
 #include "../../../object_3d.h"
 #include "../../../scene.h"
-#include "../../../../../Util/BoundingBoxHelper.h"
+#include "../../../../../Util/bounding_box_helper.h"
 
 int collider_modifier::MODIFIER_ID = 100;
 
@@ -62,7 +62,7 @@ struct_ray_cast_result* collider_modifier::is_in_proximity(glm::vec3 center_ws, 
 
 glm::vec3 collider_modifier::get_collider_center_ws() const
 {
-	return BoundingBoxHelper::get_center_of_bb(&current_world_space_bounding_box_);
+	return bounding_box_helper::get_center_of_bb(&current_world_space_bounding_box_);
 }
 
 void collider_modifier::calculate_world_space_bounding_box()

@@ -1,35 +1,36 @@
-﻿#include "StackedBB.h"
-#include "BoundingBoxHelper.h"
+﻿#include "stacked_bb.h"
+#include "bounding_box_helper.h"
 #include "../../Core/Scene/Modifiers/Implementations/Colliders/mesh_collider.h"
 #include "../Core/Scene/scene.h"
+#include <chrono>
 
 
-StackedBB::StackedBB(scene* scene, std::vector<collider_modifier*> leafs)
+stacked_bb::stacked_bb(scene* scene, std::vector<collider_modifier*> leafs)
 {
-	leaf_nodes = leafs;
+	leaf_nodes_ = leafs;
 	scene_ = scene;
-	calculateSceneTree();
+	calculate_scene_tree();
 }
 
-StackedBB::StackedBB(scene* scene)
+stacked_bb::stacked_bb(scene* scene)
 
 {
 	scene_ = scene;
-	leaf_nodes = std::vector<collider_modifier*>();
+	leaf_nodes_ = std::vector<collider_modifier*>();
 }
 
-void StackedBB::insert_leaf_node(collider_modifier* leaf)
+void stacked_bb::insert_leaf_node(collider_modifier* leaf)
 {
 	if (contains_leaf_node(leaf))
 	{
 		return;
 	}
-	leaf_nodes.push_back(leaf);
+	leaf_nodes_.push_back(leaf);
 }
 
-bool StackedBB::contains_leaf_node(const collider_modifier* leaf) const
+bool stacked_bb::contains_leaf_node(const collider_modifier* leaf) const
 {
-	for (const auto l : leaf_nodes)
+	for (const auto l : leaf_nodes_)
 	{
 		if (l == leaf)
 		{
@@ -39,60 +40,60 @@ bool StackedBB::contains_leaf_node(const collider_modifier* leaf) const
 	return false;
 }
 
-void StackedBB::recalculate()
+void stacked_bb::recalculate()
 {
 	if (axis_aligned_bb_tree_)
 	{
 		free(axis_aligned_bb_tree_);
 	}
-	calculateSceneTree();
+	calculate_scene_tree();
 }
 
-void StackedBB::calculateSceneTree()
+void stacked_bb::calculate_scene_tree()
 {
-	if (leaf_nodes.empty())return;
+	if (leaf_nodes_.empty())return;
 
 	auto start = std::chrono::system_clock::now();
 
 	//allocate memory for kd tree
 	//leaf_nodes.size() for the leaf nodes and leaf_nodes.size()-1 for the 
-	axis_aligned_bb_tree_ = static_cast<kdTreeElement*>(calloc(leaf_nodes.size() * 2 - 1, sizeof(kdTreeElement)));
+	axis_aligned_bb_tree_ = static_cast<kd_tree_element*>(calloc(leaf_nodes_.size() * 2 - 1, sizeof(kd_tree_element)));
 
 	//vector that holds the positions in axis_aligned_bb_tree_ that the matrix represents e.g at matrix x,y = 4 represents
 	//the bounding box positioned at pos 8 in axis_aligned_bb_tree_ -> matrix_bb_tree_map[4] = 8
 	std::vector<int> matrix_bb_tree_map;
-	matrix_bb_tree_map.resize(leaf_nodes.size());
+	matrix_bb_tree_map.resize(leaf_nodes_.size());
 
 	//insert the objects into the leaf nodes
-	for (unsigned int x = 0; x < leaf_nodes.size(); x++)
+	for (unsigned int x = 0; x < leaf_nodes_.size(); x++)
 	{
-		auto temp = kdTreeElement{
+		auto temp = kd_tree_element{
 			-1,
 			static_cast<int>(x),
-			*leaf_nodes.at(x)->get_world_space_bounding_box()
+			*leaf_nodes_.at(x)->get_world_space_bounding_box()
 		};
 		axis_aligned_bb_tree_[x] = temp;
 		matrix_bb_tree_map[x] = x;
 	}
 
 	struct_bounding_box temp_bb;
-	BoundingBoxHelper::get_combined_bounding_box(&temp_bb, leaf_nodes.at(0)->get_world_space_bounding_box(),
-	                                             leaf_nodes.at(1)->get_world_space_bounding_box());
-	float smallest_box = BoundingBoxHelper::get_max_length_of_bb(&temp_bb);
+	bounding_box_helper::get_combined_bounding_box(&temp_bb, leaf_nodes_.at(0)->get_world_space_bounding_box(),
+	                                             leaf_nodes_.at(1)->get_world_space_bounding_box());
+	float smallest_box = bounding_box_helper::get_max_length_of_bb(&temp_bb);
 	glm::i32vec2 next_merge = {0, 1};
 
 	//calculate distance matrix
 	std::vector<std::vector<float>> distance_matrix;
-	distance_matrix.resize(leaf_nodes.size());
+	distance_matrix.resize(leaf_nodes_.size());
 
-	for (unsigned int x = 0; x < leaf_nodes.size(); x++)
+	for (unsigned int x = 0; x < leaf_nodes_.size(); x++)
 	{
-		distance_matrix[x].resize(leaf_nodes.size());
-		for (unsigned int y = x; y < leaf_nodes.size(); y++)
+		distance_matrix[x].resize(leaf_nodes_.size());
+		for (unsigned int y = x; y < leaf_nodes_.size(); y++)
 		{
-			BoundingBoxHelper::get_combined_bounding_box(&temp_bb, leaf_nodes.at(x)->get_world_space_bounding_box(),
-			                                             leaf_nodes.at(y)->get_world_space_bounding_box());
-			float d = BoundingBoxHelper::get_max_length_of_bb(&temp_bb);
+			bounding_box_helper::get_combined_bounding_box(&temp_bb, leaf_nodes_.at(x)->get_world_space_bounding_box(),
+			                                             leaf_nodes_.at(y)->get_world_space_bounding_box());
+			float d = bounding_box_helper::get_max_length_of_bb(&temp_bb);
 			distance_matrix[x][y] = d;
 			if (d < smallest_box && x != y)
 			{
@@ -104,18 +105,18 @@ void StackedBB::calculateSceneTree()
 
 	//calculate distance matrix
 	//combine the two closest and merge them
-	for (unsigned int i = 0; i < leaf_nodes.size() - 1; i++)
+	for (unsigned int i = 0; i < leaf_nodes_.size() - 1; i++)
 	{
 		int array_pos_of_next_merge_obj_0 = matrix_bb_tree_map[next_merge.x];
 		int array_pos_of_next_merge_obj_1 = matrix_bb_tree_map[next_merge.y];
 		temp_bb = struct_bounding_box{};
-		BoundingBoxHelper::get_combined_bounding_box(
+		bounding_box_helper::get_combined_bounding_box(
 			&temp_bb,
 			&axis_aligned_bb_tree_[array_pos_of_next_merge_obj_0].bb,
 			&axis_aligned_bb_tree_[array_pos_of_next_merge_obj_1].bb);
 
 		//merge the smallest box
-		auto temp = kdTreeElement{
+		auto temp = kd_tree_element{
 			array_pos_of_next_merge_obj_0,
 			array_pos_of_next_merge_obj_1,
 			temp_bb
@@ -130,16 +131,16 @@ void StackedBB::calculateSceneTree()
 		//c->set_position_global(BoundingBoxHelper::get_center_of_bb(&temp_bb));
 		////////////////////TEST END //////////////////////////
 		///
-		glm::vec3 color = {1, static_cast<float>(i) / static_cast<float>(leaf_nodes.size()), 1};
-		scene_->get_debug_tools()->draw_debug_cube(BoundingBoxHelper::get_center_of_bb(&temp_bb), 2, glm::quat(),
-		                                           BoundingBoxHelper::get_scale_of_bb(&temp_bb), color);
+		glm::vec3 color = {1, static_cast<float>(i) / static_cast<float>(leaf_nodes_.size()), 1};
+		scene_->get_debug_tools()->draw_debug_cube(bounding_box_helper::get_center_of_bb(&temp_bb), 2, glm::quat(),
+		                                           bounding_box_helper::get_scale_of_bb(&temp_bb), color);
 
 		//add new bounding box containing both objects into the array
-		axis_aligned_bb_tree_[leaf_nodes.size() + i] = temp;
+		axis_aligned_bb_tree_[leaf_nodes_.size() + i] = temp;
 
 		if (distance_matrix.size() <= 2)
 		{
-			scene_bb_entry_id_ = leaf_nodes.size() + i;
+			scene_bb_entry_id_ = leaf_nodes_.size() + i;
 			break;
 		}
 
@@ -158,30 +159,30 @@ void StackedBB::calculateSceneTree()
 		matrix_bb_tree_map.erase(matrix_bb_tree_map.begin() + larger_position_in_matrix);
 
 		//replace the first element with the newly merged one 
-		matrix_bb_tree_map.at(smaller_position_in_matrix) = leaf_nodes.size() + i;
+		matrix_bb_tree_map.at(smaller_position_in_matrix) = leaf_nodes_.size() + i;
 		//replace vertically 
 		for (int x = 0; x < smaller_position_in_matrix; x++)
 		{
-			BoundingBoxHelper::get_combined_bounding_box(&temp_bb, &axis_aligned_bb_tree_[matrix_bb_tree_map.at(x)].bb,
+			bounding_box_helper::get_combined_bounding_box(&temp_bb, &axis_aligned_bb_tree_[matrix_bb_tree_map.at(x)].bb,
 			                                             &axis_aligned_bb_tree_[matrix_bb_tree_map.at(
 				                                             smaller_position_in_matrix)].bb);
-			float d = BoundingBoxHelper::get_max_length_of_bb(&temp_bb);
+			float d = bounding_box_helper::get_max_length_of_bb(&temp_bb);
 			distance_matrix[x][smaller_position_in_matrix] = d;
 		}
 
 		//replace horizontally 
 		for (int x = smaller_position_in_matrix + 1; x < distance_matrix.size() - 1 - smaller_position_in_matrix; x++)
 		{
-			BoundingBoxHelper::get_combined_bounding_box(
+			bounding_box_helper::get_combined_bounding_box(
 				&temp_bb, &axis_aligned_bb_tree_[matrix_bb_tree_map.at(smaller_position_in_matrix)].bb,
 				&axis_aligned_bb_tree_[matrix_bb_tree_map.at(x)].bb);
-			float d = BoundingBoxHelper::get_max_length_of_bb(&temp_bb);
+			float d = bounding_box_helper::get_max_length_of_bb(&temp_bb);
 			distance_matrix[smaller_position_in_matrix][x] = d;
 		}
 
-		BoundingBoxHelper::get_combined_bounding_box(&temp_bb, &axis_aligned_bb_tree_[matrix_bb_tree_map.at(0)].bb,
+		bounding_box_helper::get_combined_bounding_box(&temp_bb, &axis_aligned_bb_tree_[matrix_bb_tree_map.at(0)].bb,
 		                                             &axis_aligned_bb_tree_[matrix_bb_tree_map.at(1)].bb);
-		smallest_box = BoundingBoxHelper::get_max_length_of_bb(&temp_bb);
+		smallest_box = bounding_box_helper::get_max_length_of_bb(&temp_bb);
 		next_merge = {0, 1};
 
 		//get the smallest distance
@@ -204,18 +205,18 @@ void StackedBB::calculateSceneTree()
 }
 
 
-kdTreeElement* StackedBB::get_scene_bb_entry_element() const
+kd_tree_element* stacked_bb::get_scene_bb_entry_element() const
 {
 	if (scene_bb_entry_id_ == -1) return nullptr;
 	return &axis_aligned_bb_tree_[scene_bb_entry_id_];
 }
 
-kdTreeElement* StackedBB::get_scene_bb_element(unsigned int id) const
+kd_tree_element* stacked_bb::get_scene_bb_element(unsigned int id) const
 {
 	return &axis_aligned_bb_tree_[id];
 }
 
-collider_modifier* StackedBB::get_scene_bb_element_leaf(const kdTreeElement* leaf_node) const
+collider_modifier* stacked_bb::get_scene_bb_element_leaf(const kd_tree_element* leaf_node) const
 {
 	if (!is_bb_element_leaf_node(leaf_node))
 	{
@@ -223,20 +224,20 @@ collider_modifier* StackedBB::get_scene_bb_element_leaf(const kdTreeElement* lea
 		return nullptr;
 	}
 
-	if (leaf_node->child_1 > leaf_nodes.size())
+	if (leaf_node->child_1 > leaf_nodes_.size())
 	{
 		std::cerr << "shouldnt happen\n";
 		return nullptr;
 	}
-	return leaf_nodes.at(leaf_node->child_1);
+	return leaf_nodes_.at(leaf_node->child_1);
 }
 
-bool StackedBB::is_bb_element_leaf_node(const kdTreeElement* leaf_node)
+bool stacked_bb::is_bb_element_leaf_node(const kd_tree_element* leaf_node)
 {
 	return leaf_node->child_0 == -1;
 }
 
-void StackedBB::scene_geometry_proximity_check(const glm::vec3& proximity_center,
+void stacked_bb::scene_geometry_proximity_check(const glm::vec3& proximity_center,
                                                float radius, struct_ray_cast_result* result)
 {
 	result->hit = false;
@@ -251,7 +252,7 @@ void StackedBB::scene_geometry_proximity_check(const glm::vec3& proximity_center
 	std::cerr << "no entry object in stacked BB\n";
 }
 
-void StackedBB::scene_geometry_raycast(const glm::vec3& ray_start, const glm::vec3& ray_direction,
+void stacked_bb::scene_geometry_raycast(const glm::vec3& ray_start, const glm::vec3& ray_direction,
                                        struct_ray_cast_result* result, float ray_length, object_3d* ignore, bool ignore_back_face)
 {
 	auto start = std::chrono::system_clock::now();
@@ -276,11 +277,11 @@ void StackedBB::scene_geometry_raycast(const glm::vec3& ray_start, const glm::ve
 	std::cerr << "no entry object in stacked BB\n";
 }
 
-void StackedBB::recurse_proximity_check_bb_tree(const kdTreeElement* bb_to_check,
+void stacked_bb::recurse_proximity_check_bb_tree(const kd_tree_element* bb_to_check,
                                                 const glm::vec3& proximity_center,
                                                 float radius, struct_ray_cast_result* result)
 {
-	if (!BoundingBoxHelper::is_in_bounding_box(&bb_to_check->bb, proximity_center, radius))
+	if (!bounding_box_helper::is_in_bounding_box(&bb_to_check->bb, proximity_center, radius))
 	{
 		result->hit = false;
 		return;
@@ -298,8 +299,8 @@ void StackedBB::recurse_proximity_check_bb_tree(const kdTreeElement* bb_to_check
 	//not a leaf node -> continue in the closest child
 	auto child_0 = get_scene_bb_element(bb_to_check->child_0);
 	auto child_1 = get_scene_bb_element(bb_to_check->child_1);
-	if (distance(BoundingBoxHelper::get_center_of_bb(&child_0->bb), proximity_center) <
-		distance(BoundingBoxHelper::get_center_of_bb(&child_1->bb), proximity_center))
+	if (distance(bounding_box_helper::get_center_of_bb(&child_0->bb), proximity_center) <
+		distance(bounding_box_helper::get_center_of_bb(&child_1->bb), proximity_center))
 	{
 		//child 1 closer
 		recurse_proximity_check_bb_tree(child_0, proximity_center, radius, result);
@@ -318,11 +319,11 @@ void StackedBB::recurse_proximity_check_bb_tree(const kdTreeElement* bb_to_check
 	}
 }
 
-void StackedBB::recursive_scene_geometry_raycast(const kdTreeElement* bb_to_check, const glm::vec3& ray_start,
+void stacked_bb::recursive_scene_geometry_raycast(const kd_tree_element* bb_to_check, const glm::vec3& ray_start,
                                                  const glm::vec3& ray_direction, struct_ray_cast_result* result, float ray_length, object_3d* ignore, bool ignore_back_face)
 {
-	if (!BoundingBoxHelper::ray_axis_aligned_bb_intersection(&bb_to_check->bb, ray_start, ray_direction, result) &&
-		!BoundingBoxHelper::is_in_bounding_box(&bb_to_check->bb, ray_start))
+	if (!bounding_box_helper::ray_axis_aligned_bb_intersection(&bb_to_check->bb, ray_start, ray_direction, result) &&
+		!bounding_box_helper::is_in_bounding_box(&bb_to_check->bb, ray_start))
 	{
 		result->hit = false;
 		return;

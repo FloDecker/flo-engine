@@ -1,8 +1,8 @@
-﻿#include "RayIntersectionHelper.h"
+﻿#include "ray_intersection_helper.h"
 
 #define in_bounding_box(a, min,max) ((a)<(max)&&(a)>(min))
 
-struct_intersection* RayIntersectionHelper::ray_plane_intersection(glm::vec3 ray_origin,
+struct_intersection* ray_intersection_helper::ray_plane_intersection(glm::vec3 ray_origin,
                                                                    glm::vec3 ray_direction_normalized,
                                                                    glm::vec3 point_on_plane, glm::vec3 plane_normal)
 {
@@ -11,7 +11,7 @@ struct_intersection* RayIntersectionHelper::ray_plane_intersection(glm::vec3 ray
 	return intersection;
 }
 
-void RayIntersectionHelper::ray_plane_intersection(struct_intersection* intersection, glm::vec3 ray_origin,
+void ray_intersection_helper::ray_plane_intersection(struct_intersection* intersection, glm::vec3 ray_origin,
                                                    glm::vec3 ray_direction_normalized, glm::vec3 point_on_plane,
                                                    glm::vec3 plane_normal)
 {
@@ -31,7 +31,7 @@ void RayIntersectionHelper::ray_plane_intersection(struct_intersection* intersec
 
 
 //Ray and bounding box have to be in the same coordainte system
-bool RayIntersectionHelper::ray_bounding_box_intersection(glm::vec3 ray_origin,
+bool ray_intersection_helper::ray_bounding_box_intersection(glm::vec3 ray_origin,
                                                           glm::vec3 ray_direction, struct_bounding_box* bounding_box)
 {
 	bool first_intersection = false;
@@ -97,7 +97,7 @@ bool RayIntersectionHelper::ray_bounding_box_intersection(glm::vec3 ray_origin,
 }
 
 //return vector.w is 1 if the result is clamped to the points and 0 if its in between a and b
-glm::vec4 RayIntersectionHelper::proyect_point_on_line(glm::vec3 a, glm::vec3 b, glm::vec3 p)
+glm::vec4 ray_intersection_helper::proyect_point_on_line(glm::vec3 a, glm::vec3 b, glm::vec3 p)
 {
 	float distance_ab = distance(a, b);
 	glm::vec3 a_b_n = normalize(b - a);
@@ -115,7 +115,7 @@ glm::vec4 RayIntersectionHelper::proyect_point_on_line(glm::vec3 a, glm::vec3 b,
 	return {a + a_b_n * d, 0};
 }
 
-bool RayIntersectionHelper::sphere_triangle_intersection(glm::vec3 a, glm::vec3 b, glm::vec3 c,
+bool ray_intersection_helper::sphere_triangle_intersection(glm::vec3 a, glm::vec3 b, glm::vec3 c,
                                                          glm::vec3 circle_pos, float circle_radius)
 {
 	auto a_b_ = proyect_point_on_line(a, b, circle_pos);
@@ -129,7 +129,7 @@ bool RayIntersectionHelper::sphere_triangle_intersection(glm::vec3 a, glm::vec3 
 		distance(glm::vec3(c_a_), circle_pos) < circle_radius);
 }
 
-void RayIntersectionHelper::get_closest_point_on_triangle(glm::vec3 v_0, glm::vec3 v_1, glm::vec3 v_2,
+void ray_intersection_helper::get_closest_point_on_triangle(glm::vec3 v_0, glm::vec3 v_1, glm::vec3 v_2,
                                                           glm::vec3 circle_pos, struct_ray_cast_result* result)
 {
 	result->hit = false;

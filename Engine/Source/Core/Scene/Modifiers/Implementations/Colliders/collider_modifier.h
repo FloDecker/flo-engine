@@ -4,7 +4,7 @@
 #include "../../../../../Core/CommonDataStructures/collision_channel.h"
 #include "../../../../../Core/CommonDataStructures/struct_intersection.h"
 #include "../../../../../Core/CommonDataStructures/struct_ray_cast_result.h"
-#include "../../../../../Util/RayIntersectionHelper.h"
+#include "../../../../../Util/ray_intersection_helper.h"
 
 class mesh_collider;
 class rigid_body;

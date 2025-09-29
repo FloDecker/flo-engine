@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "collider_modifier.h"
-#include "../../../../../Util/BoundingBoxHelper.h"
+#include "../../../../../Util/bounding_box_helper.h"
 #include "../../../../PhysicsEngine/physics_engine.h"
 struct struct_ray_cast_result;
 

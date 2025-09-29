@@ -3,7 +3,7 @@
 
 #include "../Core/Renderer/Primitives/vertex_array.h"
 
-class Remesh
+class remesh
 {
 	struct remeshed_triangle
 	{

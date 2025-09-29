@@ -8,7 +8,7 @@
 void box_collider::ray_intersection_local_space(glm::vec3 ray_origin_ls, glm::vec3 ray_direction_ls, float ray_length,
                                                 bool ignore_back_face, struct_ray_cast_result* ray_cast_result_out)
 {
-	BoundingBoxHelper::ray_axis_aligned_bb_intersection(&bounding_box, ray_origin_ls, ray_direction_ls,
+	bounding_box_helper::ray_axis_aligned_bb_intersection(&bounding_box, ray_origin_ls, ray_direction_ls,
 	                                                    ray_cast_result_out);
 }
 
@@ -27,7 +27,7 @@ struct_intersection box_collider::check_intersection(collider_modifier* other)
 
 struct_intersection box_collider::check_intersection_with(box_collider* box)
 {
-	struct_intersection c = BoundingBoxHelper::are_intersecting(&this->bounding_box, &box->bounding_box,
+	struct_intersection c = bounding_box_helper::are_intersecting(&this->bounding_box, &box->bounding_box,
 	                                                            this->parent->getGlobalTransform(),
 	                                                            box->parent->getGlobalTransform());
 	if (c.intersected)
@@ -48,7 +48,7 @@ struct_intersection box_collider::check_intersection_with(mesh_collider* mesh)
 
 glm::vec3 box_collider::get_center_of_mass_local()
 {
-	return BoundingBoxHelper::get_center_of_bb(&bounding_box);
+	return bounding_box_helper::get_center_of_bb(&bounding_box);
 }
 
 void box_collider::scatter_points_on_surface(std::vector<vertex>* points, float points_per_square_meter)
@@ -64,7 +64,7 @@ void box_collider::is_in_proximity(glm::vec3 center_ws, float radius, struct_ray
 struct_bounding_box box_collider::calculate_world_space_bounding_box_internal_()
 {
 	struct_bounding_box result;
-	BoundingBoxHelper::transform_local_bb_to_world_space_axis_aligned(&result, &bounding_box,
+	bounding_box_helper::transform_local_bb_to_world_space_axis_aligned(&result, &bounding_box,
 	                                                                  this->parent->getGlobalTransform());
 	return result;
 }

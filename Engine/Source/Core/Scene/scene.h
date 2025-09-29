@@ -7,7 +7,7 @@
 #include "../Editor/global_context.h"
 #include "Lighting/point_light.h"
 #include "Lighting/direct_light.h"
-#include "../../Util/StackedBB.h"
+#include "../../Util/stacked_bb.h"
 #include "../CommonDataStructures/collider_intersection.h"
 #include "../CommonDataStructures/struct_color_range.h"
 #include "../CommonDataStructures/vertex_array_filter.h"
@@ -48,7 +48,7 @@ public:
 	global_context* get_global_context() const;
 	physics_engine* get_physics_engine() const;
 
-	StackedBB* get_bb(collision_channel c) const;
+	stacked_bb* get_bb(collision_channel c) const;
 
 	visual_debug_tools* get_debug_tools() const;
 
@@ -121,7 +121,7 @@ private:
 	std::vector<collider_modifier*> colliders_;
 	SurfelManagerOctree* surfel_manager_;
 
-	std::map<collision_channel, StackedBB*> scene_bb;
+	std::map<collision_channel, stacked_bb*> scene_bb;
 	global_context* global_context_;
 	physics_engine* physics_engine_;
 

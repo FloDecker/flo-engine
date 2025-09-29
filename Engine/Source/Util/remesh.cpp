@@ -1,7 +1,7 @@
-﻿#include "Remesh.h"
+﻿#include "remesh.h"
 
 
-Remesh::remeshed_triangle Remesh::remesh_triangle(glm::vec3 triangles, unsigned int indices[3], unsigned int free_index)
+remesh::remeshed_triangle remesh::remesh_triangle(glm::vec3 triangles, unsigned int indices[3], unsigned int free_index)
 {
 	float distances[3] = {};
 	for (int i = 0; i < 3; i++)
@@ -51,6 +51,6 @@ Remesh::remeshed_triangle Remesh::remesh_triangle(glm::vec3 triangles, unsigned 
 	};
 }
 
-void Remesh::remesh_until_distance(vertex_array* vertex_array, float min_vertex_distance_ws)
+void remesh::remesh_until_distance(vertex_array* vertex_array, float min_vertex_distance_ws)
 {
 }

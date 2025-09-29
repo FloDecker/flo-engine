@@ -1,7 +1,7 @@
 ﻿#include "handle.h"
 
 #include "scene.h"
-#include "../../Util/RayIntersectionHelper.h"
+#include "../../Util/ray_intersection_helper.h"
 #include "../../Core/CommonDataStructures/struct_intersection.h"
 #include "../../Core/CommonDataStructures/struct_ray_cast_result.h"
 #include "../Scene/Modifiers/Implementations/Colliders/collider_modifier.h"
@@ -118,7 +118,7 @@ void handle::editor_move_handle(glm::vec3 camera_pos, glm::vec3 ray_direction)
 	case not_transforming:
 		return;
 	case move_global_x:
-		RayIntersectionHelper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
+		ray_intersection_helper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
 		                                              attached_object_3d_->getWorldPosition(), vec_z);
 		if (intersection.intersected)
 		{
@@ -130,7 +130,7 @@ void handle::editor_move_handle(glm::vec3 camera_pos, glm::vec3 ray_direction)
 		}
 		return;
 	case move_global_y:
-		RayIntersectionHelper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
+		ray_intersection_helper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
 		                                              attached_object_3d_->getWorldPosition(), vec_z);
 		if (intersection.intersected)
 		{
@@ -143,7 +143,7 @@ void handle::editor_move_handle(glm::vec3 camera_pos, glm::vec3 ray_direction)
 		}
 		return;
 	case move_global_z:
-		RayIntersectionHelper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
+		ray_intersection_helper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
 		                                              attached_object_3d_->getWorldPosition(), vec_x);
 		if (intersection.intersected)
 		{

@@ -5,7 +5,7 @@
 
 #include "../../../../../Util/math_util.h"
 #include "../../Content/mesh.h"
-#include "../../Util/BoundingBoxHelper.h"
+#include "../../Util/bounding_box_helper.h"
 
 //TODO : this can be heavily optimized, calculate once in local space and transform with the parent 
 struct_bounding_box mesh_collider::calculate_world_space_bounding_box_internal_()
@@ -20,9 +20,9 @@ struct_bounding_box mesh_collider::calculate_world_space_bounding_box_internal_(
 
 	for (auto vertex_array : vertex_arrays_)
 	{
-		BoundingBoxHelper::get_bounding_box_from_vertex_array(
+		bounding_box_helper::get_bounding_box_from_vertex_array(
 			&temp_bb, vertex_array, parent->getGlobalTransform());
-		BoundingBoxHelper::get_combined_bounding_box(
+		bounding_box_helper::get_combined_bounding_box(
 			&bounding_box,
 			&bounding_box, &temp_bb
 		);
@@ -154,7 +154,7 @@ void mesh_collider::is_in_proximity_vertex_array(glm::vec3 center_ws, float radi
 		vertex v2 = vertex_array->vertices->at(vertex_array->indices->at(i + 2));
 		glm::vec3 face_normal = normalize(v0.normal + v1.normal + v2.normal);
 
-		RayIntersectionHelper::get_closest_point_on_triangle(v0.position, v1.position, v2.position,
+		ray_intersection_helper::get_closest_point_on_triangle(v0.position, v1.position, v2.position,
 		                                                     proximity_center_local, &temp_result);
 
 		temp_result.hit_world_space = get_parent()->transform_vertex_to_world_space(temp_result.hit_local);

@@ -7,7 +7,7 @@
 #include <array>
 
 
-class BoundingBoxHelper
+class bounding_box_helper
 {
 public:
 	//returns the smallest bounding box that contains all vertices

@@ -5,7 +5,7 @@
 
 #include "../scene.h"
 #include "../object_3d.h"
-#include "../../../Util/BoundingBoxHelper.h"
+#include "../../../Util/bounding_box_helper.h"
 
 visual_debug_tools::visual_debug_tools(scene* scene) : scene_(scene)
 {
@@ -41,8 +41,8 @@ void visual_debug_tools::draw_debug_cube(glm::vec3 position, float time, glm::qu
 
 void visual_debug_tools::draw_debug_cube(struct_bounding_box* bb, float time, glm::vec3 color)
 {
-	auto pos = BoundingBoxHelper::get_center_of_bb(bb);
-	auto scale = BoundingBoxHelper::get_scale_of_bb(bb);
+	auto pos = bounding_box_helper::get_center_of_bb(bb);
+	auto scale = bounding_box_helper::get_scale_of_bb(bb);
 	draw_debug_cube(pos, time, glm::quat(), scale, color);
 }
 

@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "scene.h"
 #include "../CommonDataStructures/struct_ray_cast_result.h"
-#include "../../Util/RayIntersectionHelper.h"
+#include "../../Util/ray_intersection_helper.h"
 
 class ray_cast
 {

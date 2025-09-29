@@ -8,7 +8,7 @@
 #include "../Core/Scene/object_3d.h"
 
 
-class RayIntersectionHelper
+class ray_intersection_helper
 {
 public:
 	static struct_intersection* ray_plane_intersection(glm::vec3 ray_origin, glm::vec3 ray_direction,

@@ -8,7 +8,7 @@
 
 #include "../camera_3d.h"
 #include "../scene.h"
-#include "../../../Util/BoundingBoxHelper.h"
+#include "../../../Util/bounding_box_helper.h"
 #include "../../Renderer/Shader/compute_shader.h"
 #include "../Modifiers/Implementations/Colliders/collider_modifier.h"
 #include "../../Renderer/Texture/texture_buffer_object.h"
