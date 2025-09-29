@@ -96,5 +96,5 @@ int primtitive_plane::load_static()
 
 primitive_type primtitive_plane::get_primitive_type()
 {
-	return plane;
+	return primitive_plane;
 }

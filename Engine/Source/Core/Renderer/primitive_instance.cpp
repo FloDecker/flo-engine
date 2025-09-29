@@ -1,29 +1,29 @@
 ﻿#include "primitive_instance.h"
 
 
-#include "../Scene/Object3D.h"
+#include "../Scene/object_3d.h"
 #include "Primitives/primitive.h"
-#include "Shader/ShaderProgram.h"
+#include "Shader/shader_program.h"
 #include "../Scene/Lighting/light.h"
-#include "../Scene/Scene.h"
+#include "../Scene/scene.h"
 
 
-primitive_instance::primitive_instance(Object3D* parent, ::primitive* primitive)
+primitive_instance::primitive_instance(object_3d* parent, ::primitive* primitive)
 {
 	this->primitive = primitive;
 	this->parent_ = parent;
 	this->shaderProgram_ = nullptr;
 }
 
-primitive_instance::primitive_instance(Object3D* parent, ::primitive* primitive,
-                                       ShaderProgram* shaderProgram): primitive_instance(parent, primitive)
+primitive_instance::primitive_instance(object_3d* parent, ::primitive* primitive,
+                                       shader_program* shaderProgram): primitive_instance(parent, primitive)
 {
 	set_shader(shaderProgram);
 }
 
-void primitive_instance::draw(RenderContext* render_context) const
+void primitive_instance::draw(render_context* render_context) const
 {
-	ShaderProgram* p;
+	shader_program* p;
 	if (shaderProgram_ == nullptr || !shaderProgram_->is_compiled())
 	{
 		p = render_context->default_shader;
@@ -40,7 +40,7 @@ void primitive_instance::draw(RenderContext* render_context) const
 	primitive->draw();
 }
 
-void primitive_instance::draw_shadow_pass(RenderContext* render_context) const
+void primitive_instance::draw_shadow_pass(render_context* render_context) const
 {
 	render_context->light_pass_depth_only_shader->use();
 	render_context->light_pass_depth_only_shader->
@@ -52,7 +52,7 @@ void primitive_instance::draw_shadow_pass(RenderContext* render_context) const
 	primitive->draw();
 }
 
-void primitive_instance::draw_custom_pass(RenderContext* render_context, ShaderProgram* shader_program) const
+void primitive_instance::draw_custom_pass(render_context* render_context, shader_program* shader_program) const
 {
 	shader_program->use();
 	shader_program->add_header_uniforms(parent_, render_context);
@@ -64,7 +64,7 @@ bool primitive_instance::has_shader() const
 	return shaderProgram_ != nullptr;
 }
 
-void primitive_instance::set_shader(ShaderProgram* shader_program)
+void primitive_instance::set_shader(shader_program* shader_program)
 {
 	if (shader_program == nullptr)
 	{

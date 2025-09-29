@@ -9,7 +9,7 @@
 
 #define FLOATING_POINT_ACCEPTANCE 0.02
 
-Voxelizer::Voxelizer(Object3D* parent): AbstractVoxelizer(
+Voxelizer::Voxelizer(object_3d* parent): AbstractVoxelizer(
 	parent)
 {
 };
@@ -364,7 +364,7 @@ void Voxelizer::expand_polygon_to_zero_level_set(collider_modifier* collider, un
 	// 	//zero_level_set.push_back(voxel_to_expand_from);
 }
 
-void Voxelizer::calculate_area_filled_by_polygons(Scene* scene_context)
+void Voxelizer::calculate_area_filled_by_polygons(scene* scene_context)
 {
 	//TODO : implement
 	std::cout << "calculate_area_filled_by_polygons is not implemented\n" << std::endl;
@@ -412,7 +412,7 @@ void Voxelizer::calculate_area_filled_by_polygons(Scene* scene_context)
 	//get all objects inside the field
 }
 
-void Voxelizer::calculate_area_filled_recursive(Scene* scene_context, glm::vec3 ws_upper_right,
+void Voxelizer::calculate_area_filled_recursive(scene* scene_context, glm::vec3 ws_upper_right,
                                                 glm::vec3 ws_lower_left, glm::i16vec3 voxel_upper_right,
                                                 glm::i16vec3 voxel_lower_left)
 {
@@ -431,7 +431,7 @@ void Voxelizer::calculate_area_filled_recursive(Scene* scene_context, glm::vec3 
 
 		//float radius = glm::length(glm::vec3(step_size)) * 0.5f;
 		float radius = length(glm::vec3(step_size)) * distance_x * 0.5;
-		ray_cast_result result;
+		struct_ray_cast_result result;
 		scene_->get_bb(VISIBILITY)->scene_geometry_proximity_check(center, radius, &result);
 		if (result.hit)
 		{

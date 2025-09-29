@@ -4,6 +4,6 @@
 class PointLight: public light
 {
 public:
-    PointLight(Object3D *parent);
+    PointLight(object_3d *parent);
 
 };

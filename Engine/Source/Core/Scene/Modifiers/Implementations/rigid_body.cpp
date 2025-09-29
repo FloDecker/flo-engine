@@ -1,9 +1,9 @@
 ﻿#include "rigid_body.h"
-#include "../../Object3D.h"
+#include "../../object_3d.h"
 #include "../../../../Util/math_util.h"
-#include "../../../PhysicsEngine/PhysicsEngine.h"
+#include "../../../PhysicsEngine/physics_engine.h"
 
-rigid_body::rigid_body(Object3D* parent_game_object_3d)
+rigid_body::rigid_body(object_3d* parent_game_object_3d)
 	: physics_object_modifier(parent_game_object_3d)
 {
 	physics_engine_->register_rigid_body(this);
@@ -118,7 +118,7 @@ void rigid_body::apply_force_ws(glm::vec3 direction_ws, glm::vec3 pos_ws, float 
 
 	auto direction_local_space = normalize(parent->transform_vector_to_local_space(direction_ws));
 	auto pos_local_space = parent->transform_position_to_local_space(pos_ws);
-	auto cast_hit = ray_cast_result();
+	auto cast_hit = struct_ray_cast_result();
 	this->collider->ray_intersection_local_space(pos_local_space, direction_local_space, 100000.0, true, &cast_hit);
 	if (!cast_hit.hit)
 	{

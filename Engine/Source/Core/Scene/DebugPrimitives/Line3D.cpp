@@ -3,7 +3,7 @@
 #include <gtc/type_ptr.hpp>
 #include <gtx/dual_quaternion.hpp>
 
-Line3D::Line3D(Object3D* parent, glm::vec3 pos_0, glm::vec3 pos_1): Object3D(
+Line3D::Line3D(object_3d* parent, glm::vec3 pos_0, glm::vec3 pos_1): object_3d(
 	parent)
 {
 	this->pos_0 = pos_0;

@@ -1,9 +1,9 @@
 #include "Mesh3D.h"
 
-#include "../Scene.h"
+#include "../scene.h"
 #include "../Modifiers/Implementations/Colliders/mesh_collider.h"
 
-Mesh3D::Mesh3D(Object3D* parent, Mesh* mesh) : Object3D(parent)
+Mesh3D::Mesh3D(object_3d* parent, ::mesh* mesh) : object_3d(parent)
 {
 	this->mesh_ = mesh;
 	for (int i = 0; i < this->mesh_->vertexArrays.size(); i++)
@@ -18,12 +18,12 @@ Mesh3D::Mesh3D(Object3D* parent, Mesh* mesh) : Object3D(parent)
 	add_modifier(f);
 }
 
-bool Mesh3D::set_material(ShaderProgram* shader_program)
+bool Mesh3D::set_material(shader_program* shader_program)
 {
 	return set_material_at(shader_program, 0);
 }
 
-bool Mesh3D::set_material_at(ShaderProgram* material, unsigned int pos) const
+bool Mesh3D::set_material_at(shader_program* material, unsigned int pos) const
 {
 	if (material == nullptr)
 	{
@@ -56,7 +56,7 @@ int Mesh3D::draw_self_shadow_pass()
 	return 1;
 }
 
-int Mesh3D::draw_self_custom_pass(ShaderProgram* shader_program)
+int Mesh3D::draw_self_custom_pass(shader_program* shader_program)
 {
 	for (auto p : primitives_)
 	{

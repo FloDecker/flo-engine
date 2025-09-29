@@ -3,10 +3,10 @@
 #define GLM_ENABLE_EXPERIMENTAL
 #include <gtx/string_cast.hpp>
 
-#include "../Scene.h"
+#include "../scene.h"
 #include "../DebugPrimitives/Line3D.h"
 
-direct_light::direct_light(Object3D* parent, unsigned int light_map_width, unsigned int light_map_height): light(parent)
+direct_light::direct_light(object_3d* parent, unsigned int light_map_width, unsigned int light_map_height): light(parent)
 {
 	scene_->register_global_light(this);
 	set_light_settings(10, 0.1, 100, 10);

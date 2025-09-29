@@ -6,10 +6,10 @@
 
 
 #include "primitive.h"
-#include "../Shader/AbstractShaderProgram.h"
+#include "../Shader/abstract_shader_program.h"
 #include <glm.hpp>
 #include <vector>
-#include "../../CommonDataStructures/StructVertexArray.h"
+#include "../../CommonDataStructures/struct_vertex_array.h"
 
 
 class vertex_array : public primitive

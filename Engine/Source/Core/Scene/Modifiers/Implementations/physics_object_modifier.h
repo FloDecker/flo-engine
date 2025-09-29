@@ -2,14 +2,14 @@
 #include <glm.hpp>
 
 #include "../modifier.h"
-#include "../../../PhysicsEngine/IntegrationMethods/Integrator.h"
+#include "../../../PhysicsEngine/IntegrationMethods/integrator.h"
 
-class PhysicsEngine;
+class physics_engine;
 
 class physics_object_modifier : public modifier
 {
 public:
-	physics_object_modifier(Object3D* parent_game_object_3d);
+	physics_object_modifier(object_3d* parent_game_object_3d);
 	virtual void calculate_forces();
 	virtual void clear_force();
 	void add_force(glm::vec3 force);
@@ -29,5 +29,5 @@ protected:
 	glm::vec3 force_ = glm::vec3(0, 0, 0);
 	glm::vec3 acceleration_ = glm::vec3(0, 0, 0);
 	glm::vec3 velocity_ = glm::vec3(0, 0, 0);
-	PhysicsEngine* physics_engine_;
+	physics_engine* physics_engine_;
 };

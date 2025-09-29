@@ -4,14 +4,14 @@
 #include <gtx/string_cast.hpp>
 
 #include "../../../../../Util/math_util.h"
-#include "../../Content/Mesh.h"
+#include "../../Content/mesh.h"
 #include "../../Util/BoundingBoxHelper.h"
 
 //TODO : this can be heavily optimized, calculate once in local space and transform with the parent 
-StructBoundingBox mesh_collider::calculate_world_space_bounding_box_internal_()
+struct_bounding_box mesh_collider::calculate_world_space_bounding_box_internal_()
 {
-	StructBoundingBox bounding_box;
-	StructBoundingBox temp_bb;
+	struct_bounding_box bounding_box;
+	struct_bounding_box temp_bb;
 	temp_bb.max = parent->getGlobalTransform() * glm::vec4(vertex_arrays_.at(0)->vertices->at(0).position, 1);
 	temp_bb.min = temp_bb.max;
 
@@ -30,7 +30,7 @@ StructBoundingBox mesh_collider::calculate_world_space_bounding_box_internal_()
 	return bounding_box;
 }
 
-mesh_collider::mesh_collider(Object3D* parent_game_object_3d, Mesh* mesh): collider_modifier(parent_game_object_3d)
+mesh_collider::mesh_collider(object_3d* parent_game_object_3d, ::mesh* mesh): collider_modifier(parent_game_object_3d)
 {
 	for (auto vertex_array : mesh->vertexArrays)
 	{
@@ -39,7 +39,7 @@ mesh_collider::mesh_collider(Object3D* parent_game_object_3d, Mesh* mesh): colli
 }
 
 void mesh_collider::ray_intersection_local_space(glm::vec3 ray_origin_ls, glm::vec3 ray_direction_ls, float ray_length,
-                                                 bool ignore_back_face, ray_cast_result* ray_cast_result_out)
+                                                 bool ignore_back_face, struct_ray_cast_result* ray_cast_result_out)
 {
 	*ray_cast_result_out = {};
 	std::vector<struct_vertex_array*> vertex_arrays_of_geometry = vertex_arrays_;
@@ -122,9 +122,9 @@ struct_intersection mesh_collider::check_intersection_with(box_collider* box)
 	return struct_intersection();
 }
 
-void mesh_collider::is_in_proximity(glm::vec3 center_ws, float radius, ray_cast_result* result)
+void mesh_collider::is_in_proximity(glm::vec3 center_ws, float radius, struct_ray_cast_result* result)
 {
-	ray_cast_result temp_ray_cast_result;
+	struct_ray_cast_result temp_ray_cast_result;
 
 	const std::vector<struct_vertex_array*>* vertex_arrays_of_geometry = &vertex_arrays_;
 	for (unsigned int a = 0; a < vertex_arrays_of_geometry->size(); a++)
@@ -132,18 +132,18 @@ void mesh_collider::is_in_proximity(glm::vec3 center_ws, float radius, ray_cast_
 		is_in_proximity_vertex_array(center_ws, radius, a, &temp_ray_cast_result);
 		if (temp_ray_cast_result.hit && temp_ray_cast_result.distance_from_origin < result->distance_from_origin)
 		{
-			std::memcpy(result, &temp_ray_cast_result, sizeof(ray_cast_result));
+			std::memcpy(result, &temp_ray_cast_result, sizeof(struct_ray_cast_result));
 		}
 	}
 }
 
 void mesh_collider::is_in_proximity_vertex_array(glm::vec3 center_ws, float radius, unsigned int vertex_array_id,
-                                                 ray_cast_result* result) const
+                                                 struct_ray_cast_result* result) const
 {
 	result->hit = false;
 	result->distance_from_origin = std::numeric_limits<float>::max();
 
-	ray_cast_result temp_result;
+	struct_ray_cast_result temp_result;
 	glm::vec3 proximity_center_local = get_parent()->transform_position_to_local_space(center_ws);
 	std::vector<struct_vertex_array*> vertex_arrays_of_geometry = this->vertex_arrays_;
 	struct_vertex_array* vertex_array = vertex_arrays_of_geometry.at(vertex_array_id);

@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "Integrator.h"
+#include "integrator.h"
 
 class euler_integrator : public integrator
 {

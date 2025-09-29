@@ -1,7 +1,7 @@
 ﻿#include "collider_modifier.h"
-#include "../../../../PhysicsEngine/PhysicsEngine.h"
-#include "../../../Object3D.h"
-#include "../../../Scene.h"
+#include "../../../../PhysicsEngine/physics_engine.h"
+#include "../../../object_3d.h"
+#include "../../../scene.h"
 #include "../../../../../Util/BoundingBoxHelper.h"
 
 int collider_modifier::MODIFIER_ID = 100;
@@ -15,7 +15,7 @@ void collider_modifier::draw_gui()
 	}
 }
 
-collider_modifier::collider_modifier(Object3D* parent_game_object_3d, collision_channel default_channel): modifier(
+collider_modifier::collider_modifier(object_3d* parent_game_object_3d, collision_channel default_channel): modifier(
 	parent_game_object_3d)
 {
 	add_collision_channel(default_channel);
@@ -53,9 +53,9 @@ void collider_modifier::on_parent_draw()
 {
 }
 
-ray_cast_result* collider_modifier::is_in_proximity(glm::vec3 center_ws, float radius)
+struct_ray_cast_result* collider_modifier::is_in_proximity(glm::vec3 center_ws, float radius)
 {
-	const auto result = new ray_cast_result();
+	const auto result = new struct_ray_cast_result();
 	is_in_proximity(center_ws, radius, result);
 	return result;
 }
@@ -72,7 +72,7 @@ void collider_modifier::calculate_world_space_bounding_box()
 
 void collider_modifier::ray_intersection_world_space(glm::vec3 ray_origin_ws, glm::vec3 ray_direction_ws,
                                                      float ray_length, bool ignore_back_face,
-                                                     ray_cast_result* ray_cast_result_out)
+                                                     struct_ray_cast_result* ray_cast_result_out)
 {
 	ray_intersection_local_space(parent->transform_position_to_local_space(ray_origin_ws),
 	                             parent->transform_vector_to_local_space(ray_direction_ws), ray_length,
@@ -120,7 +120,7 @@ void collider_modifier::add_collision_channel(collision_channel channel)
 }
 
 
-StructBoundingBox* collider_modifier::get_world_space_bounding_box()
+struct_bounding_box* collider_modifier::get_world_space_bounding_box()
 {
 	if (current_world_space_bounding_box_.max == glm::vec3() && current_world_space_bounding_box_.min == glm::vec3())
 	{

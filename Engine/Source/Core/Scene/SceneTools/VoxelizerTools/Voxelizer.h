@@ -2,10 +2,10 @@
 #include <vector>
 
 #include "AbstractVoxelizer.h"
-#include "../../Object3D.h"
-#include "../../Scene.h"
+#include "../../object_3d.h"
+#include "../../scene.h"
 #include <glm.hpp>
-#include "../../RayCast.h"
+#include "../../ray_cast.h"
 #include "../../../Scene/DebugPrimitives/Cube3D.h"
 
 class Voxelizer : public AbstractVoxelizer
@@ -14,7 +14,7 @@ public:
 	static glm::i16vec3 cubic_expansion_directions[26];
 
 
-	explicit Voxelizer(Object3D* parent);
+	explicit Voxelizer(object_3d* parent);
 	void recalculate() override;
 	void load_into_voxel_texture(texture_3d* texture_3d) override;
 	void load_into_voxel_texture_df(texture_3d* texture_3d);
@@ -50,7 +50,7 @@ private:
 
 	//takes the mesh collider from scene context and extracts the triangles that are contained in the bounding box
 	//for every triangle that meets this condition the expand_polygon_to_zero_level_set is executed for it
-	void calculate_area_filled_by_polygons(Scene* scene_context);
-	void calculate_area_filled_recursive(Scene* scene_context, glm::vec3 ws_upper_right, glm::vec3 ws_lower_left,
+	void calculate_area_filled_by_polygons(scene* scene_context);
+	void calculate_area_filled_recursive(scene* scene_context, glm::vec3 ws_upper_right, glm::vec3 ws_lower_left,
 	                                     glm::i16vec3 voxel_upper_right, glm::i16vec3 voxel_lower_left);
 };

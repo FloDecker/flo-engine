@@ -1,6 +1,6 @@
 ﻿#include "PointLight.h"
 
-PointLight::PointLight(Object3D* parent): light(parent)
+PointLight::PointLight(object_3d* parent): light(parent)
 {
 	add_tag("ENGINE_LIGHT_POINT");
 }

@@ -1,9 +1,9 @@
 ﻿#include "physics_object_modifier.h"
-#include "../../../PhysicsEngine/PhysicsEngine.h"
-#include "../../Object3D.h"
-#include "../../Scene.h"
+#include "../../../PhysicsEngine/physics_engine.h"
+#include "../../object_3d.h"
+#include "../../scene.h"
 
-physics_object_modifier::physics_object_modifier(Object3D* parent_game_object_3d) : modifier(parent_game_object_3d)
+physics_object_modifier::physics_object_modifier(object_3d* parent_game_object_3d) : modifier(parent_game_object_3d)
 {
 	physics_engine_ = parent_game_object_3d->get_scene()->get_physics_engine();
 }

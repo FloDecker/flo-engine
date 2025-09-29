@@ -3,7 +3,7 @@
 
 #include "physics_object_modifier.h"
 #include "../modifier.h"
-#include "../../Content/Mesh.h"
+#include "../../Content/mesh.h"
 
 class collider_modifier;
 
@@ -31,7 +31,7 @@ class rigid_body final : public physics_object_modifier
 	void update_angular_velocity();
 
 public:
-	rigid_body(Object3D* parent_game_object_3d);
+	rigid_body(object_3d* parent_game_object_3d);
 	int get_id() override;
 
 	void step(float delta);

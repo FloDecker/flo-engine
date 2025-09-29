@@ -1,11 +1,11 @@
 ﻿#pragma once
-#include "../../Object3D.h"
-#include "../../Scene.h"
+#include "../../object_3d.h"
+#include "../../scene.h"
 
-class AbstractVoxelizer : public Object3D
+class AbstractVoxelizer : public object_3d
 {
 public:
-	explicit AbstractVoxelizer(Object3D* parent);
+	explicit AbstractVoxelizer(object_3d* parent);
 
 	int voxel_precision; //how many segments are put into a 1x1 units square
 	virtual void recalculate() { std::wcout << "recalculate not implemented\n"; } //recalculate the voxel field
@@ -14,7 +14,7 @@ public:
 		std::wcout << "load_into_voxel_texture not implemented\n";
 	} //load voxel data into 3d texture
 
-	StructBoundingBox* get_as_bounding_box();
+	struct_bounding_box* get_as_bounding_box();
 	//for debug
 	bool show_voxels = true; //TODO:not implemented
 };

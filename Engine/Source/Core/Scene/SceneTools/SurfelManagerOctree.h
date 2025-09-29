@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "../Object3D.h"
-#include "../Scene.h"
+#include "../object_3d.h"
+#include "../scene.h"
 #include "../../Renderer/ssbo.h"
 #include "../../Renderer/ssbo_double_buffer.h"
 
@@ -11,7 +11,7 @@ constexpr int SURFEL_BUCKET_TOTAL_MEMORY = SURFEL_BUCKET_SIZE_ON_GPU * SURFELS_B
 constexpr int SURFEL_OCTREE_SIZE = 100000;
 
 
-class Camera3D;
+class camera_3d;
 
 struct surfel_octree_element
 {
@@ -65,7 +65,7 @@ struct debug_surfel_ubo
 class SurfelManagerOctree
 {
 public:
-	SurfelManagerOctree(Scene* scene);
+	SurfelManagerOctree(scene* scene);
 	void draw_ui();
 
 	//size of octree
@@ -73,7 +73,7 @@ public:
 	
 
 	//initializer method -> surfel framebuffer is created in Engine.cpp before the main loop
-	void register_scene_data(Camera3D* camera, const framebuffer_object* surfel_framebuffer);
+	void register_scene_data(camera_3d* camera, const framebuffer_object* surfel_framebuffer);
 
 	//////////////////////////compute shaders
 	compute_shader* insert_surfel_compute_shader;
@@ -89,8 +89,8 @@ public:
 	void record_state_time(double time, double delta, int state);
 
 private:
-	Scene* scene_;
-	Camera3D* camera_ = nullptr; //camera object used to determine the center of view 
+	scene* scene_;
+	camera_3d* camera_ = nullptr; //camera object used to determine the center of view 
 
 
 	//////////////////////////////////// SSBOs

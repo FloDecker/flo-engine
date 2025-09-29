@@ -2,29 +2,29 @@
 #include <chrono>
 #include <vec3.hpp>
 
-#include "../Core/CommonDataStructures/StructBoundingBox.h"
-#include "../Core/CommonDataStructures/ray_cast_result.h"
+#include "../Core/CommonDataStructures/struct_bounding_box.h"
+#include "../Core/CommonDataStructures/struct_ray_cast_result.h"
 
 //ray trace acceleration structures
 
 //if child_0 = -1 -> child_1 indicates the position of the found collider in the sceneColliders array
 
 
-class Scene;
+class scene;
 class collider_modifier;
 
 struct kdTreeElement
 {
 	int child_0;
 	int child_1;
-	StructBoundingBox bb;
+	struct_bounding_box bb;
 };
 
 class StackedBB
 {
 public:
-	explicit StackedBB(Scene* scene, std::vector<collider_modifier*> leafs);
-	StackedBB(Scene* scene);
+	explicit StackedBB(scene* scene, std::vector<collider_modifier*> leafs);
+	StackedBB(scene* scene);
 
 	void insert_leaf_node(collider_modifier* leaf);
 	bool contains_leaf_node(const collider_modifier* leaf) const;
@@ -39,24 +39,24 @@ public:
 
 	void scene_geometry_proximity_check(
 		const glm::vec3& proximity_center,
-		float radius, ray_cast_result* result
+		float radius, struct_ray_cast_result* result
 	);
 
-	void scene_geometry_raycast(const glm::vec3& ray_start, const glm::vec3& ray_direction, ray_cast_result* result, float ray_length, Object3D* ignore = nullptr, bool
+	void scene_geometry_raycast(const glm::vec3& ray_start, const glm::vec3& ray_direction, struct_ray_cast_result* result, float ray_length, object_3d* ignore = nullptr, bool
 	                            ignore_back_face = true);
 
 private:
 	void calculateSceneTree();
 
-	Scene* scene_;
+	scene* scene_;
 
 	void recurse_proximity_check_bb_tree(
 		const kdTreeElement* bb_to_check, const glm::vec3& proximity_center,
-		float radius, ray_cast_result* result
+		float radius, struct_ray_cast_result* result
 	);
 
 	void recursive_scene_geometry_raycast(const ::kdTreeElement* bb_to_check, const glm::vec3& ray_start,
-	                                      const glm::vec3& ray_direction, ray_cast_result* result, float ray_length, Object3D* ignore, bool ignore_back_face =
+	                                      const glm::vec3& ray_direction, struct_ray_cast_result* result, float ray_length, object_3d* ignore, bool ignore_back_face =
 		                                      true);
 
 

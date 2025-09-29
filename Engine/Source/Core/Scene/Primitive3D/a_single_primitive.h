@@ -1,14 +1,14 @@
 ﻿#pragma once
 #include "i_set_material.h"
-#include "../Object3D.h"
+#include "../object_3d.h"
 #include "../../Renderer/primitive_instance.h"
 
-class a_single_primitive : public Object3D, public i_set_material
+class a_single_primitive : public object_3d, public i_set_material
 {
 public:
-	bool set_material(ShaderProgram* shader_program) override;
+	bool set_material(shader_program* shader_program) override;
 
-	explicit a_single_primitive(Object3D* parent, primitive_instance* primitive): Object3D(parent)
+	explicit a_single_primitive(object_3d* parent, primitive_instance* primitive): object_3d(parent)
 	{
 		primitive_ = primitive;
 	}
@@ -16,7 +16,7 @@ public:
 protected:
 	int drawSelf() override;
 	int draw_self_shadow_pass() override;
-	int draw_self_custom_pass(ShaderProgram* shader_program) override;
+	int draw_self_custom_pass(shader_program* shader_program) override;
 
 private:
 	primitive_instance* primitive_;

@@ -2,7 +2,7 @@
 
 #include "primitive.h"
 #include <GL/glew.h>
-#include "../../CommonDataStructures/StructVertexArray.h"
+#include "../../CommonDataStructures/struct_vertex_array.h"
 
 class primtitive_plane : public primitive
 {

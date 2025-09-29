@@ -16,12 +16,12 @@ public:
 	float color_zenith_range = 1.0;
 
 
-	explicit sky_box_simple_sky_sphere(Object3D* parent)
+	explicit sky_box_simple_sky_sphere(object_3d* parent)
 		: sky_box(parent)
 	{
 		setScale(512);
 		sky_sphere_ = new uv_sphere(32, 16);
-		sky_sphere_shader_ = new ShaderProgram();
+		sky_sphere_shader_ = new shader_program();
 		sky_sphere_shader_->loadFromFile(material_path_sky_sphere_);
 		sky_sphere_shader_->set_shader_header_include(DYNAMIC_AMBIENT_LIGHT, true);
 		sky_sphere_shader_->compileShader();
@@ -35,6 +35,6 @@ public:
 
 protected:
 	uv_sphere* sky_sphere_;
-	ShaderProgram* sky_sphere_shader_;
+	shader_program* sky_sphere_shader_;
 	int drawSelf() override;
 };

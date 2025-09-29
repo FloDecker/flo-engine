@@ -4,5 +4,5 @@
 class plane_3d final : public a_single_primitive
 {
 public:
-	plane_3d(Object3D* parent);
+	plane_3d(object_3d* parent);
 };

@@ -1,6 +1,6 @@
 ﻿#include "light.h"
 
-light::light(Object3D* parent) : Object3D(parent)
+light::light(object_3d* parent) : object_3d(parent)
 {
 }
 

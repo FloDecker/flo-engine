@@ -1,9 +1,9 @@
 ﻿#include "mass_spring_point.h"
-#include "../../../PhysicsEngine/PhysicsEngine.h"
+#include "../../../PhysicsEngine/physics_engine.h"
 
 #include "imgui.h"
 
-mass_spring_point::mass_spring_point(Object3D* parent_game_object_3d):
+mass_spring_point::mass_spring_point(object_3d* parent_game_object_3d):
 	physics_object_modifier(parent_game_object_3d)
 {
 	physics_engine_->register_mass_spring_object(this);

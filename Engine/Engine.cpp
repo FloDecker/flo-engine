@@ -3,31 +3,31 @@
 #include <iostream>
 #include "GL/glew.h"
 #include "GLFW/glfw3.h"
-#include "Source/Core/Renderer/Shader/ShaderProgram.h"
+#include "Source/Core/Renderer/Shader/shader_program.h"
 #include "Source/Core/Renderer/Primitives/vertex_array.h"
-#include "Source/Core/Scene/Object3D.h"
+#include "Source/Core/Scene/object_3d.h"
 #include "Source/Core/Scene/Primitive3D/Mesh3D.h"
-#include "Source/Core/Renderer/RenderContext.h"
+#include "Source/Core/Renderer/render_context.h"
 #include "gtx/string_cast.hpp"
-#include "Source/Core/Editor/GlobalContext.h"
+#include "Source/Core/Editor/global_context.h"
 #include "Source/Core/Renderer/Texture/texture_3d.h"
 #include "Source/Core/Renderer/Texture/texture_2d.h"
-#include "Source/Core/Scene/Camera3D.h"
-#include "Source/Core/Scene/Handle.h"
-#include "Source/Core/Scene/RayCast.h"
-#include "Source/Core/Scene/Scene.h"
+#include "Source/Core/Scene/camera_3d.h"
+#include "Source/Core/Scene/handle.h"
+#include "Source/Core/Scene/ray_cast.h"
+#include "Source/Core/Scene/scene.h"
 #include "Source/Util/AssetLoader.h"
 
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
-#include "Source/Core/GUI/GUIManager.h"
-#include "Source/Core/GUI/gui_performance_metrics.h"
-#include "Source/Core/GUI/gui_scene_tools.h"
-#include "Source/Core/GUI/LogGUI.h"
-#include "Source/Core/GUI/ObjectInfo.h"
-#include "Source/Core/GUI/SceneTree.h"
-#include "Source/Core/PhysicsEngine/PhysicsEngine.h"
+#include "Source/Core/GUI/gui_manager.h"
+#include "Source/Core/GUI/performance_metrics_gui.h"
+#include "Source/Core/GUI/scene_tools_gui.h"
+#include "Source/Core/GUI/log_gui.h"
+#include "Source/Core/GUI/object_info_gui.h"
+#include "Source/Core/GUI/scene_tree_gui.h"
+#include "Source/Core/PhysicsEngine/physics_engine.h"
 #include "Source/Core/Renderer/Primitives/quad_fill_screen.h"
 #include "Source/Core/Renderer/Shader/compute_shader.h"
 #include "Source/Core/Renderer/Texture/texture_buffer_object.h"
@@ -52,7 +52,7 @@ void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 void window_changed_callback(GLFWwindow* window, int width, int height);
 
 //input processing
-void processInput(Camera3D* camera3D, Scene* scene_context, GLFWwindow* window);
+void processInput(camera_3d* camera3D, scene* scene_context, GLFWwindow* window);
 
 
 eventpp::CallbackList<void (glm::ivec2)> change_window_size_dispatcher;
@@ -73,8 +73,8 @@ bool mouseCaptured;
 glm::vec2 mouseLockPos; //to store the mouse position where the cursor is fixed
 
 //TODO: this is temporary when there are multiple viewports this has to be managed dynamically 
-Scene* scene = nullptr;
-GUIManager* guiManager = nullptr;
+::scene* current_scene = nullptr;
+gui_manager* guiManager = nullptr;
 
 //TEST: REMOVE ME
 static rigid_body* rigid_body_mod;
@@ -140,21 +140,21 @@ int main()
 	// --- INITIALIZE ENGINE BACKEND FEATURES --- //
 
 	//Init Global Context
-	auto global_context = GlobalContext();
+	auto global_context = ::global_context();
 
 	//compile default shader
-	auto* default_shader = new ShaderProgram();
+	auto* default_shader = new shader_program();
 	default_shader->loadFromFile("EngineContent/Shader/DefaultShader.glsl");
 	default_shader->compileShader();
 	global_context.default_shader = default_shader;
 
 
-	auto* default_color_shader = new ShaderProgram();
+	auto* default_color_shader = new shader_program();
 	default_color_shader->loadFromFile("EngineContent/Shader/DebugColorChangable.glsl");
 	default_color_shader->compileShader();
 	global_context.default_color_debug_shader = default_color_shader;
 
-	auto light_pass_shader = new ShaderProgram();
+	auto light_pass_shader = new shader_program();
 	light_pass_shader->set_shader_header_include(DEFAULT_HEADERS, false);
 	light_pass_shader->render_method = NONE;
 	light_pass_shader->loadFromFile("EngineContent/Shader/DepthOnlyLightpassShader.glsl");
@@ -170,10 +170,10 @@ int main()
 	//Inti Scene Context
 	//scene root
 	//init scene context
-	scene = new Scene(&global_context, "Test Scene");
+	current_scene = new ::scene(&global_context, "Test Scene");
 	auto scene_cam = new camera(WINDOW_WIDTH, WINDOW_HEIGHT, &change_window_size_dispatcher);
 	//initialize render context
-	auto editorRenderContext = new RenderContext{
+	auto editorRenderContext = new render_context{
 		.camera = scene_cam,
 		.default_shader = default_shader,
 		.light_pass_depth_only_shader = light_pass_shader,
@@ -191,7 +191,7 @@ int main()
 
 	glEnable(GL_DEPTH_TEST);
 	glDepthFunc(GL_LESS);
-	auto editor3DCamera = new Camera3D(scene->get_root(), editorRenderContext);
+	auto editor3DCamera = new camera_3d(current_scene->get_root(), editorRenderContext);
 	editor3DCamera->set_position_global(0,20,60);
 	double renderFrameStart;
 
@@ -250,19 +250,19 @@ int main()
 	//gaussian_gi_shader->compileShader();
 
 
-	auto* worldPosMat = new ShaderProgram();
+	auto* worldPosMat = new shader_program();
 	worldPosMat->loadFromFile("EngineContent/Shader/WorldPosition.glsl");
 	worldPosMat->compileShader();
 	
-	auto* grey_shader = new ShaderProgram();
+	auto* grey_shader = new shader_program();
 	grey_shader->loadFromFile("EngineContent/Shader/BasicGrey.glsl");
 	grey_shader->compileShader();
 
-	auto* green_shader = new ShaderProgram();
+	auto* green_shader = new shader_program();
 	green_shader->loadFromFile("EngineContent/Shader/BasicGreen.glsl");
 	green_shader->compileShader();
 
-	auto* emissive_shader = new ShaderProgram();
+	auto* emissive_shader = new shader_program();
 	emissive_shader->loadFromFile("EngineContent/Shader/BasicEmissive.glsl");
 	emissive_shader->compileShader();
 	
@@ -270,7 +270,7 @@ int main()
 	/////ADD SCENE GEOMETRY:
 
 	
-	auto collision_test_cube_1 = new Mesh3D(scene->get_root(), cube);
+	auto collision_test_cube_1 = new Mesh3D(current_scene->get_root(), cube);
 	collision_test_cube_1->name = "collision_test_cube_1";
 	collision_test_cube_1->set_position_global(0, -3, 0);
 	collision_test_cube_1->add_modifier(new box_collider(collision_test_cube_1));
@@ -280,71 +280,71 @@ int main()
 	rigid_body_test_cube_1->is_fixed = true;
 	collision_test_cube_1->add_modifier(rigid_body_test_cube_1);
 
-	auto collision_test_cube_2 = new Mesh3D(scene->get_root(), cube);
+	auto collision_test_cube_2 = new Mesh3D(current_scene->get_root(), cube);
 	collision_test_cube_2->name = "collision_test_cube_2";
 	collision_test_cube_2->add_modifier(new box_collider(collision_test_cube_2));
 	collision_test_cube_2->add_modifier(new rigid_body(collision_test_cube_2));
 	
 
-	auto sky_sphere = new sky_box_simple_sky_sphere(scene->get_root());
-	//auto sky_sphere = new sky_box_atmospheric_scattering(scene->get_root());
+	auto sky_sphere = new sky_box_simple_sky_sphere(current_scene->get_root());
+	//auto sky_sphere = new sky_box_atmospheric_scattering(current_scene->get_root());
 	
 	//TODO: this call should be automatically called when changing the scene
-	scene->recalculate_from_root();
+	current_scene->recalculate_from_root();
 
 	//ADD DIRECT LIGHT
-	auto direct_scene_light = new direct_light(scene->get_root(), 2048, 2048);
+	auto direct_scene_light = new direct_light(current_scene->get_root(), 2048, 2048);
 	direct_scene_light->setRotationLocalDegrees(-44, -9, 0);
 	direct_scene_light->intensity = 2.5;
 	direct_scene_light->set_light_settings(150,0.01,100,60);
 
 
 	
-	auto emissive_cube = new Mesh3D(scene->get_root(), cube);
+	auto emissive_cube = new Mesh3D(current_scene->get_root(), cube);
 	emissive_cube->name = "emissive_cube";
 	emissive_cube->set_material(emissive_shader);
 
-	auto object_plane = new Mesh3D(scene->get_root(), plane);
+	auto object_plane = new Mesh3D(current_scene->get_root(), plane);
 	object_plane->name = "plane_light";
 	object_plane->set_material(grey_shader);
 	object_plane->set_position_global(0, 3, 0);
 	object_plane->setRotationLocalDegrees(-90, 0, 0);
 	object_plane->setScale(255, 255, 1);
 
-	auto object_house = new Mesh3D(scene->get_root(), me_test_building);
+	auto object_house = new Mesh3D(current_scene->get_root(), me_test_building);
 	object_house->name = "object_house";
 	object_house->set_material(grey_shader);
 	object_house->set_position_global(-40,-2,4);
 	object_house->setRotationLocalDegrees(-90,0,0);
 
-	auto object_landscape = new Mesh3D(scene->get_root(), me_test_landscape);
+	auto object_landscape = new Mesh3D(current_scene->get_root(), me_test_landscape);
 	object_landscape->name = "object_landscape";
 	object_landscape->set_material(green_shader);
 	object_landscape->set_position_global(0,0,0);
 	object_landscape->setRotationLocalDegrees(-90,0,0);
 	object_landscape->setScale(2);
 
-	auto object_brutalist = new Mesh3D(scene->get_root(), me_brutalist);
+	auto object_brutalist = new Mesh3D(current_scene->get_root(), me_brutalist);
 	object_brutalist->name = "object_brutalist";
 	object_brutalist->set_material(grey_shader);
 	object_brutalist->set_position_global(-12,-40,40);
 	object_brutalist->setRotationLocal(0,0,0);
 
-	auto object_city = new Mesh3D(scene->get_root(), me_city);
+	auto object_city = new Mesh3D(current_scene->get_root(), me_city);
 	object_city->name = "object_city";
 	object_city->set_material(grey_shader);
 	object_city->set_position_global(-12,-20,40);
 	object_city->setRotationLocal(-90,0,0);
 
 	
-	auto object_simple_building = new Mesh3D(scene->get_root(), me_simple_building);
+	auto object_simple_building = new Mesh3D(current_scene->get_root(), me_simple_building);
 	object_simple_building->name = "object_simple_building";
 	object_simple_building->set_material(grey_shader);
 	object_simple_building->set_position_global(-90,2,0);
 	object_simple_building->setRotationLocalDegrees(-90,-90,0);
 	object_simple_building->setScale(1.5f);
 	
-	auto object_temple = new Mesh3D(scene->get_root(), me_temple);
+	auto object_temple = new Mesh3D(current_scene->get_root(), me_temple);
 	object_temple->name = "me_temple";
 	object_temple->set_material(grey_shader);
 	object_temple->set_position_global(28,2,6);
@@ -352,7 +352,7 @@ int main()
 	object_temple->setScale(2);
 
 	
-	auto object_sphere = new Mesh3D(scene->get_root(), sphere);
+	auto object_sphere = new Mesh3D(current_scene->get_root(), sphere);
 	object_sphere->name = "sphere";
 	object_sphere->set_material(grey_shader);
 	object_sphere->set_position_global(0,0,0);
@@ -361,12 +361,12 @@ int main()
 
 	//WIDNOWS
 	//INTI GUI MANAGER
-	guiManager = new GUIManager();
-	guiManager->addGUI(new LogGUI(&global_context));
-	guiManager->addGUI(new gui_performance_metrics(global_context.performance_metrics));
-	guiManager->addGUI(new SceneTree(scene));
-	guiManager->addGUI(new ObjectInfo(scene));
-	guiManager->addGUI(new gui_scene_tools(scene));
+	guiManager = new gui_manager();
+	guiManager->addGUI(new log_gui(&global_context));
+	guiManager->addGUI(new performance_metrics_gui(global_context.performance_metrics));
+	guiManager->addGUI(new scene_tree_gui(current_scene));
+	guiManager->addGUI(new object_info_gui(current_scene));
+	guiManager->addGUI(new scene_tools_gui(current_scene));
 	
 	
 	
@@ -430,7 +430,7 @@ int main()
 	surfel_buffer.clear_before_rendering = false;
 	surfel_buffer.add_size_change_listener(&change_window_size_dispatcher);
 	
-	auto surfel_buffer_shader = new ShaderProgram();
+	auto surfel_buffer_shader = new shader_program();
 	surfel_buffer_shader->loadFromFile("EngineContent/Shader/SurfelPass.glsl");
 	surfel_buffer_shader->set_shader_header_include(DEFAULT_HEADERS, false);
 	surfel_buffer_shader->render_method = NONE;
@@ -448,9 +448,9 @@ int main()
 
 
 	editorRenderContext->camera->set_render_target(&g_buffer);
-	scene->init_surfel_manager(editor3DCamera, &surfel_buffer);
+	current_scene->init_surfel_manager(editor3DCamera, &surfel_buffer);
 
-	auto pp_shader = new ShaderProgram();
+	auto pp_shader = new shader_program();
 	pp_shader->loadFromFile("EngineContent/Shader/PostProcessing.glsl");
 	pp_shader->set_shader_header_include(DEFAULT_HEADERS, false);
 	pp_shader->render_method = NONE;
@@ -469,7 +469,7 @@ int main()
 	pp_shader->addTexture(framebuffer_final_light_pass, "light_pass_result");
 
 	
-	auto lighting_pass = new ShaderProgram();
+	auto lighting_pass = new shader_program();
 	lighting_pass->loadFromFile("EngineContent/Shader/PBRLighting.glsl");
 	lighting_pass->set_shader_header_include(DEFAULT_HEADERS, false);
 	lighting_pass->render_method = NONE;
@@ -496,7 +496,7 @@ int main()
 		global_context.performance_metrics->start_measuring(tick_cycle_time);
 
 		glfwPollEvents(); //input events
-		processInput(editor3DCamera, scene, window); //low level input processing
+		processInput(editor3DCamera, current_scene, window); //low level input processing
 
 		//IMGUI
 		if (show_engine_ui)
@@ -520,27 +520,27 @@ int main()
 		//-> suspend physics calculation for this object
 
 		global_context.performance_metrics->start_measuring(physics);
-		if (scene->handle()->is_attached())
+		if (current_scene->handle()->is_attached())
 		{
-			auto modifiers = scene->handle()->attached_object_3d()->get_modifiers_by_id(10);
+			auto modifiers = current_scene->handle()->attached_object_3d()->get_modifiers_by_id(10);
 			for (auto modifier : modifiers)
 			{
 				auto r = dynamic_cast<rigid_body*>(modifier);
 				if (r != nullptr)
 				{
-					glm::vec3 handler_delta = (scene->handle()->getWorldPosition() - scene->handle()->last_pos_) *
+					glm::vec3 handler_delta = (current_scene->handle()->getWorldPosition() - current_scene->handle()->last_pos_) *
 						static_cast<float>(1.0f / editorRenderContext->deltaTime);
 					r->set_velocity(handler_delta);
 					r->set_angular_momentum(glm::vec3());
 					r->skip_next_step = true;
-					scene->handle()->last_pos_ = scene->handle()->getWorldPosition();
+					current_scene->handle()->last_pos_ = current_scene->handle()->getWorldPosition();
 					//printf("handler delta = %s\n",glm::to_string(handler_delta).c_str());
 				}
 			}
 		}
 
 		//run physics step
-		scene->get_physics_engine()->evaluate_physics_step(editorRenderContext->deltaTime);
+		current_scene->get_physics_engine()->evaluate_physics_step(editorRenderContext->deltaTime);
 		
 		global_context.performance_metrics->stop_and_store_measuring(physics);
 
@@ -549,15 +549,15 @@ int main()
 		pp_shader->recompile_if_changed();
 		surfel_buffer_shader->recompile_if_changed();
 		lighting_pass->recompile_if_changed();
-		scene->get_surfel_manager()->compute_shader_approximate_gi->recompile_if_changed();
-		scene->get_surfel_manager()->insert_surfel_compute_shader->recompile_if_changed();
-		scene->get_surfel_manager()->compute_shader_find_least_shaded_pos->recompile_if_changed();
+		current_scene->get_surfel_manager()->compute_shader_approximate_gi->recompile_if_changed();
+		current_scene->get_surfel_manager()->insert_surfel_compute_shader->recompile_if_changed();
+		current_scene->get_surfel_manager()->compute_shader_find_least_shaded_pos->recompile_if_changed();
 
 
 		//////////  LIGHT PASS :
 		///
 		global_context.performance_metrics->start_measuring(pass_direct_light);
-		scene->light_pass(editor3DCamera->get_camera());
+		current_scene->light_pass(editor3DCamera->get_camera());
 		glBindFramebuffer(GL_FRAMEBUFFER, 0);
 		glViewport(0, 0, windowSize.x, windowSize.y);
 		global_context.performance_metrics->stop_and_store_measuring(pass_direct_light);
@@ -570,10 +570,10 @@ int main()
 		editorRenderContext->camera->use();
 
 		//draw debug elements
-		scene->draw_debug_tools(editorRenderContext);
+		current_scene->draw_debug_tools(editorRenderContext);
 		
 		//draw scene elements
-		scene->draw_scene(editorRenderContext);
+		current_scene->draw_scene(editorRenderContext);
 		global_context.performance_metrics->stop_and_store_measuring(pass_main);
 
 
@@ -585,7 +585,7 @@ int main()
 		global_context.performance_metrics->stop_and_store_measuring(pass_surfels);
 
 		global_context.performance_metrics->start_measuring(surfels_tick);
-		scene->get_surfel_manager()->tick(renderFrameStart);
+		current_scene->get_surfel_manager()->tick(renderFrameStart);
 		global_context.performance_metrics->stop_and_store_measuring(surfels_tick);
 
 		//////////  FINAL LIGHT PASS AND POST PROCESSING
@@ -710,7 +710,7 @@ void window_changed_callback(GLFWwindow* window, int width, int height)
 #define CAMERA_ROTATION_SPEED 0.05
 
 //TODO: generalize this especially mouse capture
-void processInput(Camera3D* camera3D, Scene* scene_context, GLFWwindow* window)
+void processInput(camera_3d* camera3D, scene* scene_context, GLFWwindow* window)
 {
 	if (!io->WantCaptureMouse)
 	{
@@ -751,36 +751,36 @@ void processInput(Camera3D* camera3D, Scene* scene_context, GLFWwindow* window)
 
 			if (mouseButtonsReleased[GLFW_MOUSE_BUTTON_LEFT])
 			{
-				if (scene->handle()->is_moving_coord())
+				if (current_scene->handle()->is_moving_coord())
 				{
-					scene->handle()->editor_release_handle();
+					current_scene->handle()->editor_release_handle();
 				}
 				else
 				{
 					//if handle is active check first intersection with handle
-					ray_cast_result a = scene->ray_cast_in_scene_unoptimized(
+					struct_ray_cast_result a = current_scene->ray_cast_in_scene_unoptimized(
 						ray_origin, ray_direction, 100000, VISIBILITY);
 					if (a.hit)
 					{
-						scene->select_object(a.object_3d);
+						current_scene->select_object(a.object_3d);
 					}
 					else
 					{
-						scene->deselect();
+						current_scene->deselect();
 					}
 				}
 			}
 			else if (mouseButtonsPressed[GLFW_MOUSE_BUTTON_LEFT])
 			{
-				if (scene->handle()->is_attached())
+				if (current_scene->handle()->is_attached())
 				{
-					if (scene->handle()->is_moving_coord())
+					if (current_scene->handle()->is_moving_coord())
 					{
-						scene->handle()->editor_move_handle(ray_origin, ray_direction);
+						current_scene->handle()->editor_move_handle(ray_origin, ray_direction);
 					}
 					else
 					{
-						scene->handle()->editor_click_handle(ray_origin, ray_direction);
+						current_scene->handle()->editor_click_handle(ray_origin, ray_direction);
 					}
 				}
 			}
@@ -790,9 +790,9 @@ void processInput(Camera3D* camera3D, Scene* scene_context, GLFWwindow* window)
 			}
 		}
 	}
-	if (keyClicked[GLFW_KEY_F] && scene->has_selected_object())
+	if (keyClicked[GLFW_KEY_F] && current_scene->has_selected_object())
 	{
-		auto pos = scene->get_selected_object()->getWorldPosition() - camera3D->getForwardVector() * 10.0f;
+		auto pos = current_scene->get_selected_object()->getWorldPosition() - camera3D->getForwardVector() * 10.0f;
 		camera3D->set_position_global(pos);
 	}
 

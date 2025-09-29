@@ -3,10 +3,10 @@
 #define GLM_ENABLE_EXPERIMENTAL
 #include <gtx/string_cast.hpp>
 
-#include "../../../Object3D.h"
+#include "../../../object_3d.h"
 
 void box_collider::ray_intersection_local_space(glm::vec3 ray_origin_ls, glm::vec3 ray_direction_ls, float ray_length,
-                                                bool ignore_back_face, ray_cast_result* ray_cast_result_out)
+                                                bool ignore_back_face, struct_ray_cast_result* ray_cast_result_out)
 {
 	BoundingBoxHelper::ray_axis_aligned_bb_intersection(&bounding_box, ray_origin_ls, ray_direction_ls,
 	                                                    ray_cast_result_out);
@@ -56,14 +56,14 @@ void box_collider::scatter_points_on_surface(std::vector<vertex>* points, float 
 }
 
 
-void box_collider::is_in_proximity(glm::vec3 center_ws, float radius, ray_cast_result* result)
+void box_collider::is_in_proximity(glm::vec3 center_ws, float radius, struct_ray_cast_result* result)
 {
 }
 
 
-StructBoundingBox box_collider::calculate_world_space_bounding_box_internal_()
+struct_bounding_box box_collider::calculate_world_space_bounding_box_internal_()
 {
-	StructBoundingBox result;
+	struct_bounding_box result;
 	BoundingBoxHelper::transform_local_bb_to_world_space_axis_aligned(&result, &bounding_box,
 	                                                                  this->parent->getGlobalTransform());
 	return result;

@@ -2,7 +2,7 @@
 
 #include <gtc/type_ptr.hpp>
 
-Cube3D::Cube3D(Object3D* parent) : Object3D(parent)
+Cube3D::Cube3D(object_3d* parent) : object_3d(parent)
 {
 	cube_ = new Cube();
 	cube_->load();

@@ -83,5 +83,5 @@ struct_vertex_array* vertex_array::get_vertex_array()
 
 primitive_type vertex_array::get_primitive_type()
 {
-	return mesh;
+	return primitive_mesh;
 }

@@ -32,7 +32,7 @@ void RayIntersectionHelper::ray_plane_intersection(struct_intersection* intersec
 
 //Ray and bounding box have to be in the same coordainte system
 bool RayIntersectionHelper::ray_bounding_box_intersection(glm::vec3 ray_origin,
-                                                          glm::vec3 ray_direction, StructBoundingBox* bounding_box)
+                                                          glm::vec3 ray_direction, struct_bounding_box* bounding_box)
 {
 	bool first_intersection = false;
 	const auto intersection = new struct_intersection;
@@ -130,7 +130,7 @@ bool RayIntersectionHelper::sphere_triangle_intersection(glm::vec3 a, glm::vec3 
 }
 
 void RayIntersectionHelper::get_closest_point_on_triangle(glm::vec3 v_0, glm::vec3 v_1, glm::vec3 v_2,
-                                                          glm::vec3 circle_pos, ray_cast_result* result)
+                                                          glm::vec3 circle_pos, struct_ray_cast_result* result)
 {
 	result->hit = false;
 	glm::vec3 face_normal = cross(normalize(v_0 - v_1), normalize(v_0 - v_2));

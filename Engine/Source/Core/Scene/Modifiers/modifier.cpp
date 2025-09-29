@@ -1,7 +1,7 @@
 ﻿#include "modifier.h"
-#include "../Object3D.h"
+#include "../object_3d.h"
 
-modifier::modifier(Object3D* parent_game_object_3d)
+modifier::modifier(object_3d* parent_game_object_3d)
 {
 	this->parent = parent_game_object_3d;
 }
@@ -23,7 +23,7 @@ void modifier::on_parent_draw()
 {
 }
 
-Object3D* modifier::get_parent() const
+object_3d* modifier::get_parent() const
 {
 	return this->parent;
 }

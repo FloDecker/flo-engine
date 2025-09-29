@@ -1,10 +1,10 @@
 ﻿#pragma once
-#include "../Object3D.h"
+#include "../object_3d.h"
 
-class light : public Object3D
+class light : public object_3d
 {
 public:
-	light(Object3D* parent);
+	light(object_3d* parent);
 
 	glm::mat4 get_light_space_matrix();
 	float intensity = 1.0f;

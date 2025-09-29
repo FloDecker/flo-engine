@@ -6,14 +6,14 @@
 #include <GLFW/glfw3.h>
 #include <gtx/string_cast.hpp>
 
-#include "../Camera3D.h"
-#include "../Scene.h"
+#include "../camera_3d.h"
+#include "../scene.h"
 #include "../../../Util/BoundingBoxHelper.h"
 #include "../../Renderer/Shader/compute_shader.h"
 #include "../Modifiers/Implementations/Colliders/collider_modifier.h"
 #include "../../Renderer/Texture/texture_buffer_object.h"
 
-SurfelManagerOctree::SurfelManagerOctree(Scene* scene)
+SurfelManagerOctree::SurfelManagerOctree(scene* scene)
 {
 	scene_ = scene;
 
@@ -196,7 +196,7 @@ bool SurfelManagerOctree::update_surfels_in_update_queue(int amount)
 	{
 		auto [level, coordinate] = sample_positons_.back();
 		const glm::uvec3 coordinates = {coordinate[0], coordinate[1], coordinate[2]};
-		auto b = StructBoundingBox();
+		auto b = struct_bounding_box();
 		b.min = get_ws_bucket_lowest_edge_from_octree_index(level, coordinates);
 		b.max = b.min + node_size_at_level(level);
 		if (surfel_parameters_.draw_debug_boxes) scene_->get_debug_tools()->draw_debug_cube(&b);
@@ -331,7 +331,7 @@ void SurfelManagerOctree::clear_history()
 }
 
 
-void SurfelManagerOctree::register_scene_data(Camera3D* camera, const framebuffer_object* surfel_framebuffer)
+void SurfelManagerOctree::register_scene_data(camera_3d* camera, const framebuffer_object* surfel_framebuffer)
 {
 	camera_ = camera;
 	auto t_pos = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(0);

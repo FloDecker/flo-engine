@@ -2,7 +2,7 @@
 #include <GL/glew.h>
 
 #include "primitive.h"
-#include "../../CommonDataStructures/StructVertexArray.h"
+#include "../../CommonDataStructures/struct_vertex_array.h"
 
 
 class Cube : public primitive

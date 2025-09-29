@@ -83,5 +83,5 @@ int uv_sphere::draw()
 
 primitive_type uv_sphere::get_primitive_type()
 {
-	return sphere;
+	return primitive_sphere;
 }

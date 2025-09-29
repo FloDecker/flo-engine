@@ -98,40 +98,40 @@
     <ClCompile Include="Engine.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Content\Mesh.cpp">
+    <ClCompile Include="Source\Content\mesh.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Editor\GlobalContext.cpp">
+    <ClCompile Include="Source\Core\Editor\global_context.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Editor\performance_metrics.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\GUI\GUIBase.cpp">
+    <ClCompile Include="Source\Core\GUI\gui_base.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\GUI\gui_performance_metrics.cpp">
+    <ClCompile Include="Source\Core\GUI\performance_metrics_gui.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\GUI\gui_scene_tools.cpp">
+    <ClCompile Include="Source\Core\GUI\scene_tools_gui.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\GUI\GUIManager.cpp">
+    <ClCompile Include="Source\Core\GUI\gui_manager.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\GUI\LogGUI.cpp">
+    <ClCompile Include="Source\Core\GUI\log_gui.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\GUI\ObjectInfo.cpp">
+    <ClCompile Include="Source\Core\GUI\object_info_gui.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\GUI\SceneTree.cpp">
+    <ClCompile Include="Source\Core\GUI\scene_tree_gui.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\PhysicsEngine\IntegrationMethods\euler_integrator.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\PhysicsEngine\PhysicsEngine.cpp">
+    <ClCompile Include="Source\Core\PhysicsEngine\physics_engine.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Renderer\camera.cpp">
@@ -395,16 +395,16 @@
       <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Default</BasicRuntimeChecks>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Renderer\RenderContext.cpp">
+    <ClCompile Include="Source\Core\Renderer\render_context.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Renderer\Shader\AbstractShaderProgram.cpp">
+    <ClCompile Include="Source\Core\Renderer\Shader\abstract_shader_program.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Renderer\Shader\compute_shader.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Renderer\Shader\ShaderProgram.cpp">
+    <ClCompile Include="Source\Core\Renderer\Shader\shader_program.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Renderer\ssbo.cpp">
@@ -513,7 +513,7 @@
     <ClCompile Include="Source\Core\Renderer\uniform_buffer_object.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\Camera3D.cpp">
+    <ClCompile Include="Source\Core\Scene\camera_3d.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Scene\Collider.cpp">
@@ -528,7 +528,7 @@
     <ClCompile Include="Source\Core\Scene\DebugPrimitives\visual_debug_tools.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\Handle.cpp">
+    <ClCompile Include="Source\Core\Scene\handle.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Scene\Lighting\direct_light.cpp">
@@ -657,13 +657,13 @@
     <ClCompile Include="Source\Core\Scene\Modifiers\modifier.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\Object3D.cpp">
+    <ClCompile Include="Source\Core\Scene\object_3d.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\RayCast.cpp">
+    <ClCompile Include="Source\Core\Scene\ray_cast.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\Scene.cpp">
+    <ClCompile Include="Source\Core\Scene\scene.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Scene\SceneTools\SurfelManagerOctree.cpp">
@@ -802,29 +802,29 @@
     <ClCompile Include="Source\Util\StackedBB.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClInclude Include="Source\Content\Material.h" />
-    <ClInclude Include="Source\Content\Mesh.h" />
+    <ClInclude Include="Source\Content\material.h" />
+    <ClInclude Include="Source\Content\mesh.h" />
     <ClInclude Include="Source\Core\CommonDataStructures\collider_intersection.h" />
     <ClInclude Include="Source\Core\CommonDataStructures\collision_channel.h" />
     <ClInclude Include="Source\Core\CommonDataStructures\surfel_irradiance_information.h" />
-    <ClInclude Include="Source\Core\CommonDataStructures\ray_cast_result.h" />
+    <ClInclude Include="Source\Core\CommonDataStructures\struct_ray_cast_result.h" />
     <ClInclude Include="Source\Core\CommonDataStructures\struct_intersection.h" />
-    <ClInclude Include="Source\Core\CommonDataStructures\StructColorRange.h" />
-    <ClInclude Include="Source\Core\CommonDataStructures\StructMeshTriangleFilter.h" />
-    <ClInclude Include="Source\Core\CommonDataStructures\StructBoundingBox.h" />
-    <ClInclude Include="Source\Core\CommonDataStructures\StructVertexArray.h" />
-    <ClInclude Include="Source\Core\Editor\GlobalContext.h" />
+    <ClInclude Include="Source\Core\CommonDataStructures\struct_color_range.h" />
+    <ClInclude Include="Source\Core\CommonDataStructures\vertex_array_filter.h" />
+    <ClInclude Include="Source\Core\CommonDataStructures\struct_bounding_box.h" />
+    <ClInclude Include="Source\Core\CommonDataStructures\struct_vertex_array.h" />
+    <ClInclude Include="Source\Core\Editor\global_context.h" />
     <ClInclude Include="Source\Core\Editor\performance_metrics.h" />
-    <ClInclude Include="Source\Core\GUI\GUIBase.h" />
-    <ClInclude Include="Source\Core\GUI\gui_performance_metrics.h" />
-    <ClInclude Include="Source\Core\GUI\gui_scene_tools.h" />
-    <ClInclude Include="Source\Core\GUI\GUIManager.h" />
-    <ClInclude Include="Source\Core\GUI\LogGUI.h" />
-    <ClInclude Include="Source\Core\GUI\ObjectInfo.h" />
-    <ClInclude Include="Source\Core\GUI\SceneTree.h" />
+    <ClInclude Include="Source\Core\GUI\gui_base.h" />
+    <ClInclude Include="Source\Core\GUI\performance_metrics_gui.h" />
+    <ClInclude Include="Source\Core\GUI\scene_tools_gui.h" />
+    <ClInclude Include="Source\Core\GUI\gui_manager.h" />
+    <ClInclude Include="Source\Core\GUI\log_gui.h" />
+    <ClInclude Include="Source\Core\GUI\object_info_gui.h" />
+    <ClInclude Include="Source\Core\GUI\scene_tree_gui.h" />
     <ClInclude Include="Source\Core\PhysicsEngine\IntegrationMethods\euler_integrator.h" />
-    <ClInclude Include="Source\Core\PhysicsEngine\IntegrationMethods\Integrator.h" />
-    <ClInclude Include="Source\Core\PhysicsEngine\PhysicsEngine.h" />
+    <ClInclude Include="Source\Core\PhysicsEngine\IntegrationMethods\integrator.h" />
+    <ClInclude Include="Source\Core\PhysicsEngine\physics_engine.h" />
     <ClInclude Include="Source\Core\Renderer\camera.h" />
     <ClInclude Include="Source\Core\Renderer\framebuffer_object.h" />
     <ClInclude Include="Source\Core\Renderer\Primitives\Cube.h" />
@@ -835,11 +835,11 @@
     <ClInclude Include="Source\Core\Renderer\Primitives\uv_sphere.h" />
     <ClInclude Include="Source\Core\Renderer\Primitives\vertex_array.h" />
     <ClInclude Include="Source\Core\Renderer\primitive_instance.h" />
-    <ClInclude Include="Source\Core\Renderer\RenderContext.h" />
-    <ClInclude Include="Source\Core\Renderer\Shader\AbstractShaderProgram.h" />
+    <ClInclude Include="Source\Core\Renderer\render_context.h" />
+    <ClInclude Include="Source\Core\Renderer\Shader\abstract_shader_program.h" />
     <ClInclude Include="Source\Core\Renderer\Shader\compute_shader.h" />
-    <ClInclude Include="Source\Core\Renderer\Shader\ShaderHeaders.h" />
-    <ClInclude Include="Source\Core\Renderer\Shader\ShaderProgram.h" />
+    <ClInclude Include="Source\Core\Renderer\Shader\shader_headers.h" />
+    <ClInclude Include="Source\Core\Renderer\Shader\shader_program.h" />
     <ClInclude Include="Source\Core\Renderer\ssbo.h" />
     <ClInclude Include="Source\Core\Renderer\ssbo_double_buffer.h" />
     <ClInclude Include="Source\Core\Renderer\Texture\tbo\tbo_float.h" />
@@ -849,12 +849,12 @@
     <ClInclude Include="Source\Core\Renderer\Texture\texture_3d.h" />
     <ClInclude Include="Source\Core\Renderer\Texture\texture_buffer_object.h" />
     <ClInclude Include="Source\Core\Renderer\uniform_buffer_object.h" />
-    <ClInclude Include="Source\Core\Scene\Camera3D.h" />
+    <ClInclude Include="Source\Core\Scene\camera_3d.h" />
     <ClInclude Include="Source\Core\Scene\Collider.h" />
     <ClInclude Include="Source\Core\Scene\DebugPrimitives\Cube3D.h" />
     <ClInclude Include="Source\Core\Scene\DebugPrimitives\Line3D.h" />
     <ClInclude Include="Source\Core\Scene\DebugPrimitives\visual_debug_tools.h" />
-    <ClInclude Include="Source\Core\Scene\Handle.h" />
+    <ClInclude Include="Source\Core\Scene\handle.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\direct_light.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\light.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\PointLight.h" />
@@ -868,13 +868,13 @@
     <ClInclude Include="Source\Core\Scene\Modifiers\Implementations\physics_object_modifier.h" />
     <ClInclude Include="Source\Core\Scene\Modifiers\Implementations\rigid_body.h" />
     <ClInclude Include="Source\Core\Scene\Modifiers\modifier.h" />
-    <ClInclude Include="Source\Core\Scene\Object3D.h" />
+    <ClInclude Include="Source\Core\Scene\object_3d.h" />
     <ClInclude Include="Source\Core\Scene\Primitive3D\a_single_primitive.h" />
     <ClInclude Include="Source\Core\Scene\Primitive3D\i_set_material.h" />
     <ClInclude Include="Source\Core\Scene\Primitive3D\Mesh3D.h" />
     <ClInclude Include="Source\Core\Scene\Primitive3D\plane_3d.h" />
-    <ClInclude Include="Source\Core\Scene\RayCast.h" />
-    <ClInclude Include="Source\Core\Scene\Scene.h" />
+    <ClInclude Include="Source\Core\Scene\ray_cast.h" />
+    <ClInclude Include="Source\Core\Scene\scene.h" />
     <ClInclude Include="Source\Core\Scene\SceneTools\SurfelManagerOctree.h" />
     <ClInclude Include="Source\Core\Scene\SceneTools\VoxelizerTools\AbstractVoxelizer.h" />
     <ClInclude Include="Source\Core\Scene\SceneTools\VoxelizerTools\Voxelizer.h" />

@@ -1,9 +1,9 @@
 ﻿#include "plane_3d.h"
 
-#include "../Scene.h"
+#include "../scene.h"
 #include "../Modifiers/Implementations/Colliders/box_collider.h"
 
-plane_3d::plane_3d(Object3D* parent): a_single_primitive(
+plane_3d::plane_3d(object_3d* parent): a_single_primitive(
 	parent, new primitive_instance(this, parent->get_scene()->get_global_context()->global_primitives.plane))
 {
 	this->name = "Plane";

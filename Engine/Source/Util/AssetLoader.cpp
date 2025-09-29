@@ -7,7 +7,7 @@
 #include <iostream>
 
 
-Mesh* loadModel(const char* path)
+::mesh* loadModel(const char* path)
 {
 	auto* importer = new Assimp::Importer();
 	const aiScene* scene = importer->ReadFile(path, aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices);
@@ -16,12 +16,12 @@ Mesh* loadModel(const char* path)
 		std::cout << "ERROR::ASSIMdP::" << importer->GetErrorString() << std::endl;
 		return nullptr;
 	}
-	auto mesh = new Mesh();
+	auto mesh = new ::mesh();
 	processNode(scene->mRootNode, scene, mesh);
 	return mesh;
 }
 
-void processNode(aiNode* node, const aiScene* scene, Mesh* mesh)
+void processNode(aiNode* node, const aiScene* scene, ::mesh* mesh)
 {
 	for (int i = 0; i < node->mNumMeshes; ++i)
 	{
@@ -36,7 +36,7 @@ void processNode(aiNode* node, const aiScene* scene, Mesh* mesh)
 }
 
 //TODO: apparently assimp creates vertices for every face, may have a look into avoiding that
-void processMesh(aiMesh* aimesh, const aiScene* scene, Mesh* mesh)
+void processMesh(aiMesh* aimesh, const aiScene* scene, ::mesh* mesh)
 {
 	auto* vertices = new std::vector<vertex>;
 	vertex vertex{};

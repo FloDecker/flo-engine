@@ -3,19 +3,19 @@
 
 #include "../../../../../Core/CommonDataStructures/collision_channel.h"
 #include "../../../../../Core/CommonDataStructures/struct_intersection.h"
-#include "../../../../../Core/CommonDataStructures/ray_cast_result.h"
+#include "../../../../../Core/CommonDataStructures/struct_ray_cast_result.h"
 #include "../../../../../Util/RayIntersectionHelper.h"
 
 class mesh_collider;
 class rigid_body;
 class box_collider;
-class PhysicsEngine;
+class physics_engine;
 
 class collider_modifier : public modifier
 {
 public:
 	void draw_gui() override;
-	explicit collider_modifier(Object3D* parent_game_object_3d, collision_channel default_channel = VISIBILITY);
+	explicit collider_modifier(object_3d* parent_game_object_3d, collision_channel default_channel = VISIBILITY);
 	rigid_body* associated_rigid_body;
 	int get_id() override;
 	static int MODIFIER_ID;
@@ -29,8 +29,8 @@ public:
 	virtual struct_intersection check_intersection_with(mesh_collider* mesh) = 0;
 	virtual void scatter_points_on_surface(std::vector<vertex>* points, float points_per_square_meter) = 0;
 
-	virtual void is_in_proximity(glm::vec3 center_ws, float radius, ray_cast_result* result) = 0;
-	ray_cast_result* is_in_proximity(glm::vec3 center_ws, float radius);
+	virtual void is_in_proximity(glm::vec3 center_ws, float radius, struct_ray_cast_result* result) = 0;
+	struct_ray_cast_result* is_in_proximity(glm::vec3 center_ws, float radius);
 
 	virtual glm::vec3 get_center_of_mass_local() = 0;
 
@@ -41,11 +41,11 @@ public:
 
 	void ray_intersection_world_space(glm::vec3 ray_origin_ws, glm::vec3 ray_direction_ws, float ray_length,
 	                                  bool ignore_back_face,
-	                                  ray_cast_result* ray_cast_result_out);
+	                                  struct_ray_cast_result* ray_cast_result_out);
 
 	virtual void ray_intersection_local_space(glm::vec3 ray_origin_ls, glm::vec3 ray_direction_ls, float ray_length,
 	                                          bool ignore_back_face,
-	                                          ray_cast_result* ray_cast_result_out) = 0;
+	                                          struct_ray_cast_result* ray_cast_result_out) = 0;
 
 	rigid_body* get_associated_rigid_body() const;
 
@@ -55,10 +55,10 @@ public:
 	bool remove_collision_channel(collision_channel channel);
 	void add_collision_channel(collision_channel channel);
 
-	StructBoundingBox* get_world_space_bounding_box();
+	struct_bounding_box* get_world_space_bounding_box();
 
 protected:
-	virtual StructBoundingBox calculate_world_space_bounding_box_internal_() = 0;
-	StructBoundingBox current_world_space_bounding_box_;
+	virtual struct_bounding_box calculate_world_space_bounding_box_internal_() = 0;
+	struct_bounding_box current_world_space_bounding_box_;
 	std::set<collision_channel> collision_channels_;
 };

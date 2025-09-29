@@ -3,13 +3,13 @@
 #include "Line3D.h"
 #include "Cube3D.h"
 
-#include "../Scene.h"
-#include "../Object3D.h"
+#include "../scene.h"
+#include "../object_3d.h"
 #include "../../../Util/BoundingBoxHelper.h"
 
-visual_debug_tools::visual_debug_tools(Scene* scene) : scene_(scene)
+visual_debug_tools::visual_debug_tools(scene* scene) : scene_(scene)
 {
-	debug_objects_root_ = new Object3D(scene_->get_root());
+	debug_objects_root_ = new object_3d(scene_->get_root());
 	debug_objects_root_->name = ".EngineInternal_DebugRoot";
 
 	//setup line
@@ -39,7 +39,7 @@ void visual_debug_tools::draw_debug_cube(glm::vec3 position, float time, glm::qu
 	debug_cubes_.push_back({.pos = position, .rot = rot, .scale = scale, .color = color, .ttl = time});
 }
 
-void visual_debug_tools::draw_debug_cube(StructBoundingBox* bb, float time, glm::vec3 color)
+void visual_debug_tools::draw_debug_cube(struct_bounding_box* bb, float time, glm::vec3 color)
 {
 	auto pos = BoundingBoxHelper::get_center_of_bb(bb);
 	auto scale = BoundingBoxHelper::get_scale_of_bb(bb);

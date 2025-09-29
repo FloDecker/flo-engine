@@ -1,17 +1,17 @@
 ﻿#include "StackedBB.h"
 #include "BoundingBoxHelper.h"
 #include "../../Core/Scene/Modifiers/Implementations/Colliders/mesh_collider.h"
-#include "../Core/Scene/Scene.h"
+#include "../Core/Scene/scene.h"
 
 
-StackedBB::StackedBB(Scene* scene, std::vector<collider_modifier*> leafs)
+StackedBB::StackedBB(scene* scene, std::vector<collider_modifier*> leafs)
 {
 	leaf_nodes = leafs;
 	scene_ = scene;
 	calculateSceneTree();
 }
 
-StackedBB::StackedBB(Scene* scene)
+StackedBB::StackedBB(scene* scene)
 
 {
 	scene_ = scene;
@@ -75,7 +75,7 @@ void StackedBB::calculateSceneTree()
 		matrix_bb_tree_map[x] = x;
 	}
 
-	StructBoundingBox temp_bb;
+	struct_bounding_box temp_bb;
 	BoundingBoxHelper::get_combined_bounding_box(&temp_bb, leaf_nodes.at(0)->get_world_space_bounding_box(),
 	                                             leaf_nodes.at(1)->get_world_space_bounding_box());
 	float smallest_box = BoundingBoxHelper::get_max_length_of_bb(&temp_bb);
@@ -108,7 +108,7 @@ void StackedBB::calculateSceneTree()
 	{
 		int array_pos_of_next_merge_obj_0 = matrix_bb_tree_map[next_merge.x];
 		int array_pos_of_next_merge_obj_1 = matrix_bb_tree_map[next_merge.y];
-		temp_bb = StructBoundingBox{};
+		temp_bb = struct_bounding_box{};
 		BoundingBoxHelper::get_combined_bounding_box(
 			&temp_bb,
 			&axis_aligned_bb_tree_[array_pos_of_next_merge_obj_0].bb,
@@ -237,7 +237,7 @@ bool StackedBB::is_bb_element_leaf_node(const kdTreeElement* leaf_node)
 }
 
 void StackedBB::scene_geometry_proximity_check(const glm::vec3& proximity_center,
-                                               float radius, ray_cast_result* result)
+                                               float radius, struct_ray_cast_result* result)
 {
 	result->hit = false;
 	result->distance_from_origin = std::numeric_limits<float>::max();
@@ -252,7 +252,7 @@ void StackedBB::scene_geometry_proximity_check(const glm::vec3& proximity_center
 }
 
 void StackedBB::scene_geometry_raycast(const glm::vec3& ray_start, const glm::vec3& ray_direction,
-                                       ray_cast_result* result, float ray_length, Object3D* ignore, bool ignore_back_face)
+                                       struct_ray_cast_result* result, float ray_length, object_3d* ignore, bool ignore_back_face)
 {
 	auto start = std::chrono::system_clock::now();
 
@@ -278,7 +278,7 @@ void StackedBB::scene_geometry_raycast(const glm::vec3& ray_start, const glm::ve
 
 void StackedBB::recurse_proximity_check_bb_tree(const kdTreeElement* bb_to_check,
                                                 const glm::vec3& proximity_center,
-                                                float radius, ray_cast_result* result)
+                                                float radius, struct_ray_cast_result* result)
 {
 	if (!BoundingBoxHelper::is_in_bounding_box(&bb_to_check->bb, proximity_center, radius))
 	{
@@ -319,7 +319,7 @@ void StackedBB::recurse_proximity_check_bb_tree(const kdTreeElement* bb_to_check
 }
 
 void StackedBB::recursive_scene_geometry_raycast(const kdTreeElement* bb_to_check, const glm::vec3& ray_start,
-                                                 const glm::vec3& ray_direction, ray_cast_result* result, float ray_length, Object3D* ignore, bool ignore_back_face)
+                                                 const glm::vec3& ray_direction, struct_ray_cast_result* result, float ray_length, object_3d* ignore, bool ignore_back_face)
 {
 	if (!BoundingBoxHelper::ray_axis_aligned_bb_intersection(&bb_to_check->bb, ray_start, ray_direction, result) &&
 		!BoundingBoxHelper::is_in_bounding_box(&bb_to_check->bb, ray_start))
@@ -346,8 +346,8 @@ void StackedBB::recursive_scene_geometry_raycast(const kdTreeElement* bb_to_chec
 		return;
 	}
 
-	auto r_0 = ray_cast_result();
-	auto r_1 = ray_cast_result();
+	auto r_0 = struct_ray_cast_result();
+	auto r_1 = struct_ray_cast_result();
 	
 	auto child_0 = get_scene_bb_element(bb_to_check->child_0);
 	auto child_1 = get_scene_bb_element(bb_to_check->child_1);

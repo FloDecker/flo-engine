@@ -1,11 +1,11 @@
 ﻿#pragma once
-#include "../Object3D.h"
+#include "../object_3d.h"
 #include "../../Renderer/Primitives/Line.h"
 
-class Line3D : public Object3D
+class Line3D : public object_3d
 {
 public:
-	explicit Line3D(Object3D* parent, glm::vec3 pos_0, glm::vec3 pos_1);
+	explicit Line3D(object_3d* parent, glm::vec3 pos_0, glm::vec3 pos_1);
 	int drawSelf() override;
 	glm::vec3 pos_0;
 	glm::vec3 pos_1;

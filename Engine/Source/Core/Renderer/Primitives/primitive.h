@@ -2,12 +2,12 @@
 
 enum primitive_type
 {
-	undefined,
-	mesh,
-	sphere,
-	plane,
-	box,
-	line
+	primitive_undefined,
+	primitive_mesh,
+	primitive_sphere,
+	primitive_plane,
+	primitive_box,
+	primitive_line
 };
 
 class primitive
@@ -17,7 +17,7 @@ class primitive
 	void run_mesh_calculations();
 
 public:
-	virtual primitive_type get_primitive_type() { return undefined; }
+	virtual primitive_type get_primitive_type() { return primitive_undefined; }
 	virtual int load() = 0;
 	virtual int draw() = 0;
 

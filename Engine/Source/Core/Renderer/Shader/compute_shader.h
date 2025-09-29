@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include "AbstractShaderProgram.h"
+#include "abstract_shader_program.h"
 
-class compute_shader: public AbstractShaderProgram
+class compute_shader: public abstract_shader_program
 {
 public:
 	void loadFromFile(std::string pathOfMaterial) override;

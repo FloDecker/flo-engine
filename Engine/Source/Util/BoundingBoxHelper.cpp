@@ -3,10 +3,10 @@
 #define GLM_ENABLE_EXPERIMENTAL
 #include <gtx/string_cast.hpp>
 
-#include "../Core/Scene/Object3D.h"
+#include "../Core/Scene/object_3d.h"
 //#include "../Core/CommonDataStructures/ray_cast_result.h"
 
-void BoundingBoxHelper::get_bounding_box_from_vertex_array(StructBoundingBox* bb, struct_vertex_array* vertex_array,
+void BoundingBoxHelper::get_bounding_box_from_vertex_array(struct_bounding_box* bb, struct_vertex_array* vertex_array,
                                                            glm::mat4x4 transformation_matrix)
 {
 	bb->min = transformation_matrix * glm::vec4(vertex_array->vertices->at(0).position, 1);
@@ -24,7 +24,7 @@ void BoundingBoxHelper::get_bounding_box_from_vertex_array(StructBoundingBox* bb
 	}
 }
 
-std::vector<glm::vec3> BoundingBoxHelper::get_edges_of_bounding_box(StructBoundingBox* bb,
+std::vector<glm::vec3> BoundingBoxHelper::get_edges_of_bounding_box(struct_bounding_box* bb,
                                                                     const glm::mat4x4& transformation_matrix =
 	                                                                    glm::mat4x4())
 {
@@ -52,7 +52,7 @@ std::vector<glm::vec3> BoundingBoxHelper::get_edges_of_bounding_box(StructBoundi
 	return result;
 }
 
-void BoundingBoxHelper::get_bounding_box_containing_points(StructBoundingBox* bb, const std::vector<glm::vec3>* points)
+void BoundingBoxHelper::get_bounding_box_containing_points(struct_bounding_box* bb, const std::vector<glm::vec3>* points)
 {
 	bb->min = points->at(0);
 	bb->max = bb->min;
@@ -68,16 +68,16 @@ void BoundingBoxHelper::get_bounding_box_containing_points(StructBoundingBox* bb
 	}
 }
 
-void BoundingBoxHelper::transform_local_bb_to_world_space_axis_aligned(StructBoundingBox* world_space_result,
-                                                                       StructBoundingBox* local_bb,
+void BoundingBoxHelper::transform_local_bb_to_world_space_axis_aligned(struct_bounding_box* world_space_result,
+                                                                       struct_bounding_box* local_bb,
                                                                        const glm::mat4x4& transformation_matrix)
 {
 	const auto p = get_edges_of_bounding_box(local_bb, transformation_matrix);
 	get_bounding_box_containing_points(world_space_result, &p);
 }
 
-void BoundingBoxHelper::get_combined_bounding_box(StructBoundingBox* resulting_box, const StructBoundingBox* box_a,
-                                                  const StructBoundingBox* box_b)
+void BoundingBoxHelper::get_combined_bounding_box(struct_bounding_box* resulting_box, const struct_bounding_box* box_a,
+                                                  const struct_bounding_box* box_b)
 {
 	resulting_box->max.x = std::max(box_b->max.x, box_a->max.x);
 	resulting_box->max.y = std::max(box_b->max.y, box_a->max.y);
@@ -88,13 +88,13 @@ void BoundingBoxHelper::get_combined_bounding_box(StructBoundingBox* resulting_b
 }
 
 void BoundingBoxHelper::bounding_box_to_sphere(StructBoundingSphere* result_sphere,
-                                               const StructBoundingBox* bounding_box)
+                                               const struct_bounding_box* bounding_box)
 {
 	result_sphere->radius = distance(bounding_box->max, bounding_box->min);
 	result_sphere->center = (bounding_box->max + bounding_box->min) * 0.5f;
 }
 
-bool BoundingBoxHelper::are_overlapping(StructBoundingBox* a, StructBoundingBox* b)
+bool BoundingBoxHelper::are_overlapping(struct_bounding_box* a, struct_bounding_box* b)
 {
 	//check x
 	if (a->max.x < b->min.x || b->max.x < a->min.x)
@@ -115,7 +115,7 @@ bool BoundingBoxHelper::are_overlapping(StructBoundingBox* a, StructBoundingBox*
 	return true;
 }
 
-bool BoundingBoxHelper::are_overlapping(StructBoundingBox* a, StructBoundingSphere* b)
+bool BoundingBoxHelper::are_overlapping(struct_bounding_box* a, StructBoundingSphere* b)
 {
 	float sqDist = sq_dist_point_aabb( b->center, a );
 
@@ -124,7 +124,7 @@ bool BoundingBoxHelper::are_overlapping(StructBoundingBox* a, StructBoundingSphe
 	return sqDist <= b->radius * b->radius;
 }
 
-bool BoundingBoxHelper::is_in_bounding_box(const StructBoundingBox* bounding_box, const glm::vec3& p,
+bool BoundingBoxHelper::is_in_bounding_box(const struct_bounding_box* bounding_box, const glm::vec3& p,
                                            const float uniform_scale_addition)
 {
 	return (
@@ -137,7 +137,7 @@ bool BoundingBoxHelper::is_in_bounding_box(const StructBoundingBox* bounding_box
 	);
 }
 
-bool BoundingBoxHelper::intersects_polygon(const StructBoundingBox* bounding_box, const glm::vec3& v_0,
+bool BoundingBoxHelper::intersects_polygon(const struct_bounding_box* bounding_box, const glm::vec3& v_0,
                                            const glm::vec3& v_1,
                                            const glm::vec3& v_2)
 {
@@ -150,14 +150,14 @@ bool BoundingBoxHelper::intersects_polygon(const StructBoundingBox* bounding_box
 	return triBoxOverlap(c, h, v);
 }
 
-void BoundingBoxHelper::remove_vertices_not_contained(const StructBoundingBox* bounding_box,
+void BoundingBoxHelper::remove_vertices_not_contained(const struct_bounding_box* bounding_box,
                                                       std::vector<glm::vec3>* vertices)
 {
 	auto condition = [bounding_box](glm::vec3 x) { return !is_in_bounding_box(bounding_box, x); };
 	std::erase_if(*vertices, condition);
 }
 
-std::array<glm::vec3, 8> BoundingBoxHelper::get_vertices(const StructBoundingBox* bounding_box,
+std::array<glm::vec3, 8> BoundingBoxHelper::get_vertices(const struct_bounding_box* bounding_box,
                                                          const glm::mat4& transform_a)
 {
 	return {
@@ -172,7 +172,7 @@ std::array<glm::vec3, 8> BoundingBoxHelper::get_vertices(const StructBoundingBox
 	};
 }
 
-float BoundingBoxHelper::sq_dist_point_aabb(glm::vec3 p, StructBoundingBox* b)
+float BoundingBoxHelper::sq_dist_point_aabb(glm::vec3 p, struct_bounding_box* b)
 {
 	float sqDist = 0.0f;
 	for( int i = 0; i < 3; i++ ){
@@ -186,29 +186,29 @@ float BoundingBoxHelper::sq_dist_point_aabb(glm::vec3 p, StructBoundingBox* b)
 
 
 
-glm::vec3 BoundingBoxHelper::get_center_of_bb(const StructBoundingBox* bounding_box)
+glm::vec3 BoundingBoxHelper::get_center_of_bb(const struct_bounding_box* bounding_box)
 {
 	return (bounding_box->max + bounding_box->min) * 0.5f;
 }
 
-glm::vec3 BoundingBoxHelper::get_scale_of_bb(const StructBoundingBox* bounding_box)
+glm::vec3 BoundingBoxHelper::get_scale_of_bb(const struct_bounding_box* bounding_box)
 {
 	return bounding_box->max - bounding_box->min;
 }
 
-glm::vec3 BoundingBoxHelper::get_half_sizes_of_bb(const StructBoundingBox* bounding_box)
+glm::vec3 BoundingBoxHelper::get_half_sizes_of_bb(const struct_bounding_box* bounding_box)
 {
 	return get_scale_of_bb(bounding_box) * 0.5f;
 }
 
-float BoundingBoxHelper::get_max_length_of_bb(const StructBoundingBox* bounding_box)
+float BoundingBoxHelper::get_max_length_of_bb(const struct_bounding_box* bounding_box)
 {
 	return length(get_scale_of_bb(bounding_box));
 }
 
-bool BoundingBoxHelper::ray_axis_aligned_bb_intersection(const StructBoundingBox* bb,
+bool BoundingBoxHelper::ray_axis_aligned_bb_intersection(const struct_bounding_box* bb,
                                                          glm::vec3 ray_origin_ws, glm::vec3 ray_direction_ws,
-                                                         ray_cast_result* intersection)
+                                                         struct_ray_cast_result* intersection)
 {
 
 	
@@ -541,8 +541,8 @@ float BoundingBoxHelper::penetration_depth(glm::vec3 axis_to_check, glm::vec3 ha
 	return (proj_a + proj_b) - dist;
 }
 
-struct_intersection BoundingBoxHelper::are_intersecting(const StructBoundingBox* bounding_box_a,
-                                                        const StructBoundingBox* bounding_box_b,
+struct_intersection BoundingBoxHelper::are_intersecting(const struct_bounding_box* bounding_box_a,
+                                                        const struct_bounding_box* bounding_box_b,
                                                         const glm::mat4& transform_a, const glm::mat4& transform_b)
 {
 	struct_intersection return_struct;
