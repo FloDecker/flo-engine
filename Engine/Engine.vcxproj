@@ -516,13 +516,10 @@
     <ClCompile Include="Source\Core\Scene\camera_3d.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\Collider.cpp">
+    <ClCompile Include="Source\Core\Scene\DebugPrimitives\cube_3d.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\DebugPrimitives\Cube3D.cpp">
-      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
-    </ClCompile>
-    <ClCompile Include="Source\Core\Scene\DebugPrimitives\Line3D.cpp">
+    <ClCompile Include="Source\Core\Scene\DebugPrimitives\line_3d.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Scene\DebugPrimitives\visual_debug_tools.cpp">
@@ -537,7 +534,7 @@
     <ClCompile Include="Source\Core\Scene\Lighting\light.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\Lighting\PointLight.cpp">
+    <ClCompile Include="Source\Core\Scene\Lighting\point_light.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Scene\Lighting\SkyBox\sky_box.cpp">
@@ -570,7 +567,7 @@
     <ClCompile Include="Source\Core\Scene\Primitive3D\a_single_primitive.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Scene\Primitive3D\Mesh3D.cpp">
+    <ClCompile Include="Source\Core\Scene\Primitive3D\mesh_3d.cpp">
       <RuntimeLibrary>MultiThreadedDebugDll</RuntimeLibrary>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <Optimization>Disabled</Optimization>
@@ -850,14 +847,13 @@
     <ClInclude Include="Source\Core\Renderer\Texture\texture_buffer_object.h" />
     <ClInclude Include="Source\Core\Renderer\uniform_buffer_object.h" />
     <ClInclude Include="Source\Core\Scene\camera_3d.h" />
-    <ClInclude Include="Source\Core\Scene\Collider.h" />
-    <ClInclude Include="Source\Core\Scene\DebugPrimitives\Cube3D.h" />
-    <ClInclude Include="Source\Core\Scene\DebugPrimitives\Line3D.h" />
+    <ClInclude Include="Source\Core\Scene\DebugPrimitives\cube_3d.h" />
+    <ClInclude Include="Source\Core\Scene\DebugPrimitives\line_3d.h" />
     <ClInclude Include="Source\Core\Scene\DebugPrimitives\visual_debug_tools.h" />
     <ClInclude Include="Source\Core\Scene\handle.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\direct_light.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\light.h" />
-    <ClInclude Include="Source\Core\Scene\Lighting\PointLight.h" />
+    <ClInclude Include="Source\Core\Scene\Lighting\point_light.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\SkyBox\sky_box.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\SkyBox\sky_box_atmospheric_scattering.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\SkyBox\sky_box_simple_sky_sphere.h" />
@@ -871,7 +867,7 @@
     <ClInclude Include="Source\Core\Scene\object_3d.h" />
     <ClInclude Include="Source\Core\Scene\Primitive3D\a_single_primitive.h" />
     <ClInclude Include="Source\Core\Scene\Primitive3D\i_set_material.h" />
-    <ClInclude Include="Source\Core\Scene\Primitive3D\Mesh3D.h" />
+    <ClInclude Include="Source\Core\Scene\Primitive3D\mesh_3d.h" />
     <ClInclude Include="Source\Core\Scene\Primitive3D\plane_3d.h" />
     <ClInclude Include="Source\Core\Scene\ray_cast.h" />
     <ClInclude Include="Source\Core\Scene\scene.h" />

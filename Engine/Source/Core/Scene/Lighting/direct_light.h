@@ -14,7 +14,7 @@ struct ubo_direct_light_data
 
 };
 
-class Line3D;
+class line_3d;
 
 class direct_light : public light
 {
@@ -28,7 +28,7 @@ class direct_light : public light
 	//this is the position the light uses as center during the light pass
 	glm::vec3 light_center_position_ = {0, 0, 0};
 
-	Line3D* debug_line_;
+	line_3d* debug_line_;
 
 public:
 	explicit direct_light(object_3d* parent, unsigned int light_map_width, unsigned int light_map_height);

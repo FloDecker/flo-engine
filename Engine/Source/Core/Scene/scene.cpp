@@ -271,7 +271,7 @@ void scene::recalculate_at(object_3d* parent)
 	//sort objets by their tag
 	if (parent->has_tag(engine_light_point_id_))
 	{
-		this->scenePointLights.insert(dynamic_cast<PointLight*>(parent));
+		this->scenePointLights.insert(dynamic_cast<point_light*>(parent));
 	}
 
 	const auto children = parent->get_children();

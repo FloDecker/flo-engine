@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "Primitive3D/Mesh3D.h"
+#include "Primitive3D/mesh_3d.h"
 #include "../../Util/AssetLoader.h"
 
 class collider_modifier;
@@ -34,9 +34,9 @@ public:
 	}
 
 private:
-	Mesh3D* arrow_x;
-	Mesh3D* arrow_y;
-	Mesh3D* arrow_z;
+	mesh_3d* arrow_x;
+	mesh_3d* arrow_y;
+	mesh_3d* arrow_z;
 
 	collider_modifier* arrow_x_collider_;
 	collider_modifier* arrow_y_collider_;

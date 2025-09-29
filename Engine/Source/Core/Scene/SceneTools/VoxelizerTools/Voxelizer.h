@@ -6,7 +6,7 @@
 #include "../../scene.h"
 #include <glm.hpp>
 #include "../../ray_cast.h"
-#include "../../../Scene/DebugPrimitives/Cube3D.h"
+#include "../../../Scene/DebugPrimitives/cube_3d.h"
 
 class Voxelizer : public AbstractVoxelizer
 {

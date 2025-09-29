@@ -2,10 +2,10 @@
 #include "../object_3d.h"
 #include "../../Renderer/Primitives/Line.h"
 
-class Line3D : public object_3d
+class line_3d : public object_3d
 {
 public:
-	explicit Line3D(object_3d* parent, glm::vec3 pos_0, glm::vec3 pos_1);
+	explicit line_3d(object_3d* parent, glm::vec3 pos_0, glm::vec3 pos_1);
 	int drawSelf() override;
 	glm::vec3 pos_0;
 	glm::vec3 pos_1;

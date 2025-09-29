@@ -5,7 +5,7 @@
 #include "handle.h"
 #include "object_3d.h"
 #include "../Editor/global_context.h"
-#include "Lighting/PointLight.h"
+#include "Lighting/point_light.h"
 #include "Lighting/direct_light.h"
 #include "../../Util/StackedBB.h"
 #include "../CommonDataStructures/collider_intersection.h"
@@ -40,7 +40,7 @@ class scene
 {
 public:
 	scene(global_context* global_context, const std::string& name);
-	std::vector<PointLight*> get_scene_point_lights();
+	std::vector<point_light*> get_scene_point_lights();
 	direct_light* get_scene_direct_light() const;
 	void recalculate_at(object_3d* parent);
 	void recalculate_from_root();
@@ -117,7 +117,7 @@ public:
 
 
 private:
-	std::unordered_set<PointLight*> scenePointLights;
+	std::unordered_set<point_light*> scenePointLights;
 	std::vector<collider_modifier*> colliders_;
 	SurfelManagerOctree* surfel_manager_;
 

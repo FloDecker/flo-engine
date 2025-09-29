@@ -10,7 +10,7 @@
 
 //represents a 3D mesh
 
-class Mesh3D : public object_3d, public i_set_material
+class mesh_3d : public object_3d, public i_set_material
 {
 	mesh* mesh_;
 	std::vector<primitive_instance*> primitives_;
@@ -21,7 +21,7 @@ protected:
 	int draw_self_custom_pass(shader_program* shader_program) override;
 
 public:
-	explicit Mesh3D(object_3d* parent, mesh* mesh);
+	explicit mesh_3d(object_3d* parent, mesh* mesh);
 	bool set_material(shader_program* shader_program) override;
 	bool set_material_at(shader_program* material, unsigned int pos) const;
 };

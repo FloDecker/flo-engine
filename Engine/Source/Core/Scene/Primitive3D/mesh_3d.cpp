@@ -1,9 +1,8 @@
-#include "Mesh3D.h"
-
+#include "mesh_3d.h"
 #include "../scene.h"
 #include "../Modifiers/Implementations/Colliders/mesh_collider.h"
 
-Mesh3D::Mesh3D(object_3d* parent, ::mesh* mesh) : object_3d(parent)
+mesh_3d::mesh_3d(object_3d* parent, ::mesh* mesh) : object_3d(parent)
 {
 	this->mesh_ = mesh;
 	for (int i = 0; i < this->mesh_->vertexArrays.size(); i++)
@@ -18,12 +17,12 @@ Mesh3D::Mesh3D(object_3d* parent, ::mesh* mesh) : object_3d(parent)
 	add_modifier(f);
 }
 
-bool Mesh3D::set_material(shader_program* shader_program)
+bool mesh_3d::set_material(shader_program* shader_program)
 {
 	return set_material_at(shader_program, 0);
 }
 
-bool Mesh3D::set_material_at(shader_program* material, unsigned int pos) const
+bool mesh_3d::set_material_at(shader_program* material, unsigned int pos) const
 {
 	if (material == nullptr)
 	{
@@ -38,7 +37,7 @@ bool Mesh3D::set_material_at(shader_program* material, unsigned int pos) const
 	return true;
 }
 
-int Mesh3D::drawSelf()
+int mesh_3d::drawSelf()
 {
 	for (auto p : primitives_)
 	{
@@ -47,7 +46,7 @@ int Mesh3D::drawSelf()
 	return 1;
 }
 
-int Mesh3D::draw_self_shadow_pass()
+int mesh_3d::draw_self_shadow_pass()
 {
 	for (auto p : primitives_)
 	{
@@ -56,7 +55,7 @@ int Mesh3D::draw_self_shadow_pass()
 	return 1;
 }
 
-int Mesh3D::draw_self_custom_pass(shader_program* shader_program)
+int mesh_3d::draw_self_custom_pass(shader_program* shader_program)
 {
 	for (auto p : primitives_)
 	{

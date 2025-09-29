@@ -148,7 +148,7 @@ void Voxelizer::load_into_voxel_texture_df(texture_3d* texture_3d)
 							auto ws_pos = ws_lower_left + static_cast<glm::vec3>(test_pos) * step_size + step_size *
 								0.5f;
 
-							auto c = new Cube3D(this);
+							auto c = new cube_3d(this);
 
 
 							this->addChild(c);

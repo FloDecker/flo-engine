@@ -1,7 +1,7 @@
 ﻿#include "visual_debug_tools.h"
 
-#include "Line3D.h"
-#include "Cube3D.h"
+#include "line_3d.h"
+#include "cube_3d.h"
 
 #include "../scene.h"
 #include "../object_3d.h"
@@ -13,12 +13,12 @@ visual_debug_tools::visual_debug_tools(scene* scene) : scene_(scene)
 	debug_objects_root_->name = ".EngineInternal_DebugRoot";
 
 	//setup line
-	line_3d_ = new Line3D(debug_objects_root_, glm::vec3(),
+	line_3d_ = new line_3d(debug_objects_root_, glm::vec3(),
 	                      glm::vec3());
 	line_3d_->visible = false;
 
 	//setup cube
-	cube_3d_ = new Cube3D(debug_objects_root_);
+	cube_3d_ = new cube_3d(debug_objects_root_);
 	cube_3d_->visible = false;
 }
 

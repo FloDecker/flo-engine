@@ -1,9 +1,9 @@
-﻿#include "Line3D.h"
+﻿#include "line_3d.h"
 
 #include <gtc/type_ptr.hpp>
 #include <gtx/dual_quaternion.hpp>
 
-Line3D::Line3D(object_3d* parent, glm::vec3 pos_0, glm::vec3 pos_1): object_3d(
+line_3d::line_3d(object_3d* parent, glm::vec3 pos_0, glm::vec3 pos_1): object_3d(
 	parent)
 {
 	this->pos_0 = pos_0;
@@ -13,7 +13,7 @@ Line3D::Line3D(object_3d* parent, glm::vec3 pos_0, glm::vec3 pos_1): object_3d(
 	set_positions(pos_0, pos_1);
 }
 
-int Line3D::drawSelf()
+int line_3d::drawSelf()
 {
 	global_context_->default_color_debug_shader->use();
 	global_context_->default_color_debug_shader->setUniformMatrix4("mMatrix", value_ptr(this->transformGlobal));
@@ -30,7 +30,7 @@ int Line3D::drawSelf()
 	return 1;
 }
 
-void Line3D::set_positions(glm::vec3 pos_0, glm::vec3 pos_1)
+void line_3d::set_positions(glm::vec3 pos_0, glm::vec3 pos_1)
 {
 	this->pos_0 = pos_0;
 	this->pos_1 = pos_1;

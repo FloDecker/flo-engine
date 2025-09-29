@@ -25,15 +25,15 @@ handle::handle(scene* scene): object_3d(scene->get_root())
 	handler_blue->loadFromFile("EngineContent/Shader/HandlerBlue.glsl");
 	handler_blue->compileShader();
 
-	arrow_x = new Mesh3D(this, engine_handler_arrow_model);
+	arrow_x = new mesh_3d(this, engine_handler_arrow_model);
 	arrow_x->set_material(handler_red);
 	arrow_x->setRotationLocalDegrees(0, 90, 0);
 
-	arrow_y = new Mesh3D(this, engine_handler_arrow_model);
+	arrow_y = new mesh_3d(this, engine_handler_arrow_model);
 	arrow_y->set_material(handler_green);
 	arrow_y->setRotationLocalDegrees(-90, 0, 0);
 
-	arrow_z = new Mesh3D(this, engine_handler_arrow_model);
+	arrow_z = new mesh_3d(this, engine_handler_arrow_model);
 	arrow_z->set_material(handler_blue);
 
 	arrow_x_collider_ = dynamic_cast<collider_modifier*>(arrow_x->get_modifiers_by_id(100)[0]);

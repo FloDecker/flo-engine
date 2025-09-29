@@ -4,7 +4,7 @@
 #include <gtx/string_cast.hpp>
 
 #include "../scene.h"
-#include "../DebugPrimitives/Line3D.h"
+#include "../DebugPrimitives/line_3d.h"
 
 direct_light::direct_light(object_3d* parent, unsigned int light_map_width, unsigned int light_map_height): light(parent)
 {
@@ -14,7 +14,7 @@ direct_light::direct_light(object_3d* parent, unsigned int light_map_width, unsi
 	light_map_->initialize_as_depth_map_render_target(light_map_width, light_map_height);
 	light_map_fbo_ = new framebuffer_object();
 	light_map_fbo_->attach_texture_as_depth_buffer(light_map_);
-	debug_line_ = new Line3D(this, glm::vec3(0.0), -vec_z * 20.0f);
+	debug_line_ = new line_3d(this, glm::vec3(0.0), -vec_z * 20.0f);
 	debug_line_->color = glm::vec3(1, 224. / 255., 102. / 255.);
 	this->name = "direct_light";
 

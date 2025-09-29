@@ -3,8 +3,8 @@
 #include "glm.hpp"
 
 struct struct_bounding_box;
-class Line3D;
-class Cube3D;
+class line_3d;
+class cube_3d;
 class object_3d;
 class scene;
 
@@ -43,6 +43,6 @@ private:
 	object_3d* debug_objects_root_;
 	std::vector<debug_line_data> debug_lines_ ;
 	std::vector<debug_cube_data> debug_cubes_ ;
-	Line3D *line_3d_;
-	Cube3D *cube_3d_;
+	line_3d *line_3d_;
+	cube_3d *cube_3d_;
 };

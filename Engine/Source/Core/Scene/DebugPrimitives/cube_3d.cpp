@@ -1,14 +1,14 @@
-﻿#include "Cube3D.h"
+﻿#include "cube_3d.h"
 
 #include <gtc/type_ptr.hpp>
 
-Cube3D::Cube3D(object_3d* parent) : object_3d(parent)
+cube_3d::cube_3d(object_3d* parent) : object_3d(parent)
 {
 	cube_ = new Cube();
 	cube_->load();
 }
 
-int Cube3D::drawSelf()
+int cube_3d::drawSelf()
 {
 	global_context_->default_color_debug_shader->use();
 	global_context_->default_color_debug_shader->setUniformMatrix4("mMatrix", value_ptr(this->transformGlobal));
