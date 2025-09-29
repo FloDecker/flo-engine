@@ -5,10 +5,10 @@
 #include "../../CommonDataStructures/struct_vertex_array.h"
 
 
-class Line : public primitive
+class line : public primitive
 {
 public:
-	explicit Line();
+	explicit line();
 	int load() override;
 	int draw() override;
 	static bool loaded;

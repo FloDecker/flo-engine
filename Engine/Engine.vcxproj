@@ -219,10 +219,10 @@
       <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Default</BasicRuntimeChecks>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Renderer\Primitives\Cube.cpp">
+    <ClCompile Include="Source\Core\Renderer\Primitives\cube.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Core\Renderer\Primitives\Line.cpp">
+    <ClCompile Include="Source\Core\Renderer\Primitives\line.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Core\Renderer\Primitives\primtitive_plane.cpp">
@@ -781,7 +781,7 @@
     <ClCompile Include="Source\Util\angle_utils.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Source\Util\AssetLoader.cpp">
+    <ClCompile Include="Source\Util\asset_loader.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Source\Util\BoundingBoxHelper.cpp">
@@ -824,8 +824,8 @@
     <ClInclude Include="Source\Core\PhysicsEngine\physics_engine.h" />
     <ClInclude Include="Source\Core\Renderer\camera.h" />
     <ClInclude Include="Source\Core\Renderer\framebuffer_object.h" />
-    <ClInclude Include="Source\Core\Renderer\Primitives\Cube.h" />
-    <ClInclude Include="Source\Core\Renderer\Primitives\Line.h" />
+    <ClInclude Include="Source\Core\Renderer\Primitives\cube.h" />
+    <ClInclude Include="Source\Core\Renderer\Primitives\line.h" />
     <ClInclude Include="Source\Core\Renderer\Primitives\primtitive_plane.h" />
     <ClInclude Include="Source\Core\Renderer\Primitives\primitive.h" />
     <ClInclude Include="Source\Core\Renderer\Primitives\quad_fill_screen.h" />
@@ -908,7 +908,7 @@
     <ClInclude Include="Source\External\imgui\imstb_textedit.h" />
     <ClInclude Include="Source\External\imgui\imstb_truetype.h" />
     <ClInclude Include="Source\Util\angle_utils.h" />
-    <ClInclude Include="Source\Util\AssetLoader.h" />
+    <ClInclude Include="Source\Util\asset_loader.h" />
     <ClInclude Include="Source\Util\BoundingBoxHelper.h" />
     <ClInclude Include="Source\Util\math_util.h" />
     <ClInclude Include="Source\Util\RayIntersectionHelper.h" />

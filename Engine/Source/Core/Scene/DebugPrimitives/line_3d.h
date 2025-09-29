@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "../object_3d.h"
-#include "../../Renderer/Primitives/Line.h"
+#include "../../Renderer/Primitives/line.h"
 
 class line_3d : public object_3d
 {

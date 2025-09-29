@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Primitive3D/mesh_3d.h"
-#include "../../Util/AssetLoader.h"
+#include "../../Util/asset_loader.h"
 
 class collider_modifier;
 class Collider;

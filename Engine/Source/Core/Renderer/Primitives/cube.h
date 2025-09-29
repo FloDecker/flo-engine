@@ -5,10 +5,10 @@
 #include "../../CommonDataStructures/struct_vertex_array.h"
 
 
-class Cube : public primitive
+class cube : public primitive
 {
 public:
-	explicit Cube();
+	explicit cube();
 	static bool loaded;
 	static unsigned int VBO;
 	static unsigned int VAO;

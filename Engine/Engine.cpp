@@ -16,7 +16,7 @@
 #include "Source/Core/Scene/handle.h"
 #include "Source/Core/Scene/ray_cast.h"
 #include "Source/Core/Scene/scene.h"
-#include "Source/Util/AssetLoader.h"
+#include "Source/Util/asset_loader.h"
 
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
@@ -162,8 +162,8 @@ int main()
 	global_context.light_pass_depth_only_shader = light_pass_shader;
 
 	global_context.global_primitives = {
-		.cube = new Cube,
-		.line = new Line,
+		.cube = new cube,
+		.line = new line,
 		.plane = new primtitive_plane,
 	};
 	
@@ -210,37 +210,37 @@ int main()
 
 
 	//load models 
-	auto plane = loadModel("EngineContent/Plane.fbx");
+	auto plane = load_model("EngineContent/Plane.fbx");
 	plane->initializeVertexArrays();
 	
-	auto me_temple = loadModel("EngineContent/temple.fbx");
+	auto me_temple = load_model("EngineContent/temple.fbx");
 	me_temple->initializeVertexArrays();
 
-	auto sphere = loadModel("EngineContent/Sphere.fbx");
+	auto sphere = load_model("EngineContent/Sphere.fbx");
 	sphere->initializeVertexArrays();
 
-	auto cube = loadModel("EngineContent/Cube.fbx");
+	auto cube = load_model("EngineContent/Cube.fbx");
 	cube->initializeVertexArrays();
 
-	auto me_test_building = loadModel("EngineContent/closedSpaceTest.fbx");
+	auto me_test_building = load_model("EngineContent/closedSpaceTest.fbx");
 	me_test_building->initializeVertexArrays();
 	
-	auto me_test_landscape = loadModel("EngineContent/Landscape.fbx");
+	auto me_test_landscape = load_model("EngineContent/Landscape.fbx");
 	me_test_landscape->initializeVertexArrays();
 
-	auto me_test_triangle = loadModel("EngineContent/Triangle.fbx");
+	auto me_test_triangle = load_model("EngineContent/Triangle.fbx");
 	me_test_triangle->initializeVertexArrays();
 
-	auto me_inertia_test = loadModel("EngineContent/inertiaTest_mass_center.fbx");
+	auto me_inertia_test = load_model("EngineContent/inertiaTest_mass_center.fbx");
 	me_inertia_test->initializeVertexArrays();
 
-	auto me_simple_building = loadModel("EngineContent/SimpleBuilding.fbx");
+	auto me_simple_building = load_model("EngineContent/SimpleBuilding.fbx");
 	me_simple_building->initializeVertexArrays();
 	
-	auto me_brutalist = loadModel("EngineContent/brutalist.fbx");
+	auto me_brutalist = load_model("EngineContent/brutalist.fbx");
 	me_brutalist->initializeVertexArrays();
 
-	auto me_city = loadModel("EngineContent/city.fbx");
+	auto me_city = load_model("EngineContent/city.fbx");
 	me_city->initializeVertexArrays();
 
 	//init shaders

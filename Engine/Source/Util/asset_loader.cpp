@@ -2,12 +2,12 @@
 // Created by flode on 13/03/2023.
 //
 
-#include "AssetLoader.h"
+#include "asset_loader.h"
 
 #include <iostream>
 
 
-::mesh* loadModel(const char* path)
+::mesh* load_model(const char* path)
 {
 	auto* importer = new Assimp::Importer();
 	const aiScene* scene = importer->ReadFile(path, aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices);
@@ -17,26 +17,26 @@
 		return nullptr;
 	}
 	auto mesh = new ::mesh();
-	processNode(scene->mRootNode, scene, mesh);
+	process_node(scene->mRootNode, scene, mesh);
 	return mesh;
 }
 
-void processNode(aiNode* node, const aiScene* scene, ::mesh* mesh)
+void process_node(aiNode* node, const aiScene* scene, ::mesh* mesh)
 {
 	for (int i = 0; i < node->mNumMeshes; ++i)
 	{
 		aiMesh* aimesh = scene->mMeshes[node->mMeshes[i]];
-		processMesh(aimesh, scene, mesh);
+		process_mesh(aimesh, scene, mesh);
 	}
 
 	for (int i = 0; i < node->mNumChildren; ++i)
 	{
-		processNode(node->mChildren[i], scene, mesh);
+		process_node(node->mChildren[i], scene, mesh);
 	}
 }
 
 //TODO: apparently assimp creates vertices for every face, may have a look into avoiding that
-void processMesh(aiMesh* aimesh, const aiScene* scene, ::mesh* mesh)
+void process_mesh(aiMesh* aimesh, const aiScene* scene, ::mesh* mesh)
 {
 	auto* vertices = new std::vector<vertex>;
 	vertex vertex{};

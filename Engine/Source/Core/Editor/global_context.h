@@ -4,8 +4,8 @@
 
 #include "performance_metrics.h"
 #include "../Renderer/uniform_buffer_object.h"
-#include "../Renderer/Primitives/Cube.h"
-#include "../Renderer/Primitives/Line.h"
+#include "../Renderer/Primitives/cube.h"
+#include "../Renderer/Primitives/line.h"
 #include "../Renderer/Primitives/primtitive_plane.h"
 #include "../Renderer/Shader/shader_program.h"
 
@@ -63,8 +63,8 @@ private:
 //primitives used for debugging
 struct global_primitives
 {
-	Cube* cube;
-	Line* line;
+	cube* cube;
+	line* line;
 	primtitive_plane* plane;
 };
 

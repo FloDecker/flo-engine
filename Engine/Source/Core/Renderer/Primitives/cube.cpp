@@ -1,19 +1,18 @@
-﻿#include "Line.h"
+﻿#include "cube.h"
 
 #include <iostream>
-#include <glm.hpp>
-#include <GL/glew.h>
 
-bool Line::loaded = false;
-unsigned int Line::VBO = 0;
-unsigned int Line::VAO = 0;
+bool cube::loaded = false;
+unsigned int cube::VBO = 0;
+unsigned int cube::VAO = 0;
 
-Line::Line()
+
+cube::cube()
 {
-	Line::load();
+	cube::load();
 }
 
-int Line::load()
+int cube::load()
 {
 	if (loaded)
 	{
@@ -39,7 +38,7 @@ int Line::load()
 	return 1;
 }
 
-int Line::draw()
+int cube::draw()
 {
 	if (!loaded)
 	{
@@ -47,7 +46,7 @@ int Line::draw()
 		return -1;
 	}
 	glBindVertexArray(VAO);
-	glDrawArrays(GL_LINES, 0, 2);
+	glDrawArrays(GL_LINES, 0, 24);
 	glBindVertexArray(0);
 	return 1;
 }

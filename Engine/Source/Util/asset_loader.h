@@ -10,7 +10,7 @@
 #include "assimp/Importer.hpp"
 #include "assimp/postprocess.h"
 
-mesh* loadModel(const char* path);
-void processNode(aiNode* node, const aiScene* scene, mesh* mesh);
-void processMesh(aiMesh* aimesh, const aiScene* scene, mesh* mesh);
+mesh* load_model(const char* path);
+void process_node(aiNode* node, const aiScene* scene, mesh* mesh);
+void process_mesh(aiMesh* aimesh, const aiScene* scene, mesh* mesh);
 #endif //ENGINE_ASSETLOADER_H

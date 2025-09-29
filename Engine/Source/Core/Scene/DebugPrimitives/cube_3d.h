@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "../object_3d.h"
-#include "../../Renderer/Primitives/Cube.h"
+#include "../../Renderer/Primitives/cube.h"
 
 class cube_3d: public object_3d
 {
@@ -9,6 +9,6 @@ public:
     int drawSelf() override;
     glm::vec3 color = {1,0,0};
 private:
-    Cube *cube_; 
+    cube *cube_; 
 
 };

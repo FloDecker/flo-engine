@@ -9,7 +9,7 @@
 handle::handle(scene* scene): object_3d(scene->get_root())
 {
 	//load handler models
-	auto engine_handler_arrow_model = loadModel("EngineContent/Arrow.fbx");
+	auto engine_handler_arrow_model = load_model("EngineContent/Arrow.fbx");
 	engine_handler_arrow_model->initializeVertexArrays();
 
 	//load handler shader

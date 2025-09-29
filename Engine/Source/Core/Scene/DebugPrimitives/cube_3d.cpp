@@ -4,7 +4,7 @@
 
 cube_3d::cube_3d(object_3d* parent) : object_3d(parent)
 {
-	cube_ = new Cube();
+	cube_ = new cube();
 	cube_->load();
 }
 
