@@ -21,7 +21,7 @@ object_3d::object_3d()
 int object_3d::draw_(struct render_context* parentRenderContext)
 {
 	//set global  uniforms
-	renderContext = parentRenderContext;
+	render_context_ = parentRenderContext;
 	if (!visible) return 0;
 	if (parentRenderContext->pass == render_pass_lighting)
 	{
@@ -33,7 +33,7 @@ int object_3d::draw_(struct render_context* parentRenderContext)
 	}
 	else
 	{
-		this->drawSelf();
+		this->draw_self();
 	}
 
 	for (auto m : modifiers_)
@@ -70,7 +70,7 @@ object_3d* object_3d::get_parent() const
 	return parent;
 }
 
-int object_3d::drawSelf()
+int object_3d::draw_self()
 {
 	return 0;
 }
@@ -91,19 +91,19 @@ void object_3d::on_transform_changed()
 
 //getter
 
-glm::mat4 object_3d::getGlobalTransform()
+glm::mat4 object_3d::get_global_transform()
 {
-	return transformGlobal;
+	return transform_global_;
 }
 
-glm::mat4 object_3d::getGlobalTransformInverse()
+glm::mat4 object_3d::get_global_transform_inverse()
 {
 	return global_transform_inverse_;
 }
 
 glm::mat3 object_3d::get_global_rotation_matrix() const
 {
-	auto m_rot = glm::mat3(transformLocal);
+	auto m_rot = glm::mat3(transform_local_);
 	m_rot[0] = normalize(m_rot[0]);
 	m_rot[1] = normalize(m_rot[1]);
 	m_rot[2] = normalize(m_rot[2]);
@@ -111,13 +111,13 @@ glm::mat3 object_3d::get_global_rotation_matrix() const
 }
 
 
-glm::vec3 object_3d::getWorldPosition()
+glm::vec3 object_3d::get_world_position()
 {
-	glm::vec4 temp = transformGlobal * glm::vec4(0, 0, 0, 1);
+	glm::vec4 temp = transform_global_ * glm::vec4(0, 0, 0, 1);
 	return {temp.x, temp.y, temp.z};
 }
 
-glm::vec3 object_3d::getLocalRotation()
+glm::vec3 object_3d::get_local_rotation()
 {
 	//auto a = glm::eulerAngles(rotation_quat_);
 	//return glm::vec3(glm::pitch(rotation_quat_), glm::yaw(rotation_quat_), glm::roll(rotation_quat_));
@@ -129,20 +129,20 @@ glm::vec3 object_3d::getLocalRotation()
 }
 
 
-glm::vec3 object_3d::getLocalRotationDegrees()
+glm::vec3 object_3d::get_local_rotation_degrees()
 {
-	return degrees(getLocalRotation());
+	return degrees(get_local_rotation());
 }
 
-glm::vec3 object_3d::getForwardVector()
+glm::vec3 object_3d::get_forward_vector()
 {
-	glm::vec4 temp = transformGlobal * glm::vec4(forwardVectorLocal, 0);
+	glm::vec4 temp = transform_global_ * glm::vec4(forward_vector_local_, 0);
 	return normalize(glm::vec3(temp.x, temp.y, temp.z));
 }
 
-glm::vec3 object_3d::getRightVector()
+glm::vec3 object_3d::get_right_vector()
 {
-	glm::vec4 temp = transformGlobal * glm::vec4(rightVectorLocal, 0);
+	glm::vec4 temp = transform_global_ * glm::vec4(right_vector_local_, 0);
 	return normalize(glm::vec3(temp.x, temp.y, temp.z));
 }
 
@@ -199,49 +199,49 @@ void object_3d::draw_object_specific_ui()
 //setter for transform
 
 
-void object_3d::setPositionLocal(float x, float y, float z)
+void object_3d::set_position_local(float x, float y, float z)
 {
-	setPositionLocal(glm::vec3(x, y, z));
+	set_position_local(glm::vec3(x, y, z));
 }
 
 void object_3d::move_local(glm::vec3 movement_vector)
 {
-	setPositionLocal(position_ + movement_vector);
+	set_position_local(position_ + movement_vector);
 }
 
-void object_3d::setPositionLocal(glm::vec3 pos)
+void object_3d::set_position_local(glm::vec3 pos)
 {
 	position_ = pos;
 	recalculate_local_transform();
 }
 
-void object_3d::setRotationLocal(float x, float y, float z)
+void object_3d::set_rotation_local(float x, float y, float z)
 {
-	setRotationLocal(glm::vec3(x, y, z));
+	set_rotation_local(glm::vec3(x, y, z));
 }
 
-void object_3d::setRotationLocal(glm::quat quat)
+void object_3d::set_rotation_local(glm::quat quat)
 {
 	this->rotation_quat_ = normalize(quat);
 	recalculate_local_transform();
 }
 
-void object_3d::setRotationLocalDegrees(glm::vec3 rotation)
+void object_3d::set_rotation_local_degrees(glm::vec3 rotation)
 {
-	setRotationLocal(radians(rotation));
+	set_rotation_local(radians(rotation));
 }
 
-void object_3d::setRotationLocalDegrees(float x, float y, float z)
+void object_3d::set_rotation_local_degrees(float x, float y, float z)
 {
-	setRotationLocalDegrees(glm::vec3(x, y, z));
+	set_rotation_local_degrees(glm::vec3(x, y, z));
 }
 
 void object_3d::look_at_local(glm::vec3 pos_local_space)
 {
-	this->setRotationLocal(quatLookAt(normalize(position_ - pos_local_space), vec_y));
+	this->set_rotation_local(quatLookAt(normalize(position_ - pos_local_space), vec_y));
 }
 
-void object_3d::setRotationLocal(glm::vec3 rotation)
+void object_3d::set_rotation_local(glm::vec3 rotation)
 {
 	rotation.x = glm::clamp(rotation.x, -glm::pi<float>() / 2.0f, glm::pi<float>() / 2.0f);
 	// Y
@@ -258,17 +258,17 @@ void object_3d::setRotationLocal(glm::vec3 rotation)
 	recalculate_local_transform();
 }
 
-void object_3d::setScale(float scale)
+void object_3d::set_scale(float scale)
 {
-	setScale(glm::vec3(scale));
+	set_scale(glm::vec3(scale));
 }
 
-void object_3d::setScale(float x, float y, float z)
+void object_3d::set_scale(float x, float y, float z)
 {
-	setScale(glm::vec3(x, y, z));
+	set_scale(glm::vec3(x, y, z));
 }
 
-void object_3d::setScale(glm::vec3 scale)
+void object_3d::set_scale(glm::vec3 scale)
 {
 	scale_ = scale;
 	recalculate_local_transform();
@@ -276,9 +276,9 @@ void object_3d::setScale(glm::vec3 scale)
 
 void object_3d::set_position_global(const glm::vec3& pos)
 {
-	const auto transform_inverse = inverse(parent->getGlobalTransform());
+	const auto transform_inverse = inverse(parent->get_global_transform());
 	const auto pos_new = transform_inverse * glm::vec4(pos, 1);
-	setPositionLocal(glm::vec3(pos_new));
+	set_position_local(glm::vec3(pos_new));
 }
 
 void object_3d::set_position_global(float x, float y, float z)
@@ -294,7 +294,7 @@ void object_3d::move_global(float x, float y, float z)
 
 void object_3d::move_global(const glm::vec3& movement_vector)
 {
-	const auto transform_inverse = inverse(parent->getGlobalTransform());
+	const auto transform_inverse = inverse(parent->get_global_transform());
 	move_local(transform_inverse * glm::vec4(movement_vector, 0));
 }
 
@@ -327,38 +327,38 @@ std::vector<modifier*> object_3d::get_modifiers_by_id(const int id) const
 
 glm::vec3 object_3d::transform_vertex_to_world_space(const glm::vec3& vertex_in_local_space) const
 {
-	return transformGlobal * glm::vec4(vertex_in_local_space, 1);
+	return transform_global_ * glm::vec4(vertex_in_local_space, 1);
 }
 
 glm::vec3 object_3d::transform_vector_to_world_space(const glm::vec3& vector_in_local_space) const
 {
-	return transformGlobal * glm::vec4(vector_in_local_space, 0);
+	return transform_global_ * glm::vec4(vector_in_local_space, 0);
 }
 
 
 glm::vec3 object_3d::transform_position_to_local_space(const glm::vec3& vertex_in_world_space)
 {
-	glm::vec4 ray_cast_origin_vec4_local = getGlobalTransformInverse() * glm::vec4(vertex_in_world_space, 1);
+	glm::vec4 ray_cast_origin_vec4_local = get_global_transform_inverse() * glm::vec4(vertex_in_world_space, 1);
 	return glm::vec3(ray_cast_origin_vec4_local);
 }
 
 glm::vec3 object_3d::transform_vector_to_local_space(const glm::vec3& vector_in_world_space)
 {
-	glm::vec4 ray_cast_origin_vec4_local = getGlobalTransformInverse() * glm::vec4(vector_in_world_space, 0);
+	glm::vec4 ray_cast_origin_vec4_local = get_global_transform_inverse() * glm::vec4(vector_in_world_space, 0);
 	return glm::vec3(ray_cast_origin_vec4_local);
 }
 
 
 void object_3d::recalculate_local_transform()
 {
-	transformLocal = glm::mat4(1.0f);
+	transform_local_ = glm::mat4(1.0f);
 
 	//apply scale
-	transformLocal = translate(transformLocal, position_);
+	transform_local_ = translate(transform_local_, position_);
 
-	transformLocal = transformLocal * toMat4(rotation_quat_);
+	transform_local_ = transform_local_ * toMat4(rotation_quat_);
 
-	transformLocal = scale(transformLocal, scale_);
+	transform_local_ = scale(transform_local_, scale_);
 
 	//apply transform
 
@@ -372,8 +372,8 @@ void object_3d::recalculate_local_transform()
 
 void object_3d::recalculate_global_transform()
 {
-	this->transformGlobal = (parent) ? parent->transformGlobal * this->transformLocal : this->transformLocal;
-	this->global_transform_inverse_ = inverse(this->transformGlobal);
+	this->transform_global_ = (parent) ? parent->transform_global_ * this->transform_local_ : this->transform_local_;
+	this->global_transform_inverse_ = inverse(this->transform_global_);
 	for (auto child : this->children)
 	{
 		child->recalculate_global_transform();

@@ -74,22 +74,22 @@ public:
 	bool has_tag(const std::string& tag) const;
 
 	// transform local //
-	void setPositionLocal(glm::vec3 pos);
-	void setPositionLocal(float x, float y, float z);
+	void set_position_local(glm::vec3 pos);
+	void set_position_local(float x, float y, float z);
 
 	void move_local(glm::vec3 movement_vector);
 
-	void setRotationLocal(glm::vec3 rotation);
-	void setRotationLocal(float x, float y, float z);
-	void setRotationLocal(glm::quat quat);
+	void set_rotation_local(glm::vec3 rotation);
+	void set_rotation_local(float x, float y, float z);
+	void set_rotation_local(glm::quat quat);
 
-	void setRotationLocalDegrees(glm::vec3 rotation);
-	void setRotationLocalDegrees(float x, float y, float z);
+	void set_rotation_local_degrees(glm::vec3 rotation);
+	void set_rotation_local_degrees(float x, float y, float z);
 	void look_at_local(glm::vec3 pos_local_space);
 
-	void setScale(float scale);
-	void setScale(float x, float y, float z);
-	void setScale(glm::vec3 scale);
+	void set_scale(float scale);
+	void set_scale(float x, float y, float z);
+	void set_scale(glm::vec3 scale);
 
 
 	//transform global
@@ -113,17 +113,17 @@ public:
 	glm::vec3 transform_vector_to_world_space(const glm::vec3& vector_in_local_space) const;
 
 	//Getter
-	glm::mat4 getGlobalTransform();
-	glm::mat4 getGlobalTransformInverse();
+	glm::mat4 get_global_transform();
+	glm::mat4 get_global_transform_inverse();
 	glm::mat3 get_global_rotation_matrix() const;
-	glm::vec3 getWorldPosition();
-	glm::vec3 getLocalRotation();
-	glm::mat3 getWorldRotation();
-	glm::vec3 getLocalRotationDegrees();
+	glm::vec3 get_world_position();
+	glm::vec3 get_local_rotation();
+	glm::mat3 getWorldRotation(); //TODO
+	glm::vec3 get_local_rotation_degrees();
 
-	glm::vec3 getForwardVector();
+	glm::vec3 get_forward_vector();
 	glm::vec3 getUpVector(); //TODO
-	glm::vec3 getRightVector(); //TODO
+	glm::vec3 get_right_vector(); 
 
 	glm::vec3 get_scale();
 
@@ -143,14 +143,16 @@ public:
 
 protected:
 	scene* scene_;
-	glm::mat4 transformLocal = glm::mat4(1.0f); //local transform
-	glm::mat4 transformGlobal = glm::mat4(1.0f); //global transform is recalculated for each frame //TODO: may optimize
-	struct render_context* renderContext;
+	glm::mat4 transform_local_ = glm::mat4(1.0f); //local transform
+	glm::mat4 transform_global_ = glm::mat4(1.0f); //global transform is recalculated for each frame //TODO: may optimize
+	struct render_context* render_context_;
 	global_context* global_context_;
-	glm::vec3 forwardVectorLocal = glm::vec3(0, 0, 1);
-	glm::vec3 upwardVectorLocal = glm::vec3(0, 1, 0);
-	glm::vec3 rightVectorLocal = glm::vec3(1, 0, 0);
-	virtual int drawSelf(); //implement drawing code here,its executed when traversing the scene tree every frame 
+	
+	glm::vec3 forward_vector_local_ = glm::vec3(0, 0, 1);
+	glm::vec3 upward_vector_local_ = glm::vec3(0, 1, 0);
+	glm::vec3 right_vector_local_ = glm::vec3(1, 0, 0);
+	
+	virtual int draw_self(); //implement drawing code here,its executed when traversing the scene tree every frame 
 	virtual int draw_self_shadow_pass(); //called when running shadow pass
 	virtual int draw_self_custom_pass(shader_program* shader_program); //called when running custom pass
 	virtual void on_transform_changed(); //called whenever the objects transforms change

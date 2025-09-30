@@ -49,7 +49,7 @@ void Voxelizer::recalculate()
 {
 	auto start = std::chrono::system_clock::now();
 
-	auto transform_global = getGlobalTransform();
+	auto transform_global = get_global_transform();
 	glm::vec3 upper_right_corner = round(transform_global * glm::vec4(1, 1, 1, 1));
 	glm::vec3 lower_left_corner = round(transform_global * glm::vec4(-1, -1, -1, 1));
 
@@ -86,7 +86,7 @@ void Voxelizer::recalculate()
 //(just use the distance function it's way faster to traverse)
 void Voxelizer::load_into_voxel_texture(texture_3d* texture_3d)
 {
-	auto transform_global_inverse = inverse(getGlobalTransform());
+	auto transform_global_inverse = inverse(get_global_transform());
 
 
 	for (auto v : voxel_positions_)
@@ -141,7 +141,7 @@ void Voxelizer::load_into_voxel_texture_df(texture_3d* texture_3d)
 
 						if (current_level == 3)
 						{
-							auto transform_global = getGlobalTransform();
+							auto transform_global = get_global_transform();
 							glm::vec3 ws_lower_left = round(transform_global * glm::vec4(-1, -1, -1, 1));
 
 							float step_size = 1.0f / static_cast<float>(voxel_precision);
@@ -152,7 +152,7 @@ void Voxelizer::load_into_voxel_texture_df(texture_3d* texture_3d)
 
 
 							this->addChild(c);
-							c->setScale(glm::vec3(0.01, 0.01, 0.01));
+							c->set_scale(glm::vec3(0.01, 0.01, 0.01));
 							float interpol;
 							interpol = static_cast<float>(current_level) / 4.0f;
 
@@ -177,7 +177,7 @@ bool Voxelizer::create_level_set_matrix()
 		std::wcerr << "level set matrix has already been initialized";
 		return false;
 	}
-	auto transform_global = getGlobalTransform();
+	auto transform_global = get_global_transform();
 	glm::vec3 upper_right_corner = round(transform_global * glm::vec4(1, 1, 1, 1));
 	glm::vec3 lower_left_corner = round(transform_global * glm::vec4(-1, -1, -1, 1));
 	unsigned int distance_x = static_cast<int>(abs(upper_right_corner.x - lower_left_corner.x)) * voxel_precision;
@@ -293,7 +293,7 @@ glm::vec3 Voxelizer::get_ws_pos_from_voxel_pos(glm::i16vec3 pos) const
 
 glm::i16vec3 Voxelizer::get_level_set_matrix_pos_from_ws(const glm::vec3& ws_pos)
 {
-	auto transform_global_inverse = inverse(getGlobalTransform()); //TODO: replace with inverse from object 3d
+	auto transform_global_inverse = inverse(get_global_transform()); //TODO: replace with inverse from object 3d
 	glm::vec3 object_space = transform_global_inverse * glm::vec4(ws_pos, 1.0);
 	object_space *= 0.5f;
 	object_space += glm::vec3(0.5);

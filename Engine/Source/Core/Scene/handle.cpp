@@ -27,11 +27,11 @@ handle::handle(scene* scene): object_3d(scene->get_root())
 
 	arrow_x = new mesh_3d(this, engine_handler_arrow_model);
 	arrow_x->set_material(handler_red);
-	arrow_x->setRotationLocalDegrees(0, 90, 0);
+	arrow_x->set_rotation_local_degrees(0, 90, 0);
 
 	arrow_y = new mesh_3d(this, engine_handler_arrow_model);
 	arrow_y->set_material(handler_green);
-	arrow_y->setRotationLocalDegrees(-90, 0, 0);
+	arrow_y->set_rotation_local_degrees(-90, 0, 0);
 
 	arrow_z = new mesh_3d(this, engine_handler_arrow_model);
 	arrow_z->set_material(handler_blue);
@@ -54,8 +54,8 @@ void handle::attach_to_object(object_3d* object_3d)
 	visible = true;
 	attached_ = true;
 	attached_object_3d_ = object_3d;
-	this->setPositionLocal(object_3d->getWorldPosition());
-	last_pos_ = object_3d->getWorldPosition();
+	this->set_position_local(object_3d->get_world_position());
+	last_pos_ = object_3d->get_world_position();
 }
 
 void handle::detach()
@@ -119,10 +119,10 @@ void handle::editor_move_handle(glm::vec3 camera_pos, glm::vec3 ray_direction)
 		return;
 	case move_global_x:
 		ray_intersection_helper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
-		                                              attached_object_3d_->getWorldPosition(), vec_z);
+		                                              attached_object_3d_->get_world_position(), vec_z);
 		if (intersection.intersected)
 		{
-			auto current_object_pos = attached_object_3d_->getWorldPosition();
+			auto current_object_pos = attached_object_3d_->get_world_position();
 			current_object_pos.x = intersection.collision_point.x;
 			auto pos = current_object_pos - offset_;
 			attached_object_3d_->set_position_global(pos);
@@ -131,10 +131,10 @@ void handle::editor_move_handle(glm::vec3 camera_pos, glm::vec3 ray_direction)
 		return;
 	case move_global_y:
 		ray_intersection_helper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
-		                                              attached_object_3d_->getWorldPosition(), vec_z);
+		                                              attached_object_3d_->get_world_position(), vec_z);
 		if (intersection.intersected)
 		{
-			auto current_object_pos = attached_object_3d_->getWorldPosition();
+			auto current_object_pos = attached_object_3d_->get_world_position();
 			current_object_pos.y = intersection.collision_point.y;
 			auto pos = current_object_pos - offset_;
 
@@ -144,10 +144,10 @@ void handle::editor_move_handle(glm::vec3 camera_pos, glm::vec3 ray_direction)
 		return;
 	case move_global_z:
 		ray_intersection_helper::ray_plane_intersection(&intersection, camera_pos, ray_direction,
-		                                              attached_object_3d_->getWorldPosition(), vec_x);
+		                                              attached_object_3d_->get_world_position(), vec_x);
 		if (intersection.intersected)
 		{
-			auto current_object_pos = attached_object_3d_->getWorldPosition();
+			auto current_object_pos = attached_object_3d_->get_world_position();
 			current_object_pos.z = intersection.collision_point.z;
 			auto pos = current_object_pos - offset_;
 

@@ -28,8 +28,8 @@ struct_intersection box_collider::check_intersection(collider_modifier* other)
 struct_intersection box_collider::check_intersection_with(box_collider* box)
 {
 	struct_intersection c = bounding_box_helper::are_intersecting(&this->bounding_box, &box->bounding_box,
-	                                                            this->parent->getGlobalTransform(),
-	                                                            box->parent->getGlobalTransform());
+	                                                            this->parent->get_global_transform(),
+	                                                            box->parent->get_global_transform());
 	if (c.intersected)
 	{
 		std::printf("Intersection local: %s \n", glm::to_string(c.collision_point).c_str());
@@ -65,6 +65,6 @@ struct_bounding_box box_collider::calculate_world_space_bounding_box_internal_()
 {
 	struct_bounding_box result;
 	bounding_box_helper::transform_local_bb_to_world_space_axis_aligned(&result, &bounding_box,
-	                                                                  this->parent->getGlobalTransform());
+	                                                                  this->parent->get_global_transform());
 	return result;
 }

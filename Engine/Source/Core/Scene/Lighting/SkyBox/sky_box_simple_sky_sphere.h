@@ -19,7 +19,7 @@ public:
 	explicit sky_box_simple_sky_sphere(object_3d* parent)
 		: sky_box(parent)
 	{
-		setScale(512);
+		set_scale(512);
 		sky_sphere_ = new uv_sphere(32, 16);
 		sky_sphere_shader_ = new shader_program();
 		sky_sphere_shader_->loadFromFile(material_path_sky_sphere_);
@@ -36,5 +36,5 @@ public:
 protected:
 	uv_sphere* sky_sphere_;
 	shader_program* sky_sphere_shader_;
-	int drawSelf() override;
+	int draw_self() override;
 };

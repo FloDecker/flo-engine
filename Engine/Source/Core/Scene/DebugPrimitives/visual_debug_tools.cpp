@@ -55,7 +55,7 @@ void visual_debug_tools::draw_debug_tools(float delta)
 		const auto line = debug_line;
 		line_3d_->set_positions(line.start, line.end);
 		line_3d_->color = line.color;
-		line_3d_->drawSelf();
+		line_3d_->draw_self();
 		debug_line.ttl -= delta;
 	}
 
@@ -64,11 +64,11 @@ void visual_debug_tools::draw_debug_tools(float delta)
 	for (auto& debug_cube : debug_cubes_)
 	{
 		const auto cube = debug_cube;
-		cube_3d_->setPositionLocal(cube.pos);
-		cube_3d_->setRotationLocal(cube.rot);
-		cube_3d_->setScale(cube.scale);
+		cube_3d_->set_position_local(cube.pos);
+		cube_3d_->set_rotation_local(cube.rot);
+		cube_3d_->set_scale(cube.scale);
 		cube_3d_->color = cube.color;
-		cube_3d_->drawSelf();
+		cube_3d_->draw_self();
 		debug_cube.ttl -= delta;
 	}
 

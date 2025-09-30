@@ -12,7 +12,7 @@ struct_bounding_box mesh_collider::calculate_world_space_bounding_box_internal_(
 {
 	struct_bounding_box bounding_box;
 	struct_bounding_box temp_bb;
-	temp_bb.max = parent->getGlobalTransform() * glm::vec4(vertex_arrays_.at(0)->vertices->at(0).position, 1);
+	temp_bb.max = parent->get_global_transform() * glm::vec4(vertex_arrays_.at(0)->vertices->at(0).position, 1);
 	temp_bb.min = temp_bb.max;
 
 	bounding_box.max = temp_bb.max;
@@ -21,7 +21,7 @@ struct_bounding_box mesh_collider::calculate_world_space_bounding_box_internal_(
 	for (auto vertex_array : vertex_arrays_)
 	{
 		bounding_box_helper::get_bounding_box_from_vertex_array(
-			&temp_bb, vertex_array, parent->getGlobalTransform());
+			&temp_bb, vertex_array, parent->get_global_transform());
 		bounding_box_helper::get_combined_bounding_box(
 			&bounding_box,
 			&bounding_box, &temp_bb
@@ -89,7 +89,7 @@ void mesh_collider::ray_intersection_local_space(glm::vec3 ray_origin_ls, glm::v
 			c = cross(edge2, vp2);
 			if (dot(face_normal, c) < 0) continue; // P is on the right side
 
-			auto hit_ws = glm::vec3(parent->getGlobalTransform() * glm::vec4(hit_point, 1));
+			auto hit_ws = glm::vec3(parent->get_global_transform() * glm::vec4(hit_point, 1));
 			auto distance = glm::distance(hit_ws, parent->transform_vertex_to_world_space(ray_origin_ls));
 			// This ray hits the triangle
 			if (ray_cast_result_out->distance_from_origin > distance)
@@ -100,7 +100,7 @@ void mesh_collider::ray_intersection_local_space(glm::vec3 ray_origin_ls, glm::v
 				ray_cast_result_out->hit_local = hit_point;
 				ray_cast_result_out->hit_normal_local = face_normal;
 				ray_cast_result_out->hit_world_space = hit_ws;
-				ray_cast_result_out->hit_normal_world_space = parent->getGlobalTransform() * glm::vec4(
+				ray_cast_result_out->hit_normal_world_space = parent->get_global_transform() * glm::vec4(
 					ray_cast_result_out->hit_normal_local, 0);
 				ray_cast_result_out->object_3d = parent;
 				ray_cast_result_out->vertex_indices[0] = vertex_array->indices->at(i);

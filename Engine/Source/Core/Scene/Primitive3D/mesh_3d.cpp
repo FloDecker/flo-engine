@@ -37,11 +37,11 @@ bool mesh_3d::set_material_at(shader_program* material, unsigned int pos) const
 	return true;
 }
 
-int mesh_3d::drawSelf()
+int mesh_3d::draw_self()
 {
 	for (auto p : primitives_)
 	{
-		p->draw(this->renderContext);
+		p->draw(this->render_context_);
 	}
 	return 1;
 }
@@ -50,7 +50,7 @@ int mesh_3d::draw_self_shadow_pass()
 {
 	for (auto p : primitives_)
 	{
-		p->draw_shadow_pass(this->renderContext);
+		p->draw_shadow_pass(this->render_context_);
 	}
 	return 1;
 }
@@ -59,7 +59,7 @@ int mesh_3d::draw_self_custom_pass(shader_program* shader_program)
 {
 	for (auto p : primitives_)
 	{
-		p->draw_custom_pass(this->renderContext, shader_program);
+		p->draw_custom_pass(this->render_context_, shader_program);
 	}
 	return 1;
 }

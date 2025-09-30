@@ -44,7 +44,7 @@ void primitive_instance::draw_shadow_pass(render_context* render_context) const
 {
 	render_context->light_pass_depth_only_shader->use();
 	render_context->light_pass_depth_only_shader->
-	                setUniformMatrix4("mMatrix", value_ptr(parent_->getGlobalTransform()));
+	                setUniformMatrix4("mMatrix", value_ptr(parent_->get_global_transform()));
 	render_context->light_pass_depth_only_shader->setUniformMatrix4("lightSpaceMatrix",
 	                                                                value_ptr(
 		                                                                render_context->light->

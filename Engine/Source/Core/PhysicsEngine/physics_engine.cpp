@@ -73,8 +73,8 @@ void physics_engine::evaluate_physics_step(double delta_t)
 	//calculate spring forces
 	for (auto spring : springs_)
 	{
-		auto pos_1 = spring->point_1->get_parent()->getWorldPosition();
-		auto pos_2 = spring->point_2->get_parent()->getWorldPosition();
+		auto pos_1 = spring->point_1->get_parent()->get_world_position();
+		auto pos_2 = spring->point_2->get_parent()->get_world_position();
 		auto l = distance(pos_1, pos_2);
 		auto force_direction = (pos_1 - pos_2) / l;
 		auto f = -spring->stiffness * (l - spring->initial_length);
@@ -124,8 +124,8 @@ bool physics_engine::add_spring(mass_spring_point* point_1, mass_spring_point* p
 			return false;
 		}
 	}
-	const auto distance = glm::distance(point_1->get_parent()->getWorldPosition(),
-	                                    point_2->get_parent()->getWorldPosition());
+	const auto distance = glm::distance(point_1->get_parent()->get_world_position(),
+	                                    point_2->get_parent()->get_world_position());
 	const auto new_spring = new spring(point_1, point_2, stiffness, distance);
 	springs_.push_back(new_spring);
 	return true;

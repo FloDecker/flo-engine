@@ -21,7 +21,7 @@ public:
     void calculateView();
     camera *get_camera() const;
 protected:
-    int drawSelf() override;
+    int draw_self() override;
 };
 
 

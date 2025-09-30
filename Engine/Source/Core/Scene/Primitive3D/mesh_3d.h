@@ -16,7 +16,7 @@ class mesh_3d : public object_3d, public i_set_material
 	std::vector<primitive_instance*> primitives_;
 
 protected:
-	int drawSelf() override;
+	int draw_self() override;
 	int draw_self_shadow_pass() override;
 	int draw_self_custom_pass(shader_program* shader_program) override;
 

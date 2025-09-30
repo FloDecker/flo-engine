@@ -17,13 +17,13 @@ void object_info_gui::gui_tick()
 		disabled = false;
 
 		name += scene_->get_selected_object()->name;
-		pos[0] = scene_->get_selected_object()->getWorldPosition().x;
-		pos[1] = scene_->get_selected_object()->getWorldPosition().y;
-		pos[2] = scene_->get_selected_object()->getWorldPosition().z;
+		pos[0] = scene_->get_selected_object()->get_world_position().x;
+		pos[1] = scene_->get_selected_object()->get_world_position().y;
+		pos[2] = scene_->get_selected_object()->get_world_position().z;
 
-		rot[0] = scene_->get_selected_object()->getLocalRotationDegrees().x;
-		rot[1] = scene_->get_selected_object()->getLocalRotationDegrees().y;
-		rot[2] = scene_->get_selected_object()->getLocalRotationDegrees().z;
+		rot[0] = scene_->get_selected_object()->get_local_rotation_degrees().x;
+		rot[1] = scene_->get_selected_object()->get_local_rotation_degrees().y;
+		rot[2] = scene_->get_selected_object()->get_local_rotation_degrees().z;
 
 		scale[0] = scene_->get_selected_object()->get_scale().x;
 		scale[1] = scene_->get_selected_object()->get_scale().y;
@@ -60,7 +60,7 @@ void object_info_gui::gui_tick()
 	if (scene_->has_selected_object() && transform_changed)
 	{
 		scene_->get_selected_object()->set_position_global(pos[0], pos[1], pos[2]);
-		scene_->get_selected_object()->setRotationLocalDegrees(rot[0], rot[1], rot[2]);
-		scene_->get_selected_object()->setScale(scale[0], scale[1], scale[2]);
+		scene_->get_selected_object()->set_rotation_local_degrees(rot[0], rot[1], rot[2]);
+		scene_->get_selected_object()->set_scale(scale[0], scale[1], scale[2]);
 	}
 }

@@ -261,7 +261,7 @@ void shader_program::add_header_uniforms(object_3d* object_3d, render_context* r
 {
 	if (flag_include_default_header_)
 	{
-		this->setUniformMatrix4("mMatrix", value_ptr(object_3d->getGlobalTransform()));
+		this->setUniformMatrix4("mMatrix", value_ptr(object_3d->get_global_transform()));
 		this->setUniformMatrix4("vMatrix", value_ptr(*renderContext->camera->getView()));
 		this->setUniformMatrix4("pMatrix", value_ptr(*renderContext->camera->getProjection()));
 		this->set_uniform_vec3_f("cameraPosWS", value_ptr(*renderContext->camera->getWorldPosition()));

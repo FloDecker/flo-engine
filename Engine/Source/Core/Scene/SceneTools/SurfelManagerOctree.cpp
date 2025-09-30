@@ -226,7 +226,7 @@ void SurfelManagerOctree::generate_surfels_via_compute_shader() const
 			std::uniform_real_distribution<float> float_dist_0_1(0.0f, 1.0f);
 			insert_surfel_compute_shader->use();
 			insert_surfel_compute_shader->set_uniform_vec3_f("camera_position",
-			                                                 glm::value_ptr(camera_->getWorldPosition()));
+			                                                 glm::value_ptr(camera_->get_world_position()));
 
 			insert_surfel_compute_shader->setUniformMatrix4("projection_matrix",
 			                                                glm::value_ptr(*camera_->get_camera()->getProjection()));

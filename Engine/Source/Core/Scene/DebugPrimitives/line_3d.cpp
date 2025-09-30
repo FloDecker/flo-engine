@@ -13,17 +13,17 @@ line_3d::line_3d(object_3d* parent, glm::vec3 pos_0, glm::vec3 pos_1): object_3d
 	set_positions(pos_0, pos_1);
 }
 
-int line_3d::drawSelf()
+int line_3d::draw_self()
 {
 	global_context_->default_color_debug_shader->use();
-	global_context_->default_color_debug_shader->setUniformMatrix4("mMatrix", value_ptr(this->transformGlobal));
+	global_context_->default_color_debug_shader->setUniformMatrix4("mMatrix", value_ptr(this->transform_global_));
 	global_context_->default_color_debug_shader->setUniformMatrix4(
-		"vMatrix", value_ptr(*this->renderContext->camera->getView()));
+		"vMatrix", value_ptr(*this->render_context_->camera->getView()));
 	global_context_->default_color_debug_shader->setUniformMatrix4(
-		"pMatrix", value_ptr(*this->renderContext->camera->getProjection()));
+		"pMatrix", value_ptr(*this->render_context_->camera->getProjection()));
 	global_context_->default_color_debug_shader->set_uniform_vec3_f("cameraPosWS",
 	                                                                value_ptr(
-		                                                                *this->renderContext->camera->
+		                                                                *this->render_context_->camera->
 		                                                                       getWorldPosition()));
 	global_context_->default_color_debug_shader->set_uniform_vec3_f("color", value_ptr(color));
 	global_context_->global_primitives.line->draw();
@@ -35,9 +35,9 @@ void line_3d::set_positions(glm::vec3 pos_0, glm::vec3 pos_1)
 	this->pos_0 = pos_0;
 	this->pos_1 = pos_1;
 	float distance = glm::distance(pos_0, pos_1);
-	this->setScale(distance, distance, distance);
+	this->set_scale(distance, distance, distance);
 	this->set_position_global(pos_0);
 	auto direction_normalized = normalize(pos_0 - pos_1);
 
-	setRotationLocal(quatLookAt(direction_normalized, vec_y));
+	set_rotation_local(quatLookAt(direction_normalized, vec_y));
 }

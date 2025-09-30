@@ -8,17 +8,17 @@ cube_3d::cube_3d(object_3d* parent) : object_3d(parent)
 	cube_->load();
 }
 
-int cube_3d::drawSelf()
+int cube_3d::draw_self()
 {
 	global_context_->default_color_debug_shader->use();
-	global_context_->default_color_debug_shader->setUniformMatrix4("mMatrix", value_ptr(this->transformGlobal));
+	global_context_->default_color_debug_shader->setUniformMatrix4("mMatrix", value_ptr(this->transform_global_));
 	global_context_->default_color_debug_shader->setUniformMatrix4(
-		"vMatrix", value_ptr(*this->renderContext->camera->getView()));
+		"vMatrix", value_ptr(*this->render_context_->camera->getView()));
 	global_context_->default_color_debug_shader->setUniformMatrix4(
-		"pMatrix", value_ptr(*this->renderContext->camera->getProjection()));
+		"pMatrix", value_ptr(*this->render_context_->camera->getProjection()));
 	global_context_->default_color_debug_shader->set_uniform_vec3_f("cameraPosWS",
 	                                                                value_ptr(
-		                                                                *this->renderContext->camera->
+		                                                                *this->render_context_->camera->
 		                                                                       getWorldPosition()));
 	global_context_->default_color_debug_shader->set_uniform_vec3_f("color", value_ptr(color));
 	cube_->draw();

@@ -93,7 +93,7 @@ void rigid_body::step(float delta)
 	auto parent_rot = parent->get_quaternion_rotation();
 	auto rot = parent_rot + (delta / 2) * (glm::quat(0, angular_velocity_.x, angular_velocity_.y, angular_velocity_.z) *
 		parent_rot);
-	parent->setRotationLocal(rot);
+	parent->set_rotation_local(rot);
 
 	angular_momentum_ += delta * torque_;
 	angular_momentum_ += current_angular_impulse;

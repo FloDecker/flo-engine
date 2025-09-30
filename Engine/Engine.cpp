@@ -294,7 +294,7 @@ int main()
 
 	//ADD DIRECT LIGHT
 	auto direct_scene_light = new direct_light(current_scene->get_root(), 2048, 2048);
-	direct_scene_light->setRotationLocalDegrees(-44, -9, 0);
+	direct_scene_light->set_rotation_local_degrees(-44, -9, 0);
 	direct_scene_light->intensity = 2.5;
 	direct_scene_light->set_light_settings(150,0.01,100,60);
 
@@ -308,55 +308,55 @@ int main()
 	object_plane->name = "plane_light";
 	object_plane->set_material(grey_shader);
 	object_plane->set_position_global(0, 3, 0);
-	object_plane->setRotationLocalDegrees(-90, 0, 0);
-	object_plane->setScale(255, 255, 1);
+	object_plane->set_rotation_local_degrees(-90, 0, 0);
+	object_plane->set_scale(255, 255, 1);
 
 	auto object_house = new mesh_3d(current_scene->get_root(), me_test_building);
 	object_house->name = "object_house";
 	object_house->set_material(grey_shader);
 	object_house->set_position_global(-40,-2,4);
-	object_house->setRotationLocalDegrees(-90,0,0);
+	object_house->set_rotation_local_degrees(-90,0,0);
 
 	auto object_landscape = new mesh_3d(current_scene->get_root(), me_test_landscape);
 	object_landscape->name = "object_landscape";
 	object_landscape->set_material(green_shader);
 	object_landscape->set_position_global(0,0,0);
-	object_landscape->setRotationLocalDegrees(-90,0,0);
-	object_landscape->setScale(2);
+	object_landscape->set_rotation_local_degrees(-90,0,0);
+	object_landscape->set_scale(2);
 
 	auto object_brutalist = new mesh_3d(current_scene->get_root(), me_brutalist);
 	object_brutalist->name = "object_brutalist";
 	object_brutalist->set_material(grey_shader);
 	object_brutalist->set_position_global(-12,-40,40);
-	object_brutalist->setRotationLocal(0,0,0);
+	object_brutalist->set_rotation_local(0,0,0);
 
 	auto object_city = new mesh_3d(current_scene->get_root(), me_city);
 	object_city->name = "object_city";
 	object_city->set_material(grey_shader);
 	object_city->set_position_global(-12,-20,40);
-	object_city->setRotationLocal(-90,0,0);
+	object_city->set_rotation_local(-90,0,0);
 
 	
 	auto object_simple_building = new mesh_3d(current_scene->get_root(), me_simple_building);
 	object_simple_building->name = "object_simple_building";
 	object_simple_building->set_material(grey_shader);
 	object_simple_building->set_position_global(-90,2,0);
-	object_simple_building->setRotationLocalDegrees(-90,-90,0);
-	object_simple_building->setScale(1.5f);
+	object_simple_building->set_rotation_local_degrees(-90,-90,0);
+	object_simple_building->set_scale(1.5f);
 	
 	auto object_temple = new mesh_3d(current_scene->get_root(), me_temple);
 	object_temple->name = "me_temple";
 	object_temple->set_material(grey_shader);
 	object_temple->set_position_global(28,2,6);
-	object_temple->setRotationLocalDegrees(-90,-90,0);
-	object_temple->setScale(2);
+	object_temple->set_rotation_local_degrees(-90,-90,0);
+	object_temple->set_scale(2);
 
 	
 	auto object_sphere = new mesh_3d(current_scene->get_root(), sphere);
 	object_sphere->name = "sphere";
 	object_sphere->set_material(grey_shader);
 	object_sphere->set_position_global(0,0,0);
-	object_sphere->setRotationLocal(0,0,0);
+	object_sphere->set_rotation_local(0,0,0);
 
 
 	//WIDNOWS
@@ -528,12 +528,12 @@ int main()
 				auto r = dynamic_cast<rigid_body*>(modifier);
 				if (r != nullptr)
 				{
-					glm::vec3 handler_delta = (current_scene->handle()->getWorldPosition() - current_scene->handle()->last_pos_) *
+					glm::vec3 handler_delta = (current_scene->handle()->get_world_position() - current_scene->handle()->last_pos_) *
 						static_cast<float>(1.0f / editorRenderContext->deltaTime);
 					r->set_velocity(handler_delta);
 					r->set_angular_momentum(glm::vec3());
 					r->skip_next_step = true;
-					current_scene->handle()->last_pos_ = current_scene->handle()->getWorldPosition();
+					current_scene->handle()->last_pos_ = current_scene->handle()->get_world_position();
 					//printf("handler delta = %s\n",glm::to_string(handler_delta).c_str());
 				}
 			}
@@ -732,21 +732,21 @@ void processInput(camera_3d* camera3D, scene* scene_context, GLFWwindow* window)
 		{
 			cursorDelta = mousePos - mouseLockPos;
 			glfwSetCursorPos(window, mouseLockPos.x, mouseLockPos.y);
-			camera3D->setRotationLocal(
+			camera3D->set_rotation_local(
 				glm::vec3(glm::radians(cursorDelta.y * CAMERA_ROTATION_SPEED),
-				          glm::radians(cursorDelta.x * CAMERA_ROTATION_SPEED), 0) + camera3D->getLocalRotation());
+				          glm::radians(cursorDelta.x * CAMERA_ROTATION_SPEED), 0) + camera3D->get_local_rotation());
 		}
 		else
 		{
 			auto inverse_projection = inverse(*(camera3D->getRenderContext()->camera->getProjection()));
-			auto inverse_view = camera3D->getGlobalTransform();
+			auto inverse_view = camera3D->get_global_transform();
 
 			auto ray_target = inverse_projection * glm::vec4(mouseNormalized.x * 2 - 1, -mouseNormalized.y * 2 + 1, 1.0,
 			                                                 1.0);
 			ray_target.w = 0;
 
 			auto ray_direction = inverse_view * normalize(ray_target);
-			auto ray_origin = camera3D->getWorldPosition();
+			auto ray_origin = camera3D->get_world_position();
 
 
 			if (mouseButtonsReleased[GLFW_MOUSE_BUTTON_LEFT])
@@ -792,7 +792,7 @@ void processInput(camera_3d* camera3D, scene* scene_context, GLFWwindow* window)
 	}
 	if (keyClicked[GLFW_KEY_F] && current_scene->has_selected_object())
 	{
-		auto pos = current_scene->get_selected_object()->getWorldPosition() - camera3D->getForwardVector() * 10.0f;
+		auto pos = current_scene->get_selected_object()->get_world_position() - camera3D->get_forward_vector() * 10.0f;
 		camera3D->set_position_global(pos);
 	}
 
@@ -806,13 +806,13 @@ void processInput(camera_3d* camera3D, scene* scene_context, GLFWwindow* window)
 
 	if ((cameraInput.x > 0 || cameraInput.y > 0)) cameraInput = normalize(cameraInput);
 
-	camera3D->setPositionLocal(
+	camera3D->set_position_local(
 
-		camera3D->getForwardVector() *
+		camera3D->get_forward_vector() *
 		static_cast<float>(cameraInput.x * camera3D->getRenderContext()->deltaTime *
 			CAMERA_SPEED) +
-		camera3D->getRightVector() *
+		camera3D->get_right_vector() *
 		static_cast<float>(cameraInput.y * camera3D->getRenderContext()->deltaTime *
 			CAMERA_SPEED) +
-		camera3D->getWorldPosition());
+		camera3D->get_world_position());
 }
