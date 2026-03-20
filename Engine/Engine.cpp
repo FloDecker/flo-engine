@@ -244,12 +244,7 @@ int main()
 	me_city->initializeVertexArrays();
 
 	//init shaders
-
-	//auto* gaussian_gi_shader = new ShaderProgram();
-	//gaussian_gi_shader->loadFromFile("EngineContent/Shader/GaussianGI.glsl");
-	//gaussian_gi_shader->compileShader();
-
-
+	
 	auto* worldPosMat = new shader_program();
 	worldPosMat->loadFromFile("EngineContent/Shader/WorldPosition.glsl");
 	worldPosMat->compileShader();
@@ -268,24 +263,7 @@ int main()
 	
 
 	/////ADD SCENE GEOMETRY:
-
 	
-	auto collision_test_cube_1 = new mesh_3d(current_scene->get_root(), cube);
-	collision_test_cube_1->name = "collision_test_cube_1";
-	collision_test_cube_1->set_position_global(0, -3, 0);
-	collision_test_cube_1->add_modifier(new box_collider(collision_test_cube_1));
-
-	auto rigid_body_test_cube_1 = new rigid_body(collision_test_cube_1);
-	rigid_body_test_cube_1->gravity_enabled = false;
-	rigid_body_test_cube_1->is_fixed = true;
-	collision_test_cube_1->add_modifier(rigid_body_test_cube_1);
-
-	auto collision_test_cube_2 = new mesh_3d(current_scene->get_root(), cube);
-	collision_test_cube_2->name = "collision_test_cube_2";
-	collision_test_cube_2->add_modifier(new box_collider(collision_test_cube_2));
-	collision_test_cube_2->add_modifier(new rigid_body(collision_test_cube_2));
-	
-
 	auto sky_sphere = new sky_box_simple_sky_sphere(current_scene->get_root());
 	//auto sky_sphere = new sky_box_atmospheric_scattering(current_scene->get_root());
 	

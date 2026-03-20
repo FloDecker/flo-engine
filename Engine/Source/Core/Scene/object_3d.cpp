@@ -11,7 +11,7 @@ object_3d::object_3d(object_3d* parent)
 	this->parent = parent;
 	this->scene_ = parent->scene_;
 	this->global_context_ = parent->global_context_;
-	parent->children.push_back(this);
+	parent->children_.push_back(this);
 }
 
 object_3d::object_3d()
@@ -41,7 +41,7 @@ int object_3d::draw_(struct render_context* parentRenderContext)
 		m->on_parent_draw();
 	}
 
-	for (auto& child : children)
+	for (auto& child : children_)
 	{
 		child->draw_(parentRenderContext);
 	}
@@ -163,12 +163,12 @@ scene* object_3d::get_scene() const
 
 std::vector<object_3d*>& object_3d::get_children()
 {
-	return children;
+	return children_;
 }
 
 object_3d* object_3d::get_child_by_tag(std::string* tag)
 {
-	for (auto child : children)
+	for (auto child : children_)
 	{
 		if (child->has_tag(*tag)) return child;
 	}
@@ -184,7 +184,7 @@ void object_3d::ui_get_scene_structure_recursively(ImGuiTreeNodeFlags flags)
 		{
 			scene_->select_object(this);
 		}
-		for (auto& child : this->children)
+		for (auto& child : this->children_)
 		{
 			child->ui_get_scene_structure_recursively(flags);
 		}
@@ -374,7 +374,7 @@ void object_3d::recalculate_global_transform()
 {
 	this->transform_global_ = (parent) ? parent->transform_global_ * this->transform_local_ : this->transform_local_;
 	this->global_transform_inverse_ = inverse(this->transform_global_);
-	for (auto child : this->children)
+	for (auto child : this->children_)
 	{
 		child->recalculate_global_transform();
 	}

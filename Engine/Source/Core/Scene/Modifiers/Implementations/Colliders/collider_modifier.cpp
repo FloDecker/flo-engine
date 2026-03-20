@@ -38,12 +38,6 @@ collider_modifier::collider_modifier(object_3d* parent_game_object_3d, collision
 	}
 }
 
-
-int collider_modifier::get_id()
-{
-	return MODIFIER_ID;
-}
-
 void collider_modifier::on_parent_recalculate_transforms()
 {
 	calculate_world_space_bounding_box();

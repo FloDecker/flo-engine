@@ -32,8 +32,7 @@ class rigid_body final : public physics_object_modifier
 
 public:
 	rigid_body(object_3d* parent_game_object_3d);
-	int get_id() override;
-
+	int get_id() const override { return 10; }
 	void step(float delta);
 	void apply_force_at_vertex(unsigned int vertex_id, glm::vec3 force);
 	void apply_force_ws(glm::vec3 direction_ws, glm::vec3 pos_ws, float force);

@@ -47,11 +47,6 @@ rigid_body::rigid_body(object_3d* parent_game_object_3d)
 	update_angular_velocity();
 }
 
-int rigid_body::get_id()
-{
-	return 10;
-}
-
 void rigid_body::calculate_torque_and_force()
 {
 	torque_ = glm::vec3(0, 0, 0);

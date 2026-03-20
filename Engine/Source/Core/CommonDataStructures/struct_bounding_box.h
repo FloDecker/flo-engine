@@ -3,8 +3,8 @@
 
 struct struct_bounding_box
 {
-	glm::vec3 min;
-	glm::vec3 max;
+	glm::vec3 min = {0,0,0};
+	glm::vec3 max = {0,0,0};
 };
 
 struct StructCenteredBoundingBox

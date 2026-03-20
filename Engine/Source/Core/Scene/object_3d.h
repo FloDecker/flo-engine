@@ -46,7 +46,7 @@ class object_3d
 	glm::vec3 scale_ = {1.0, 1.0, 1.0};
 
 	//hierarchy
-	std::vector<object_3d*> children;
+	std::vector<object_3d*> children_;
 	object_3d* parent = nullptr;
 
 

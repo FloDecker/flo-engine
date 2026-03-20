@@ -17,8 +17,8 @@ public:
 	void draw_gui() override;
 	explicit collider_modifier(object_3d* parent_game_object_3d, collision_channel default_channel = VISIBILITY);
 	rigid_body* associated_rigid_body;
-	int get_id() override;
 	static int MODIFIER_ID;
+	int get_id() const override { return MODIFIER_ID; }
 
 	bool debug_draw_axis_aligned_bounding_box = false;
 	void on_parent_recalculate_transforms() override;
@@ -59,6 +59,6 @@ public:
 
 protected:
 	virtual struct_bounding_box calculate_world_space_bounding_box_internal_() = 0;
-	struct_bounding_box current_world_space_bounding_box_;
+	struct_bounding_box current_world_space_bounding_box_ = {};
 	std::set<collision_channel> collision_channels_;
 };

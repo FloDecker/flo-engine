@@ -10,7 +10,7 @@
 #include "SceneTools/SurfelManagerOctree.h"
 #include "../Renderer/Texture/texture_buffer_object.h"
 
-scene_root::scene_root(global_context* global_context, scene* scene): object_3d()
+scene_root::scene_root(global_context* global_context, scene* scene)
 {
 	global_context_ = global_context;
 	this->scene_ = scene;
@@ -18,7 +18,7 @@ scene_root::scene_root(global_context* global_context, scene* scene): object_3d(
 
 int scene_root::draw_entry_point(render_context* render_context) const
 {
-	for (auto& child : children)
+	for (auto& child : children_)
 	{
 		child->draw_(render_context);
 	}
