@@ -796,6 +796,13 @@ void processInput(camera_3d* camera3D, scene* scene_context, GLFWwindow* window)
 		camera3D->set_position_global(pos);
 	}
 
+	if (keyClicked[GLFW_KEY_DELETE] && current_scene->has_selected_object())
+	{
+		auto selected_object = current_scene->get_selected_object();
+		current_scene->deselect();
+		selected_object->destroy();
+	}
+
 	if (keyClicked[GLFW_KEY_H]) show_engine_ui = !show_engine_ui;
 	
 	auto cameraInput = glm::vec2(0, 0);
