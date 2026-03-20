@@ -18,6 +18,9 @@ protected:
 	int draw_self_shadow_pass() override;
 	int draw_self_custom_pass(shader_program* shader_program) override;
 
+public:
+	~a_single_primitive();
+
 private:
 	primitive_instance* primitive_;
 };

@@ -6,16 +6,30 @@
 #include "gtx/string_cast.hpp"
 #include "scene.h"
 
+
 object_3d::object_3d(object_3d* parent)
 {
 	this->parent = parent;
 	this->scene_ = parent->scene_;
 	this->global_context_ = parent->global_context_;
-	parent->children.push_back(this);
+	parent->children_.push_back(this);
 }
 
 object_3d::object_3d()
 {
+	this->parent = nullptr;
+	this->scene_ = nullptr;
+	this->global_context_ = nullptr;
+}
+
+void object_3d::deallocate()
+{
+	on_destroy();
+	for (const auto child: children_)
+	{
+		child->deallocate();
+	}
+	delete this;
 }
 
 int object_3d::draw_(struct render_context* parentRenderContext)
@@ -36,12 +50,11 @@ int object_3d::draw_(struct render_context* parentRenderContext)
 		this->draw_self();
 	}
 
-	for (auto m : modifiers_)
-	{
+	for (const auto& m : modifiers_) {
 		m->on_parent_draw();
 	}
-
-	for (auto& child : children)
+	
+	for (auto& child : children_)
 	{
 		child->draw_(parentRenderContext);
 	}
@@ -68,6 +81,10 @@ void object_3d::addChild(object_3d* child)
 object_3d* object_3d::get_parent() const
 {
 	return parent;
+}
+
+void object_3d::on_destroy()
+{
 }
 
 int object_3d::draw_self()
@@ -163,12 +180,12 @@ scene* object_3d::get_scene() const
 
 std::vector<object_3d*>& object_3d::get_children()
 {
-	return children;
+	return children_;
 }
 
 object_3d* object_3d::get_child_by_tag(std::string* tag)
 {
-	for (auto child : children)
+	for (auto child : children_)
 	{
 		if (child->has_tag(*tag)) return child;
 	}
@@ -178,21 +195,34 @@ object_3d* object_3d::get_child_by_tag(std::string* tag)
 void object_3d::ui_get_scene_structure_recursively(ImGuiTreeNodeFlags flags)
 {
 	if (IGNORE_IN_SCENE_TREE_VIEW) return;
-	if (ImGui::TreeNodeEx((this->name.empty()) ? "..." : this->name.c_str(), flags))
+
+	
+	bool node_open = ImGui::TreeNodeEx(
+		this->name.empty() ? "..." : this->name.c_str(),
+		this == scene_->get_selected_object() ? flags |= ImGuiTreeNodeFlags_Selected : flags);
+	
+	if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen())
 	{
-		if (ImGui::IsItemClicked())
-		{
-			scene_->select_object(this);
-		}
-		for (auto& child : this->children)
+		scene_->select_object(this);
+	}
+
+	
+	if (node_open)
+	{
+		for (auto& child : this->children_)
 		{
 			child->ui_get_scene_structure_recursively(flags);
 		}
 		ImGui::TreePop();
 	}
+	
 }
 
 void object_3d::draw_object_specific_ui()
+{
+}
+
+object_3d::~object_3d()
 {
 }
 
@@ -299,14 +329,14 @@ void object_3d::move_global(const glm::vec3& movement_vector)
 }
 
 
-void object_3d::add_modifier(modifier* modifier)
+void object_3d::add_modifier(std::unique_ptr<modifier> m)
 {
-	this->modifiers_.push_back(modifier);
+	this->modifiers_.push_back(std::move(m));
 }
 
 void object_3d::draw_modifier_ui() const
 {
-	for (auto modifier : modifiers_)
+	for (const auto& modifier : modifiers_)
 	{
 		modifier->draw_gui();
 	}
@@ -315,11 +345,11 @@ void object_3d::draw_modifier_ui() const
 std::vector<modifier*> object_3d::get_modifiers_by_id(const int id) const
 {
 	auto result = std::vector<modifier*>();
-	for (auto modifier : modifiers_)
+	for (const auto& modifier : modifiers_)
 	{
 		if (modifier->get_id() == id)
 		{
-			result.push_back(modifier);
+			result.push_back(modifier.get());
 		}
 	}
 	return result;
@@ -374,11 +404,11 @@ void object_3d::recalculate_global_transform()
 {
 	this->transform_global_ = (parent) ? parent->transform_global_ * this->transform_local_ : this->transform_local_;
 	this->global_transform_inverse_ = inverse(this->transform_global_);
-	for (auto child : this->children)
+	for (auto child : this->children_)
 	{
 		child->recalculate_global_transform();
 	}
-	for (auto m : modifiers_)
+	for (const auto& m : modifiers_)
 	{
 		m->on_parent_recalculate_transforms();
 	}
@@ -387,6 +417,11 @@ void object_3d::recalculate_global_transform()
 
 
 //tags
+
+void object_3d::destroy()
+{
+	deallocate();
+}
 
 void object_3d::add_tag(std::string tag)
 {

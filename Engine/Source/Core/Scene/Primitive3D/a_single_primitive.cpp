@@ -23,3 +23,7 @@ int a_single_primitive::draw_self_custom_pass(shader_program* shader_program)
 	primitive_->draw_custom_pass(this->render_context_, shader_program);
 	return 1;
 }
+
+a_single_primitive::~a_single_primitive()
+{
+}

@@ -38,7 +38,7 @@ class object_3d
 
 	object_3d(); //friend class SceneRoot overwrites this since it's the only Object3D without parent
 	std::vector<unsigned int> tags_; //tags associated with this object
-	std::vector<modifier*> modifiers_ = std::vector<modifier*>(); //modifiers of this game object
+	std::vector<std::unique_ptr<modifier>> modifiers_ = std::vector<std::unique_ptr<modifier>>(); //modifiers of this game object
 	//transforms
 	glm::vec3 rotation_ = {0.0, 0.0, 0.0};
 	glm::quat rotation_quat_ = glm::identity<glm::quat>();
@@ -46,9 +46,11 @@ class object_3d
 	glm::vec3 scale_ = {1.0, 1.0, 1.0};
 
 	//hierarchy
-	std::vector<object_3d*> children;
+	std::vector<object_3d*> children_;
 	object_3d* parent = nullptr;
-
+	
+	void deallocate();
+	
 
 	glm::mat4 global_transform_inverse_ = glm::identity<glm::mat4>();
 
@@ -66,6 +68,11 @@ public:
 	bool visible = true;
 	std::string name;
 
+	
+	/**
+	 * use this to destroy the object and its children
+	 */
+	void destroy();
 
 	//TAGS
 	void add_tag(std::string tag);
@@ -99,7 +106,7 @@ public:
 	void move_global(float x, float y, float z);
 
 	//Modifiers
-	void add_modifier(modifier* modifier);
+	void add_modifier(std::unique_ptr<modifier> m);
 	void draw_modifier_ui() const;
 	std::vector<modifier*> get_modifiers_by_id(int id) const;
 	//TODO: make modifiers removable
@@ -136,12 +143,14 @@ public:
 	object_3d* get_parent() const;
 	std::vector<object_3d*>& get_children();
 	object_3d* get_child_by_tag(std::string* tag);
+	
 
 	//UI
 	void ui_get_scene_structure_recursively(ImGuiTreeNodeFlags flags);
 	virtual void draw_object_specific_ui();
 
 protected:
+	virtual ~object_3d();
 	scene* scene_;
 	glm::mat4 transform_local_ = glm::mat4(1.0f); //local transform
 	glm::mat4 transform_global_ = glm::mat4(1.0f); //global transform is recalculated for each frame //TODO: may optimize
@@ -151,7 +160,8 @@ protected:
 	glm::vec3 forward_vector_local_ = glm::vec3(0, 0, 1);
 	glm::vec3 upward_vector_local_ = glm::vec3(0, 1, 0);
 	glm::vec3 right_vector_local_ = glm::vec3(1, 0, 0);
-	
+
+	virtual void on_destroy(); //called before object is deleted
 	virtual int draw_self(); //implement drawing code here,its executed when traversing the scene tree every frame 
 	virtual int draw_self_shadow_pass(); //called when running shadow pass
 	virtual int draw_self_custom_pass(shader_program* shader_program); //called when running custom pass

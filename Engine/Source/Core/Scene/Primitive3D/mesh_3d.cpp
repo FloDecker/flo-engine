@@ -13,8 +13,8 @@ mesh_3d::mesh_3d(object_3d* parent, ::mesh* mesh) : object_3d(parent)
 		auto p = new primitive_instance(this, v, s);
 		primitives_.push_back(p);
 	}
-	auto f = new mesh_collider(this, mesh);
-	add_modifier(f);
+
+	add_modifier(std::make_unique<mesh_collider>(this, mesh));
 }
 
 bool mesh_3d::set_material(shader_program* shader_program)

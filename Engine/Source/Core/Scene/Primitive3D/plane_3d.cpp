@@ -7,5 +7,6 @@ plane_3d::plane_3d(object_3d* parent): a_single_primitive(
 	parent, new primitive_instance(this, parent->get_scene()->get_global_context()->global_primitives.plane))
 {
 	this->name = "Plane";
-	add_modifier(new box_collider(this, {0.5, 0.5, 0.01}, {-0.5, -0.5, -0.01}));
+	const auto p = new box_collider(this, {0.5, 0.5, 0.01}, {-0.5, -0.5, -0.01});
+	add_modifier(std::unique_ptr<box_collider>(p));
 }
