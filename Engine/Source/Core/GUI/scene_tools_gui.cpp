@@ -15,6 +15,10 @@ void scene_tools_gui::gui_tick()
 
 
 	
-	scene_->get_surfel_manager()->draw_ui();
+	if (scene_->get_surfel_manager() != nullptr)
+	{
+		scene_->get_surfel_manager()->draw_ui();
+
+	}
 	ImGui::End();
 }

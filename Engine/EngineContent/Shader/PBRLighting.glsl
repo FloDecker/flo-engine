@@ -22,9 +22,6 @@ uniform sampler2D gEmissive;
 uniform sampler2D dpeth_framebuffer;
 uniform sampler2D gRoughnessMetallicAo;
 uniform sampler2D light_pass_result;
-uniform sampler2D gSurfels;
-uniform sampler2D surfel_framebuffer_metadata_0;
-uniform sampler2D surfel_framebuffer_metadata_1;
 uniform usampler2D gRenderFlags;
 
 
@@ -39,7 +36,6 @@ layout (std140,  binding = 1) uniform DIRECT_LIGHT_UNIFORMS
 };
 
 uniform vec3 cameraPosWs;
-//surfels
 
 
 
@@ -48,7 +44,6 @@ uniform vec3 cameraPosWs;
 #define FLOAT_MAX 200000.0
 #define GAUSSIAN_SAMPLES 512
 
-uint bitmask_surfel_amount = 0x00FFFFFF;
 float total_extension = 512.0;
 
 float _diffuseMaterialConstant = 0.8;
@@ -62,16 +57,6 @@ float _ambientLightIntensity = 1;
 vec3 _object_color = vec3(1.0);
 
 float bias = 0.01;
-struct Surfel {
-    vec4 mean_r;
-    vec4 normal;
-    vec4 albedo;
-    vec4 radiance_ambient; //radiance without surface irradiance and direct light 
-    vec4 radiance_direct_and_surface; //radiance contribution from direct light and surface
-    uint[8] copy_locations; //global adresses where this exact surfel can be found
-};
-
-
 
 float random (vec2 st, float seed) {
     return fract(sin(dot(st.xy,
@@ -246,7 +231,7 @@ float in_light_map_shadow(vec3 vertexPosWs) {
 
 /////////////////
 
-vec3 phong(vec3 vertexPosWs, vec3 normalWS, vec3 albedo, vec3 surfel_buffer, bool has_surfel){
+vec3 phong(vec3 vertexPosWs, vec3 normalWS, vec3 albedo){
     vec3 lightDir = normalize(direct_light_direction);
     vec3 viewDir = normalize(cameraPosWs-vertexPosWs);
 
@@ -271,7 +256,7 @@ vec3 phong(vec3 vertexPosWs, vec3 normalWS, vec3 albedo, vec3 surfel_buffer, boo
     
     vec3 diffuse_part = _light_diffuse_intensity * in_light * albedo * direct_light_color;
     vec3 specular_part = specIntensity * in_light * direct_light_color * direct_light_intensity;
-    vec3 ambient_part = _ambientLightIntensity * _ambientMaterialConstant * (has_surfel ? surfel_buffer:get_ao_color());
+    vec3 ambient_part = vec3(_ambientLightIntensity) * _ambientMaterialConstant;
 
     return diffuse_part + specular_part + ambient_part;
 }
@@ -313,7 +298,7 @@ vec3 fresnelSchlick(float cosTheta, vec3 F0)
     return F0 + (1.0 - F0) * pow(clamp(1.0 - cosTheta, 0.0, 1.0), 5.0);
 }
 
-vec3 calculate_pbr_lighting (vec3 WorldPos, vec3 Normal, vec3 albedo, float roughness, float metallic, float ao, vec3 emissive, vec4 surfel_buffer) {
+vec3 calculate_pbr_lighting (vec3 WorldPos, vec3 Normal, vec3 albedo, float roughness, float metallic, float ao, vec3 emissive) {
     vec3 N = normalize(Normal);
     vec3 V = normalize(cameraPosWs - WorldPos);
 
@@ -352,7 +337,7 @@ vec3 calculate_pbr_lighting (vec3 WorldPos, vec3 Normal, vec3 albedo, float roug
     Lo += (kD * albedo / PI + specular) * radiance * NdotL;
     
     
-    vec3 ambient = clamp(surfel_buffer.rgb, vec3(0.0), vec3(1.0))* ao * albedo;
+    vec3 ambient = vec3(0.1) * ao * albedo;
     vec3 color = ambient + Lo + emissive;
     return vec3( color);
 }
@@ -368,7 +353,6 @@ void main()
     vec3 pos_ws = vec3(texture(gPos, TexCoords_scaled));
     vec3 emissive = vec3(texture(gEmissive, TexCoords_scaled));
     vec3 RoughnessMetallicAo = vec3(texture(gRoughnessMetallicAo, TexCoords_scaled));
-    vec4 surfel_buffer = vec4(texture(gSurfels, TexCoords_scaled));
     float depth = texture(dpeth_framebuffer, TexCoords_scaled).x;
     uint flags = texture(gRenderFlags, TexCoords_scaled).r;
     vec3 lightmap = texture(direct_light_map_texture, TexCoords_scaled).rgb;
@@ -376,9 +360,7 @@ void main()
 
     final_color = vec3(0.0);
     if (flags == 0) {
-        //final_color = phong(pos_ws, normal_ws, albedo, surfel_buffer.rgb, surfel_buffer.w > 0);
-        //final_color = calculate_pbr_lighting(pos_ws, normal_ws, albedo, RoughnessMetallicAo.r, RoughnessMetallicAo.g, RoughnessMetallicAo.b, surfel_buffer);
-        final_color = calculate_pbr_lighting(pos_ws, normal_ws, albedo, 0.5, 0.0, 1.0,emissive, surfel_buffer);
+        final_color = calculate_pbr_lighting(pos_ws, normal_ws, albedo, 0.5, 0.0, 1.0,emissive);
     } else {
         final_color = albedo ;
     }

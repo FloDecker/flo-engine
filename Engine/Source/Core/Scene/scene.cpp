@@ -43,9 +43,6 @@ scene::scene(global_context* global_context, const std::string& name)
 	name_ = name;
 	handle_ = new ::handle(this);
 	visual_debug_tools_ = new visual_debug_tools(this);
-	light_pass_render_context_ = new render_context();
-	light_pass_render_context_->light_pass_depth_only_shader = global_context->light_pass_depth_only_shader;
-	light_pass_render_context_->pass = render_pass_lighting;
 }
 
 
@@ -381,20 +378,6 @@ void scene::draw_scene(render_context* render_context) const
 void scene::draw_debug_tools(const render_context* render_context) const
 {
 	visual_debug_tools_->draw_debug_tools(render_context->deltaTime);
-}
-
-void scene::light_pass(camera* current_camera) const
-{
-	//direct light
-	if (has_direct_light_)
-	{
-		direct_light_->set_light_center_position(*current_camera->getWorldPosition());
-		direct_light_->render_to_light_map();
-		light_pass_render_context_->light = direct_light_;
-		light_pass_render_context_->camera = current_camera;
-		scene_root_->draw_entry_point(light_pass_render_context_);
-		direct_light_->light_map()->generate_mip_map();
-	}
 }
 
 void scene::get_colliders_in_bounding_box(struct_bounding_box* bounding_box, collision_channel channel,

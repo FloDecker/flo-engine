@@ -29,6 +29,7 @@
 #include "Source/Core/GUI/scene_tree_gui.h"
 #include "Source/Core/PhysicsEngine/physics_engine.h"
 #include "Source/Core/Renderer/Primitives/quad_fill_screen.h"
+#include "Source/Core/Renderer/RenderPipeline/default_deferred_render_pipeline.h"
 #include "Source/Core/Renderer/Shader/compute_shader.h"
 #include "Source/Core/Renderer/Texture/texture_buffer_object.h"
 #include "Source/Core/Scene/DebugPrimitives/line_3d.h"
@@ -37,7 +38,6 @@
 #include "Source/Core/Scene/Lighting/SkyBox/sky_box_simple_sky_sphere.h"
 #include "Source/Core/Scene/Modifiers/Implementations/Colliders/box_collider.h"
 #include "Source/Core/Scene/Primitive3D/plane_3d.h"
-#include "Source/Core/Scene/SceneTools/SurfelManagerOctree.h"
 #define WINDOW_HEIGHT (1080/2)
 #define WINDOW_WIDTH (1920/2)
 
@@ -173,12 +173,7 @@ int main()
 	current_scene = new ::scene(&global_context, "Test Scene");
 	auto scene_cam = new camera(WINDOW_WIDTH, WINDOW_HEIGHT, &change_window_size_dispatcher);
 	//initialize render context
-	auto editorRenderContext = new render_context{
-		.camera = scene_cam,
-		.default_shader = default_shader,
-		.light_pass_depth_only_shader = light_pass_shader,
-	};
-	editorRenderContext->pass = render_pass_main;
+
 
 	glfwSwapInterval(0);//disable v sync
 
@@ -191,7 +186,8 @@ int main()
 
 	glEnable(GL_DEPTH_TEST);
 	glDepthFunc(GL_LESS);
-	auto editor3DCamera = new camera_3d(current_scene->get_root(), editorRenderContext);
+	
+	auto editor3DCamera = new camera_3d(current_scene->get_root(), scene_cam);
 	editor3DCamera->set_position_global(0,20,60);
 	double renderFrameStart;
 
@@ -347,125 +343,32 @@ int main()
 	guiManager->addGUI(new scene_tools_gui(current_scene));
 	
 	
+	//create render-pipeline
+	auto render_pipeline = default_deferred_render_pipeline(current_scene);
+	render_pipeline.add_size_change_listener(&change_window_size_dispatcher);
 	
-	//INIT G buffer
-
-	//albedo
-    auto framebuffer_texture_albedo = new texture_2d();
-    framebuffer_texture_albedo->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGBA16F, GL_RGBA, GL_FLOAT,GL_LINEAR);
-
-	//roughness metallic ao
-    auto framebuffer_texture_roughness_metallic_ao = new texture_2d();
-    framebuffer_texture_roughness_metallic_ao->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGBA, GL_RGBA, GL_UNSIGNED_BYTE,GL_LINEAR);
-
-	//normal
-	auto framebuffer_texture_normal = new texture_2d();
-	framebuffer_texture_normal->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGB16F, GL_RGB, GL_FLOAT,GL_LINEAR);
-
-	//pos
-	auto framebuffer_texture_ws = new texture_2d();
-	framebuffer_texture_ws->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGB16F, GL_RGB, GL_FLOAT,GL_LINEAR);
-
-	//emissive
-	auto framebuffer_texture_emissive = new texture_2d();
-	framebuffer_texture_emissive->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGB16F, GL_RGB, GL_FLOAT,GL_LINEAR);
-
-	//g-buffer-flags
-	auto framebuffer_render_flags = new texture_2d();
-	framebuffer_render_flags->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_R16UI, GL_RED_INTEGER, GL_UNSIGNED_SHORT,GL_NEAREST);
-
-	//depth
-	auto framebuffer_texture_depth = new texture_2d();
-	framebuffer_texture_depth->initialize_as_depth_map_render_target(windowSize.x, windowSize.y);
-
-	auto g_buffer = framebuffer_object();
-	g_buffer.attach_texture_as_color_buffer(framebuffer_texture_ws, 0); //THIS IS ALSO USED ELSEWHERE DON'T CHANGE ATTACHMENT IDS
-	g_buffer.attach_texture_as_color_buffer(framebuffer_texture_normal, 1);
-	g_buffer.attach_texture_as_color_buffer(framebuffer_texture_albedo, 2);
-	g_buffer.attach_texture_as_color_buffer(framebuffer_render_flags, 3);
-	g_buffer.attach_texture_as_color_buffer(framebuffer_texture_roughness_metallic_ao, 4);
-	g_buffer.attach_texture_as_color_buffer(framebuffer_texture_emissive, 5);
-	g_buffer.attach_texture_as_depth_buffer(framebuffer_texture_depth);
-
-
-	//INIT surfel pass buffer
+	//create framebuffer for camera
+	auto camera_render_target_texture = texture_2d();
+	camera_render_target_texture.initialize_as_frame_buffer(windowSize.x,windowSize.y,GL_RGBA16F, GL_RGBA, GL_FLOAT,GL_LINEAR);
 	
-	//stores r,g,b surfel radiance_ambient a = 0 no surfel a = 1 surfel 
-	auto framebuffer_surfel_pass_color = new texture_2d();
-	framebuffer_surfel_pass_color->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGBA16F, GL_RGBA, GL_FLOAT,GL_LINEAR);
-
-
-	auto framebuffer_surfel_pass_metadata_0 = new texture_2d();
-	framebuffer_surfel_pass_metadata_0->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGBA16F, GL_RGBA, GL_FLOAT,GL_LINEAR);
-
-	auto framebuffer_surfel_pass_metadata_1 = new texture_2d();
-	framebuffer_surfel_pass_metadata_1->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGBA16F, GL_RGBA, GL_FLOAT,GL_LINEAR);
-
-	auto surfel_buffer = framebuffer_object();
-	surfel_buffer.attach_texture_as_color_buffer(framebuffer_surfel_pass_color, 0);
-	surfel_buffer.attach_texture_as_color_buffer(framebuffer_surfel_pass_metadata_0, 1);
-	surfel_buffer.attach_texture_as_color_buffer(framebuffer_surfel_pass_metadata_1, 2);
-	surfel_buffer.clear_before_rendering = false;
-	surfel_buffer.add_size_change_listener(&change_window_size_dispatcher);
+	auto camera_render_target = framebuffer_object();
+	camera_render_target.attach_texture_as_color_buffer(&camera_render_target_texture,0);
 	
-	auto surfel_buffer_shader = new shader_program();
-	surfel_buffer_shader->loadFromFile("EngineContent/Shader/SurfelPass.glsl");
-	surfel_buffer_shader->set_shader_header_include(DEFAULT_HEADERS, false);
-	surfel_buffer_shader->render_method = NONE;
-	surfel_buffer_shader->compileShader();
-	surfel_buffer_shader->addTexture(framebuffer_texture_ws, "gPos");
-	surfel_buffer_shader->addTexture(framebuffer_texture_normal, "gNormal");
-
-	//final light pass buffer
-	auto framebuffer_final_light_pass = new texture_2d();
-	framebuffer_final_light_pass->initialize_as_frame_buffer(windowSize.x, windowSize.y, GL_RGB16F, GL_RGB, GL_FLOAT,GL_LINEAR);
-
-	auto light_pass_buffer = framebuffer_object();
-	light_pass_buffer.attach_texture_as_color_buffer(framebuffer_final_light_pass,0);
-	light_pass_buffer.add_size_change_listener(&change_window_size_dispatcher);
-
-
-	editorRenderContext->camera->set_render_target(&g_buffer);
-	current_scene->init_surfel_manager(editor3DCamera, &surfel_buffer);
-
-	auto pp_shader = new shader_program();
-	pp_shader->loadFromFile("EngineContent/Shader/PostProcessing.glsl");
-	pp_shader->set_shader_header_include(DEFAULT_HEADERS, false);
-	pp_shader->render_method = NONE;
-	pp_shader->compileShader();
-	pp_shader->addTexture(framebuffer_texture_ws, "gPos");
-	pp_shader->addTexture(framebuffer_texture_normal, "gNormal");
-	pp_shader->addTexture(framebuffer_texture_albedo, "gAlbedo");
-	pp_shader->addTexture(framebuffer_texture_emissive, "gEmissive");
-	pp_shader->addTexture(framebuffer_texture_depth, "dpeth_framebuffer");
-	pp_shader->addTexture(framebuffer_texture_roughness_metallic_ao, "gRoughnessMetallicAo");
-	pp_shader->addTexture(framebuffer_surfel_pass_color, "gSurfels");
-	pp_shader->addTexture(framebuffer_surfel_pass_metadata_0, "surfel_framebuffer_metadata_0");
-	pp_shader->addTexture(framebuffer_surfel_pass_metadata_1, "surfel_framebuffer_metadata_1");
-	pp_shader->addTexture(framebuffer_render_flags, "gRenderFlags");
-	pp_shader->addTexture(direct_scene_light->light_map(), "direct_light_map_texture");
-	pp_shader->addTexture(framebuffer_final_light_pass, "light_pass_result");
-
+	scene_cam->set_render_target(&camera_render_target);
 	
-	auto lighting_pass = new shader_program();
-	lighting_pass->loadFromFile("EngineContent/Shader/PBRLighting.glsl");
-	lighting_pass->set_shader_header_include(DEFAULT_HEADERS, false);
-	lighting_pass->render_method = NONE;
-	lighting_pass->compileShader();
-	lighting_pass->addTexture(framebuffer_texture_ws, "gPos");
-	lighting_pass->addTexture(framebuffer_texture_normal, "gNormal");
-	lighting_pass->addTexture(framebuffer_texture_albedo, "gAlbedo");
-	lighting_pass->addTexture(framebuffer_texture_emissive, "gEmissive");
-	lighting_pass->addTexture(framebuffer_texture_depth, "dpeth_framebuffer");
-	lighting_pass->addTexture(framebuffer_texture_roughness_metallic_ao, "gRoughnessMetallicAo");
-	lighting_pass->addTexture(framebuffer_surfel_pass_color, "gSurfels");
-	lighting_pass->addTexture(framebuffer_surfel_pass_metadata_0, "surfel_framebuffer_metadata_0");
-	lighting_pass->addTexture(framebuffer_surfel_pass_metadata_1, "surfel_framebuffer_metadata_1");
-	lighting_pass->addTexture(framebuffer_render_flags, "gRenderFlags");
-	lighting_pass->addTexture(direct_scene_light->light_map(), "direct_light_map_texture");
+	
+	auto draw_framebuffer = new shader_program();
+	draw_framebuffer->loadFromFile("EngineContent/Shader/DrawFramebuffer.glsl");
+	draw_framebuffer->set_shader_header_include(DEFAULT_HEADERS, false);
+	draw_framebuffer->render_method = NONE;
+	draw_framebuffer->compileShader();
+	draw_framebuffer->addTexture(&camera_render_target_texture,"framebuffer_texture");
+
 	
 	auto quad_screen = new quad_fill_screen();
 	quad_screen->load();
+	
+
 
 	//// ------ RENDER LOOP ------ ////
 	while (!glfwWindowShouldClose(window))
@@ -475,7 +378,8 @@ int main()
 
 		glfwPollEvents(); //input events
 		processInput(editor3DCamera, current_scene, window); //low level input processing
-
+		editor3DCamera->calculateView();
+		
 		//IMGUI
 		if (show_engine_ui)
 		{
@@ -486,12 +390,7 @@ int main()
 			//draw engine UI
 			guiManager->tickGUI();
 		}
-
-
-
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-
+		
 		//PHYSICS
 		//if handler is attached to rigid body
 		//-> calculate velocity from dragging the object
@@ -507,7 +406,7 @@ int main()
 				if (r != nullptr)
 				{
 					glm::vec3 handler_delta = (current_scene->handle()->get_world_position() - current_scene->handle()->last_pos_) *
-						static_cast<float>(1.0f / editorRenderContext->deltaTime);
+						static_cast<float>(1.0f / global_context.last_frame_time);
 					r->set_velocity(handler_delta);
 					r->set_angular_momentum(glm::vec3());
 					r->skip_next_step = true;
@@ -518,81 +417,26 @@ int main()
 		}
 
 		//run physics step
-		current_scene->get_physics_engine()->evaluate_physics_step(editorRenderContext->deltaTime);
+		current_scene->get_physics_engine()->evaluate_physics_step(global_context.last_frame_time);
 		
 		global_context.performance_metrics->stop_and_store_measuring(physics);
-
 		
-		//TEST:
-		pp_shader->recompile_if_changed();
-		surfel_buffer_shader->recompile_if_changed();
-		lighting_pass->recompile_if_changed();
-		current_scene->get_surfel_manager()->compute_shader_approximate_gi->recompile_if_changed();
-		current_scene->get_surfel_manager()->insert_surfel_compute_shader->recompile_if_changed();
-		current_scene->get_surfel_manager()->compute_shader_find_least_shaded_pos->recompile_if_changed();
-
-
-		//////////  LIGHT PASS :
-		///
-		global_context.performance_metrics->start_measuring(pass_direct_light);
-		current_scene->light_pass(editor3DCamera->get_camera());
-		glBindFramebuffer(GL_FRAMEBUFFER, 0);
-		glViewport(0, 0, windowSize.x, windowSize.y);
-		global_context.performance_metrics->stop_and_store_measuring(pass_direct_light);
-
+		// show render result
+		render_pipeline.render(scene_cam);
 		
-		//////////  MAIN PASS:
-		global_context.performance_metrics->start_measuring(pass_main);
-		editorRenderContext->camera->set_render_target(&g_buffer);
-		editor3DCamera->calculateView();
-		editorRenderContext->camera->use();
-
-		//draw debug elements
-		current_scene->draw_debug_tools(editorRenderContext);
 		
-		//draw scene elements
-		current_scene->draw_scene(editorRenderContext);
-		global_context.performance_metrics->stop_and_store_measuring(pass_main);
-
-
-		//////////  SURFEL PASS:
-		global_context.performance_metrics->start_measuring(pass_surfels);
-		surfel_buffer.render_to_framebuffer();		
-		surfel_buffer_shader->use();
-		quad_screen->draw();
-		global_context.performance_metrics->stop_and_store_measuring(pass_surfels);
-
-		global_context.performance_metrics->start_measuring(surfels_tick);
-		current_scene->get_surfel_manager()->tick(renderFrameStart);
-		global_context.performance_metrics->stop_and_store_measuring(surfels_tick);
-
-		//////////  FINAL LIGHT PASS AND POST PROCESSING
-		///
+		//draw results of camera to screen
 		
-		global_context.performance_metrics->start_measuring(pass_g_buffer);
-		
-		light_pass_buffer.render_to_framebuffer();
-		lighting_pass->use();
-		lighting_pass->set_uniform_vec3_f("cameraPosWs",glm::value_ptr(*scene_cam->getWorldPosition()));
-		quad_screen->draw();
-
-
-		
-		glBindFramebuffer(GL_FRAMEBUFFER, 0); // back to default
+		glBindFramebuffer(GL_FRAMEBUFFER, 0); 
 		glViewport(0, 0, windowSize.x, windowSize.y);
 		glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
-		glClear(GL_COLOR_BUFFER_BIT);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		glDisable(GL_DEPTH_TEST);
-		//post-processing
-
-		pp_shader->use();
-		pp_shader->set_uniform_vec3_f("cameraPosWs", value_ptr(*editorRenderContext->camera->getWorldPosition()));
-		pp_shader->setUniformMatrix4("projection_matrix", value_ptr(*editorRenderContext->camera->getProjection()));
-		pp_shader->setUniformMatrix4("view_matrix", value_ptr(*editorRenderContext->camera->getView()));
+		
+		draw_framebuffer->use();
 		quad_screen->draw();
-		glEnable(GL_DEPTH_TEST);
-		global_context.performance_metrics->stop_and_store_measuring(pass_g_buffer);
-
+		
+		
 		if (show_engine_ui)
 		{
 			ImGui::Render();
@@ -615,7 +459,7 @@ int main()
 			// Render thread has finished
 		}
 		glDeleteSync(main_thread_fence);
-		editorRenderContext->deltaTime = glfwGetTime() - renderFrameStart;
+		global_context.last_frame_time = glfwGetTime() - renderFrameStart;
 		global_context.performance_metrics->stop_and_store_measuring(tick_cycle_time);
 
 	}
@@ -716,7 +560,7 @@ void processInput(camera_3d* camera3D, scene* scene_context, GLFWwindow* window)
 		}
 		else
 		{
-			auto inverse_projection = inverse(*(camera3D->getRenderContext()->camera->getProjection()));
+			auto inverse_projection = inverse(*(camera3D->get_camera()->getProjection()));
 			auto inverse_view = camera3D->get_global_transform();
 
 			auto ray_target = inverse_projection * glm::vec4(mouseNormalized.x * 2 - 1, -mouseNormalized.y * 2 + 1, 1.0,
@@ -787,10 +631,10 @@ void processInput(camera_3d* camera3D, scene* scene_context, GLFWwindow* window)
 	camera3D->set_position_local(
 
 		camera3D->get_forward_vector() *
-		static_cast<float>(cameraInput.x * camera3D->getRenderContext()->deltaTime *
+		static_cast<float>(cameraInput.x * scene_context->get_global_context()->last_frame_time *
 			CAMERA_SPEED) +
 		camera3D->get_right_vector() *
-		static_cast<float>(cameraInput.y * camera3D->getRenderContext()->deltaTime *
+		static_cast<float>(cameraInput.y * scene_context->get_global_context()->last_frame_time *
 			CAMERA_SPEED) +
 		camera3D->get_world_position());
 }

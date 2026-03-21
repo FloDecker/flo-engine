@@ -2,7 +2,7 @@
 #include "primitive.h"
 #include "../../CommonDataStructures/struct_vertex_array.h"
 
-class quad_fill_screen : public primitive
+class quad_fill_screen final: public primitive
 {
 public:
 	int load() override;
@@ -10,6 +10,7 @@ public:
 	static bool loaded;
 	static unsigned int VBO;
 	static unsigned int VAO;
+	~quad_fill_screen() override;
 
 private:
 	float quadVertices[24] = {

@@ -23,7 +23,7 @@ int object_3d::draw_(struct render_context* parentRenderContext)
 	//set global  uniforms
 	render_context_ = parentRenderContext;
 	if (!visible) return 0;
-	if (parentRenderContext->pass == render_pass_lighting)
+	if (parentRenderContext->pass == render_pass_depth_only)
 	{
 		this->draw_self_shadow_pass();
 	}

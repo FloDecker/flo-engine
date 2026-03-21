@@ -47,9 +47,9 @@ void performance_metrics_gui::gui_tick()
 		ImGui::TableSetColumnIndex(0);
 		ImGui::Text("Main pass");
 		ImGui::TableSetColumnIndex(1);
-		ImGui::Text(std::to_string(performance_metrics_->get_metric(pass_main)).c_str());
+		ImGui::Text(std::to_string(performance_metrics_->get_metric(pass_light_pass)).c_str());
 		ImGui::TableSetColumnIndex(2);
-		ImGui::Text(std::to_string(performance_metrics_->get_average_metric(pass_main)).c_str());
+		ImGui::Text(std::to_string(performance_metrics_->get_average_metric(pass_light_pass)).c_str());
 						
 		// g buffer
 		ImGui::TableNextRow();

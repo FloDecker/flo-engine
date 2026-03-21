@@ -395,6 +395,8 @@
       <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Default</BasicRuntimeChecks>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="Source\Core\Renderer\RenderPipeline\abstract_render_pipeline.cpp" />
+    <ClCompile Include="Source\Core\Renderer\RenderPipeline\default_deferred_render_pipeline.cpp" />
     <ClCompile Include="Source\Core\Renderer\render_context.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
@@ -832,6 +834,8 @@
     <ClInclude Include="Source\Core\Renderer\Primitives\uv_sphere.h" />
     <ClInclude Include="Source\Core\Renderer\Primitives\vertex_array.h" />
     <ClInclude Include="Source\Core\Renderer\primitive_instance.h" />
+    <ClInclude Include="Source\Core\Renderer\RenderPipeline\abstract_render_pipeline.h" />
+    <ClInclude Include="Source\Core\Renderer\RenderPipeline\default_deferred_render_pipeline.h" />
     <ClInclude Include="Source\Core\Renderer\render_context.h" />
     <ClInclude Include="Source\Core\Renderer\Shader\abstract_shader_program.h" />
     <ClInclude Include="Source\Core\Renderer\Shader\compute_shader.h" />
@@ -986,6 +990,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="EngineContent\Shader\BasicGrey.glsl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="EngineContent\Shader\DrawFramebuffer.glsl">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="EngineContent\Shader\GaussianGI.glsl">

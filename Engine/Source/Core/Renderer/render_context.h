@@ -13,7 +13,7 @@ class shader_program;
 enum render_pass
 {
 	render_pass_main,
-	render_pass_lighting,
+	render_pass_depth_only,
 	render_pass_custom,
 };
 

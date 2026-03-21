@@ -8,7 +8,7 @@
 enum metric
 {
 	tick_cycle_time, //time in ms for one tick
-	pass_main,
+	pass_light_pass,
 	pass_g_buffer,
 	pass_surfels,
 	pass_direct_light,

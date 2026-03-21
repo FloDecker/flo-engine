@@ -163,8 +163,8 @@ void SurfelManagerOctree::copy_update_positions_to_cpu()
 {
 	const auto least_shaded_regions = static_cast<glm::vec4*>(least_shaded_regions_->write_ssbo_to_cpu());
 
-	const auto width = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(0)->width() / 32 + 1;
-	const auto height = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(0)->height() / 32 + 1;
+	const auto width = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(0)->width() / 32 + 1;
+	const auto height = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(0)->height() / 32 + 1;
 
 	ssbo<glm::vec4*>::unmap();
 
@@ -218,7 +218,7 @@ void SurfelManagerOctree::generate_surfels_via_compute_shader() const
 {
 	if (camera_ != nullptr)
 	{
-		auto t = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(0);
+		auto t = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(0);
 		if (t != nullptr)
 		{
 			std::random_device rd;
@@ -254,9 +254,9 @@ void SurfelManagerOctree::generate_surfels_via_compute_shader() const
 void SurfelManagerOctree::find_best_world_positions_to_update_lighting() const
 {
 	constexpr int update_patch_dimension = 32;
-	const int width = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(0)->width() /
+	const int width = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(0)->width() /
 		update_patch_dimension + 1;
-	const int height = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(0)->height() /
+	const int height = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(0)->height() /
 		update_patch_dimension + 1;
 	compute_shader_find_least_shaded_pos->use();
 	glDispatchCompute(width, height, 1);
@@ -334,10 +334,10 @@ void SurfelManagerOctree::clear_history()
 void SurfelManagerOctree::register_scene_data(camera_3d* camera, const framebuffer_object* surfel_framebuffer)
 {
 	camera_ = camera;
-	auto t_pos = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(0);
-	auto t_normal = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(1);
-	auto t_albedo = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(2);
-	auto t_emissive = camera_->get_camera()->get_render_target()->get_color_attachment_at_index(5);
+	auto t_pos = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(0);
+	auto t_normal = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(1);
+	auto t_albedo = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(2);
+	auto t_emissive = camera_->get_camera()->get_g_buffers_for_surfels()->get_color_attachment_at_index(5);
 
 	auto surfel_framebuffer_texture = surfel_framebuffer->get_color_attachment_at_index(0);
 	auto surfel_framebuffer_metadata_0_texture = surfel_framebuffer->get_color_attachment_at_index(1);

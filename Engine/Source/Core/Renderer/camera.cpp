@@ -1,5 +1,7 @@
 ﻿#include "camera.h"
+
 #include "gtc/matrix_transform.hpp"
+#include "GL/glew.h"
 
 camera::camera(float width, float height, eventpp::CallbackList<void (glm::ivec2)>* camera_change_dispatcher)
 {
@@ -22,9 +24,17 @@ void camera::set_render_target(framebuffer_object* target)
 	has_attached_render_target_ = true;
 }
 
+[[deprecated]]
+framebuffer_object* camera::get_g_buffers_for_surfels() const
+{
+	printf("this functions is deprecated, get the g-buffers from the render pipeline, not the camera");
+	return camera_render_target_;
+}
+
 framebuffer_object* camera::get_render_target() const
 {
 	return camera_render_target_;
+
 }
 
 void camera::use() const

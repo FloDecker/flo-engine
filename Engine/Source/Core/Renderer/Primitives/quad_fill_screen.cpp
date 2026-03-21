@@ -8,6 +8,11 @@ bool quad_fill_screen::loaded = false;
 unsigned int quad_fill_screen::VBO = 0;
 unsigned int quad_fill_screen::VAO = 0;
 
+quad_fill_screen::~quad_fill_screen()
+{
+	std::cout << "quad_fill_screen::~quad_fill_screen() needs to be implemented -> deallocate resources on GPU" << '\n';
+}
+
 int quad_fill_screen::load()
 {
 	if (loaded)

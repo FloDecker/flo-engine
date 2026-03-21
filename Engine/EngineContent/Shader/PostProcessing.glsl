@@ -22,7 +22,6 @@ uniform sampler2D gAlbedo;
 uniform sampler2D gEmissive;
 uniform sampler2D dpeth_framebuffer;
 uniform sampler2D gRoughnessMetallicAo;
-uniform sampler2D light_map;
 uniform sampler2D gSurfels;
 uniform sampler2D surfel_framebuffer_metadata_0;
 uniform sampler2D surfel_framebuffer_metadata_1;
@@ -433,7 +432,6 @@ void main()
     float depth = texture(dpeth_framebuffer, TexCoords_scaled).x;
     uint flags = texture(gRenderFlags, TexCoords_scaled).r;
     vec3 lightmap = texture(direct_light_map_texture, TexCoords_scaled).rgb;
-
     
     int amount_texture_fetches;
     int amount_innceseary_fetches;

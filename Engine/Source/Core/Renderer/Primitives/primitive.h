@@ -17,6 +17,7 @@ class primitive
 	void run_mesh_calculations();
 
 public:
+	virtual ~primitive() = default;
 	virtual primitive_type get_primitive_type() { return primitive_undefined; }
 	virtual int load() = 0;
 	virtual int draw() = 0;

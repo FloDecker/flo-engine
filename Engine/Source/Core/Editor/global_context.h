@@ -75,6 +75,7 @@ struct global_context
 	logger* logger = new ::logger();
 	performance_metrics* performance_metrics = new ::performance_metrics();
 	global_primitives global_primitives;
+	double last_frame_time = 0;
 
 	//global shaders
 	shader_program* default_shader;

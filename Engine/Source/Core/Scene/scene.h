@@ -56,7 +56,6 @@ public:
 	//render passes
 	void draw_scene(render_context* render_context) const;
 	void draw_debug_tools(const render_context* render_context) const;
-	void light_pass(camera* current_camera) const;
 	void custom_pass(render_context* render_context) const;
 
 
@@ -114,12 +113,17 @@ public:
 
 	SurfelManagerOctree* get_surfel_manager() const;
 	void init_surfel_manager(camera_3d* camera_target, const framebuffer_object* surfel_framebuffer);
-
+	
+	
+	[[nodiscard]] bool has_direct_light() const
+	{
+		return has_direct_light_;
+	}
 
 private:
 	std::unordered_set<point_light*> scenePointLights;
 	std::vector<collider_modifier*> colliders_;
-	SurfelManagerOctree* surfel_manager_;
+	SurfelManagerOctree* surfel_manager_ = nullptr;
 
 	std::map<collision_channel, stacked_bb*> scene_bb;
 	global_context* global_context_;
@@ -144,7 +148,6 @@ private:
 	//direct light
 	bool has_direct_light_ = false;
 	direct_light* direct_light_ = nullptr;
-
 
 	//skybox
 	bool has_sky_box = false;
