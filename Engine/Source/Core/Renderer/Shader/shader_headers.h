@@ -24,7 +24,8 @@ auto VERTEX_SHADER_HEADER_BASE =
 "uniform mat4 pMatrix;\n"
 "uniform vec3 cameraPosWS;\n"
 "out vec3 pos_ws;\n"
-"out vec3 normal_ws;\n";
+"out vec3 normal_ws;\n"
+"out vec2 uv;\n";
 
 auto VERTEX_SHADER_FOOTER_BASE =
 "void main() {\n"
@@ -35,6 +36,7 @@ auto VERTEX_SHADER_FOOTER_BASE =
 "normal_ws = (transpose(inverse(mMatrix)) * vec4(normal_u, 0.0)).xyz;\n"
 "vec4 vertexCamSpace =vMatrix * mMatrix * vec4(pos_u, 1.0);\n"
 "gl_Position = pMatrix * vertexCamSpace;\n"
+"uv = aUV;\n"
 "}\n";
 
 
@@ -71,7 +73,7 @@ auto FRAGMENT_SHADER_HEADER_DEFERRED_PASS =
 "#ifdef DEFAULT_VERTEX_SHADER\n"
 "in vec3 pos_ws;\n"
 "in vec3 normal_ws;\n"
-
+"in vec2 uv;\n"
 "#endif\n";
 auto FRAGMENT_SHADER_FOOTHER_DEFERRED_PASS =
 	"#ifdef DEFAULT_VERTEX_SHADER\n"
@@ -99,6 +101,7 @@ auto FRAGMENT_SHADER_HEADER_FORWARD =
 "#ifdef DEFAULT_VERTEX_SHADER\n"
 "in vec3 pos_ws;\n"
 "in vec3 normal_ws;\n"
+"in vec2 uv;\n"
 "#endif\n";
 
 auto FRAGMENT_SHADER_FOOTER_FORWARD =

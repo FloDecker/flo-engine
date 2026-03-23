@@ -258,8 +258,13 @@ int main()
 	emissive_shader->loadFromFile("EngineContent/Shader/BasicEmissive.glsl");
 	emissive_shader->compile_shader();
 	
+	
+	//load texture
 	auto m_test = deferred_lit_material();
-	m_test.set_color_value(glm::ivec3(255,255,0));
+	m_test.set_color(textureBase);
+	m_test.set_normal(textureNormal);
+	m_test.set_uv_scale(glm::vec2(40,40));
+	m_test.set_ao(0);
 	m_test.compile_shader();
 	
 

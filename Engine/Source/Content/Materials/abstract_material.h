@@ -15,13 +15,14 @@ public:
         return shader_.get();
     }
 
-    [[nodiscard]] shader_program* compile_shader();
+    shader_program* compile_shader();
 
 protected:
     std::unique_ptr<shader_program> shader_;
     static glm::vec3 int_255_to_float(glm::ivec3 int_255);
     static float int_255_to_float(int int_255);
     static std::string create_glsl_definition(glm::vec3 vec3);
+    static std::string create_glsl_definition(glm::vec2 vec2);
     static std::string create_glsl_definition(float f);
     
     void set_needs_to_be_recompiled();

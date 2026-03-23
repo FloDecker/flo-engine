@@ -31,10 +31,17 @@ std::string abstract_material::create_glsl_definition(glm::vec3 vec3)
     return std::format("vec3({:.1f},{:.1f},{:.1f})", vec3.x, vec3.y, vec3.z);
 }
 
+
+std::string abstract_material::create_glsl_definition(glm::vec2 vec2)
+{
+    return std::format("vec2({:.1f},{:.1f})", vec2.x, vec2.y);
+}
+
 std::string abstract_material::create_glsl_definition(float f)
 {
     return std::format("{:.1f}", f);
 }
+
 
 void abstract_material::set_needs_to_be_recompiled()
 {
