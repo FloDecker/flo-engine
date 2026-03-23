@@ -375,9 +375,9 @@ void scene::draw_scene(render_context* render_context) const
 	scene_root_->draw_entry_point(render_context);
 }
 
-void scene::draw_debug_tools(const render_context* render_context) const
+void scene::draw_debug_tools() const
 {
-	visual_debug_tools_->draw_debug_tools(render_context->deltaTime);
+	visual_debug_tools_->draw_debug_tools();
 }
 
 void scene::get_colliders_in_bounding_box(struct_bounding_box* bounding_box, collision_channel channel,

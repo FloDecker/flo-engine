@@ -55,7 +55,7 @@ public:
 
 	//render passes
 	void draw_scene(render_context* render_context) const;
-	void draw_debug_tools(const render_context* render_context) const;
+	void draw_debug_tools() const;
 	void custom_pass(render_context* render_context) const;
 
 
