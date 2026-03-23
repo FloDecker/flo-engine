@@ -16,7 +16,7 @@ public:
 		sky_sphere_shader_->loadFromFile(material_path_);
 		sky_sphere_shader_->set_shader_header_include(DYNAMIC_DIRECTIONAL_LIGHT, true);
 		sky_sphere_shader_->set_shader_header_include(DYNAMIC_AMBIENT_LIGHT, true);
-		sky_sphere_shader_->compileShader();
+		sky_sphere_shader_->compile_shader();
 		name = "atmospheric_scattering_sky_box";
 		recalculate_colors();
 	}

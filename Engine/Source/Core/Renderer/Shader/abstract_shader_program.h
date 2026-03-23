@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include <map>
+
 #include "GL/glew.h"
 #include <string>
 #include <vec3.hpp>
@@ -52,7 +54,17 @@ public:
 	{
 	}
 
-	virtual int compileShader(bool recompile) { return false; }
+	virtual int compile_shader(bool recompile) { return false; }
+	
+	
+	//preprocessor definitions
+	//getter
+	[[nodiscard]] std::map<std::string, std::string> preprocessor_definitions() const
+	{
+		return preprocessor_definitions_;
+	}
+	
+	bool insert_preprocessor_definition(const std::string& preprocessor_definition, const std::string& value);
 	
 protected:
 	bool compiled = false;
@@ -60,5 +72,7 @@ protected:
 
 	std::string material_path_;
 	unsigned int shaderProgram_; //ID of the shader programm
-
+private:	
+	std::map<std::string,std::string> preprocessor_definitions_;
+	
 };

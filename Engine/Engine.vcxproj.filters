@@ -249,11 +249,20 @@
     <ClCompile Include="Source\Util\stacked_bb.cpp">
       <Filter>Quelldateien</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Core\Renderer\RenderPipeline\abstract_render_pipeline.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Core\Renderer\RenderPipeline\default_deferred_render_pipeline.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Content\Materials\abstract_material.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Content\Materials\deferred_lit_material.cpp">
+      <Filter>Quelldateien</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Source\Content\Material.h">
-      <Filter>Headerdateien</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Content\Mesh.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
@@ -594,6 +603,18 @@
       <Filter>Headerdateien</Filter>
     </ClInclude>
     <ClInclude Include="Source\Util\stacked_bb.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Renderer\RenderPipeline\abstract_render_pipeline.h">
+      <Filter>Quelldateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Core\Renderer\RenderPipeline\default_deferred_render_pipeline.h">
+      <Filter>Quelldateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Content\Materials\abstract_material.h">
+      <Filter>Headerdateien</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Content\Materials\deferred_lit_material.h">
       <Filter>Headerdateien</Filter>
     </ClInclude>
   </ItemGroup>

@@ -73,6 +73,17 @@ void shader_program::createFragmentShaderInstruction(std::string* strPointer) co
 		strPointer->append(FRAGMENT_SHADER_HEADER_AMBIENT_LIGHT);
 		strPointer->append("\n");
 	}
+	
+	//insert user defined preprocessor definitions
+	for (auto const& [definition, val] : preprocessor_definitions())
+	{
+		strPointer->append("#define");
+		strPointer->append(" ");
+		strPointer->append(definition);
+		strPointer->append(" ");
+		strPointer->append(val);
+		strPointer->append("\n");
+	}
 
 	//user programs 
 	strPointer->append(this->fragmentShader_);
@@ -151,7 +162,7 @@ void shader_program::setShader(char* fragmentShader, char* vertexShader)
 	this->vertexShader_ = vertexShader;
 }
 
-int shader_program::compileShader(bool recompile)
+int shader_program::compile_shader(bool recompile)
 {
 	if (compiled && !recompile) return 0;
 
@@ -296,5 +307,5 @@ void shader_program::set_shader_header_include(shader_header_includes include, b
 		flag_gaussian_lighting_ = include_header;
 		break;
 	}
-	if (compiled) compileShader(true);
+	if (compiled) compile_shader(true);
 }

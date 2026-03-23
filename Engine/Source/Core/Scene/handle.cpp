@@ -15,15 +15,15 @@ handle::handle(scene* scene): object_3d(scene->get_root())
 	//load handler shader
 	auto* handler_red = new shader_program();
 	handler_red->loadFromFile("EngineContent/Shader/HandlerRed.glsl");
-	handler_red->compileShader();
+	handler_red->compile_shader();
 
 	auto* handler_green = new shader_program();
 	handler_green->loadFromFile("EngineContent/Shader/HandlerGreen.glsl");
-	handler_green->compileShader();
+	handler_green->compile_shader();
 
 	auto* handler_blue = new shader_program();
 	handler_blue->loadFromFile("EngineContent/Shader/HandlerBlue.glsl");
-	handler_blue->compileShader();
+	handler_blue->compile_shader();
 
 	arrow_x = new mesh_3d(this, engine_handler_arrow_model);
 	arrow_x->set_material(handler_red);

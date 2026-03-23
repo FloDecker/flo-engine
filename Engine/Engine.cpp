@@ -21,6 +21,7 @@
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
+#include "Source/Content/Materials/deferred_lit_material.h"
 #include "Source/Core/GUI/gui_manager.h"
 #include "Source/Core/GUI/performance_metrics_gui.h"
 #include "Source/Core/GUI/scene_tools_gui.h"
@@ -145,20 +146,20 @@ int main()
 	//compile default shader
 	auto* default_shader = new shader_program();
 	default_shader->loadFromFile("EngineContent/Shader/DefaultShader.glsl");
-	default_shader->compileShader();
+	default_shader->compile_shader();
 	global_context.default_shader = default_shader;
 
 
 	auto* default_color_shader = new shader_program();
 	default_color_shader->loadFromFile("EngineContent/Shader/DebugColorChangable.glsl");
-	default_color_shader->compileShader();
+	default_color_shader->compile_shader();
 	global_context.default_color_debug_shader = default_color_shader;
 
 	auto light_pass_shader = new shader_program();
 	light_pass_shader->set_shader_header_include(DEFAULT_HEADERS, false);
 	light_pass_shader->render_method = NONE;
 	light_pass_shader->loadFromFile("EngineContent/Shader/DepthOnlyLightpassShader.glsl");
-	light_pass_shader->compileShader();
+	light_pass_shader->compile_shader();
 	global_context.light_pass_depth_only_shader = light_pass_shader;
 
 	global_context.global_primitives = {
@@ -243,19 +244,23 @@ int main()
 	
 	auto* worldPosMat = new shader_program();
 	worldPosMat->loadFromFile("EngineContent/Shader/WorldPosition.glsl");
-	worldPosMat->compileShader();
+	worldPosMat->compile_shader();
 	
 	auto* grey_shader = new shader_program();
 	grey_shader->loadFromFile("EngineContent/Shader/BasicGrey.glsl");
-	grey_shader->compileShader();
+	grey_shader->compile_shader();
 
 	auto* green_shader = new shader_program();
 	green_shader->loadFromFile("EngineContent/Shader/BasicGreen.glsl");
-	green_shader->compileShader();
+	green_shader->compile_shader();
 
 	auto* emissive_shader = new shader_program();
 	emissive_shader->loadFromFile("EngineContent/Shader/BasicEmissive.glsl");
-	emissive_shader->compileShader();
+	emissive_shader->compile_shader();
+	
+	auto m_test = deferred_lit_material();
+	m_test.set_color_value(glm::ivec3(255,255,0));
+	m_test.compile_shader();
 	
 
 	/////ADD SCENE GEOMETRY:
@@ -280,7 +285,7 @@ int main()
 
 	auto object_plane = new mesh_3d(current_scene->get_root(), plane);
 	object_plane->name = "plane_light";
-	object_plane->set_material(grey_shader);
+	object_plane->set_material(m_test.shader());
 	object_plane->set_position_global(0, 3, 0);
 	object_plane->set_rotation_local_degrees(-90, 0, 0);
 	object_plane->set_scale(255, 255, 1);
@@ -361,7 +366,7 @@ int main()
 	draw_framebuffer->loadFromFile("EngineContent/Shader/DrawFramebuffer.glsl");
 	draw_framebuffer->set_shader_header_include(DEFAULT_HEADERS, false);
 	draw_framebuffer->render_method = NONE;
-	draw_framebuffer->compileShader();
+	draw_framebuffer->compile_shader();
 	draw_framebuffer->addTexture(&camera_render_target_texture,"framebuffer_texture");
 
 	

@@ -65,7 +65,7 @@ default_deferred_render_pipeline::default_deferred_render_pipeline(scene* scene)
 	post_processing_pass_shader_->loadFromFile("EngineContent/Shader/PostProcessing.glsl");
 	post_processing_pass_shader_->set_shader_header_include(DEFAULT_HEADERS, false);
 	post_processing_pass_shader_->render_method = NONE;
-	post_processing_pass_shader_->compileShader();
+	post_processing_pass_shader_->compile_shader();
 	post_processing_pass_shader_->addTexture(framebuffer_texture_ws, "gPos");
 	post_processing_pass_shader_->addTexture(framebuffer_texture_normal, "gNormal");
 	post_processing_pass_shader_->addTexture(framebuffer_texture_albedo, "gAlbedo");
@@ -81,7 +81,7 @@ default_deferred_render_pipeline::default_deferred_render_pipeline(scene* scene)
 	light_pass_shader_->loadFromFile("EngineContent/Shader/PBRLighting.glsl");
 	light_pass_shader_->set_shader_header_include(DEFAULT_HEADERS, false);
 	light_pass_shader_->render_method = NONE;
-	light_pass_shader_->compileShader();
+	light_pass_shader_->compile_shader();
 	light_pass_shader_->addTexture(framebuffer_texture_ws, "gPos");
 	light_pass_shader_->addTexture(framebuffer_texture_normal, "gNormal");
 	light_pass_shader_->addTexture(framebuffer_texture_albedo, "gAlbedo");

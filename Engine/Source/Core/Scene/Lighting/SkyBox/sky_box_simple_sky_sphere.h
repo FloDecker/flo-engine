@@ -24,7 +24,7 @@ public:
 		sky_sphere_shader_ = new shader_program();
 		sky_sphere_shader_->loadFromFile(material_path_sky_sphere_);
 		sky_sphere_shader_->set_shader_header_include(DYNAMIC_AMBIENT_LIGHT, true);
-		sky_sphere_shader_->compileShader();
+		sky_sphere_shader_->compile_shader();
 		name = "simple_sky_box";
 		recalculate_colors();
 	}

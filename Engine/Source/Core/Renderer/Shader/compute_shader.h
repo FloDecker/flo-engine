@@ -5,7 +5,7 @@ class compute_shader: public abstract_shader_program
 {
 public:
 	void loadFromFile(std::string pathOfMaterial) override;
-	int compileShader(bool recompile = false) override;
+	int compile_shader(bool recompile = false) override;
 private:
 	std::string compute_shader_source_;
 	unsigned int compute_shader_id;

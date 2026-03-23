@@ -20,6 +20,12 @@ int abstract_shader_program::use()
 	return 0;
 }
 
+bool abstract_shader_program::insert_preprocessor_definition(const std::string& preprocessor_definition, const std::string& value)
+{
+	preprocessor_definitions_.emplace(preprocessor_definition, value);
+	return true;
+}
+
 
 unsigned int abstract_shader_program::getShaderProgram()
 {
@@ -66,7 +72,7 @@ bool abstract_shader_program::recompile_if_changed()
 		{
 			std::cout << "recompiling " << material_path_.c_str() << "\n";
 			loadFromFile(material_path_);
-			compileShader(true);
+			compile_shader(true);
 			//add textures
 			use();
 			for (int i = 0; i < textures.size(); ++i)

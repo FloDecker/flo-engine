@@ -38,7 +38,7 @@ void compute_shader::loadFromFile(std::string pathOfMaterial)
 	}
 }
 
-int compute_shader::compileShader(bool recompile)
+int compute_shader::compile_shader(bool recompile)
 {
 	if (compiled && !recompile) return 0;
 

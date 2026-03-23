@@ -39,19 +39,19 @@ SurfelManagerOctree::SurfelManagerOctree(scene* scene)
 
 	insert_surfel_compute_shader = new compute_shader();
 	insert_surfel_compute_shader->loadFromFile("EngineContent/ComputeShader/SurfelInserter.glsl");
-	insert_surfel_compute_shader->compileShader();
+	insert_surfel_compute_shader->compile_shader();
 
 	compute_shader_approximate_gi = new compute_shader();
 	compute_shader_approximate_gi->loadFromFile("EngineContent/ComputeShader/SurfelAoApproximatorParallelized.glsl");
-	compute_shader_approximate_gi->compileShader();
+	compute_shader_approximate_gi->compile_shader();
 
 	compute_shader_find_least_shaded_pos = new compute_shader();
 	compute_shader_find_least_shaded_pos->loadFromFile("EngineContent/ComputeShader/LowestPosFinder.glsl");
-	compute_shader_find_least_shaded_pos->compileShader();
+	compute_shader_find_least_shaded_pos->compile_shader();
 
 	compute_shader_sync_buffers = new compute_shader();
 	compute_shader_sync_buffers->loadFromFile("EngineContent/ComputeShader/SyncBuffers.glsl");
-	compute_shader_sync_buffers->compileShader();
+	compute_shader_sync_buffers->compile_shader();
 
 	glGenQueries(1, &time_query_);
 

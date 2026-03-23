@@ -44,7 +44,7 @@ public:
 	e_render_method render_method = DEFERRED;
 
 	void loadFromFile(std::string pathOfMaterial) override;
-	int compileShader(bool recompile = false) override;
+	int compile_shader(bool recompile = false) override;
 
 	void setShader(char* fragmentShader, char* vertexShader);
 

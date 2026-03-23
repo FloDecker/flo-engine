@@ -98,6 +98,8 @@
     <ClCompile Include="Engine.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="Source\Content\Materials\abstract_material.cpp" />
+    <ClCompile Include="Source\Content\Materials\deferred_lit_material.cpp" />
     <ClCompile Include="Source\Content\mesh.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
@@ -801,7 +803,8 @@
     <ClCompile Include="Source\Util\stacked_bb.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
-    <ClInclude Include="Source\Content\material.h" />
+    <ClInclude Include="Source\Content\Materials\abstract_material.h" />
+    <ClInclude Include="Source\Content\Materials\deferred_lit_material.h" />
     <ClInclude Include="Source\Content\mesh.h" />
     <ClInclude Include="Source\Core\CommonDataStructures\collider_intersection.h" />
     <ClInclude Include="Source\Core\CommonDataStructures\collision_channel.h" />
@@ -996,6 +999,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="EngineContent\Shader\GaussianGI.glsl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="EngineContent\Shader\LitShader.glsl">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="EngineContent\Shader\PBRLighting.glsl">
