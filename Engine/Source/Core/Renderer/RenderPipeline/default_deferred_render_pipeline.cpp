@@ -136,7 +136,7 @@ void default_deferred_render_pipeline::render(camera* camera)
 	g_buffer_.render_to_framebuffer();
 
 	//draw debug elements
-	scene_->draw_debug_tools(&render_context);
+	scene_->draw_debug_tools();
 		
 	//draw scene elements
 	scene_->draw_scene(&render_context);

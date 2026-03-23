@@ -28,7 +28,6 @@ struct render_context
 {
 	camera* camera = nullptr;
 	light* light = nullptr;
-	double deltaTime = 0;
 	RenderFlags flags;
 	render_pass pass = render_pass_main;
 	shader_program* custom_shader = nullptr;

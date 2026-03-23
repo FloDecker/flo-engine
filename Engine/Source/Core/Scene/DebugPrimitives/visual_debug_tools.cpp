@@ -46,8 +46,10 @@ void visual_debug_tools::draw_debug_cube(struct_bounding_box* bb, float time, gl
 	draw_debug_cube(pos, time, glm::quat(), scale, color);
 }
 
-void visual_debug_tools::draw_debug_tools(float delta)
+void visual_debug_tools::draw_debug_tools()
 {
+	float delta;
+	delta = scene_->get_global_context()->last_frame_time;
 	//draw lines 
 	line_3d_->visible = true;
 	for (auto& debug_line : debug_lines_)
