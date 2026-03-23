@@ -56,6 +56,5 @@ void main_u() {
     //FragColor = vec4(color_mix, 1.0);
     gPosition = pos_ws;
     gNormal = normal_ws;
-    gAlbedoSpec = vec4(color_mix * SKY_INTENSITY, 1.0);
-    gRenderFlags = 1u;
+    gEmissive = color_mix * SKY_INTENSITY;
 }

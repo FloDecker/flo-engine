@@ -358,11 +358,7 @@ void main()
     vec3 lightmap = texture(direct_light_map_texture, TexCoords_scaled).rgb;
     
 
-    final_color = vec3(0.0);
-    if (flags == 0) {
-        final_color = calculate_pbr_lighting(pos_ws, normal_ws, albedo, 0.5, 0.0, 1.0,emissive);
-    } else {
-        final_color = albedo ;
-    }
+    final_color = calculate_pbr_lighting(pos_ws, normal_ws, albedo, 0.5, 0.0, 1.0,emissive);
+    
     
 }
