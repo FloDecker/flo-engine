@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "primitive.h"
-#include "../../CommonDataStructures/struct_vertex_array.h"
 
 class quad_fill_screen final: public primitive
 {

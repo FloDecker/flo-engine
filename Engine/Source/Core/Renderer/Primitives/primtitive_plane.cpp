@@ -14,27 +14,34 @@ vertex primtitive_plane::points_[4] = {
 	{
 		.position = glm::vec3(-0.5, 0.5, 0),
 		.normal = glm::vec3(0, 0, 1),
+		.tangent = glm::vec3(1, 0, 0),
+		.bitangent = glm::vec3(0, 1, 0),
 		.tex_coords = glm::vec2(1, 0),
 	},
 
 	{
 		.position = glm::vec3(-0.5, -0.5, 0),
 		.normal = glm::vec3(0, 0, 1),
+		.tangent = glm::vec3(1, 0, 0),
+		.bitangent = glm::vec3(0, 1, 0),
 		.tex_coords = glm::vec2(0, 0),
 	},
 	{
 		.position = glm::vec3(0.5, 0.5, 0),
 		.normal = glm::vec3(0, 0, 1),
+		.tangent = glm::vec3(1, 0, 0),
+		.bitangent = glm::vec3(0, 1, 0),	
 		.tex_coords = glm::vec2(1, 1),
 	},
 
 	{
 		.position = glm::vec3(0.5, -0.5, 0),
 		.normal = glm::vec3(0, 0, 1),
+		.tangent = glm::vec3(1, 0, 0),
+		.bitangent = glm::vec3(0, 1, 0),		
 		.tex_coords = glm::vec2(0, 1),
 	},
-
-
+	
 };
 
 
@@ -82,12 +89,8 @@ int primtitive_plane::load_static()
 	glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
 	glBufferData(GL_ARRAY_BUFFER, sizeof(points_), points_, GL_STATIC_DRAW);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(vertex), static_cast<void*>(nullptr)); //position - vec 3
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(vertex), (void*)sizeof(glm::vec3)); //normal   - vec 3
-	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(vertex), (void*)(sizeof(glm::vec3) * 2)); //uv       - vec 2
-	glEnableVertexAttribArray(0);
-	glEnableVertexAttribArray(1);
-	glEnableVertexAttribArray(2);
+	generate_vertex_attributes_for_standard_vertices();
+	
 
 
 	loaded = true;

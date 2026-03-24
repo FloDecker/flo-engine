@@ -10,7 +10,7 @@
 ::mesh* load_model(const char* path)
 {
 	auto* importer = new Assimp::Importer();
-	const aiScene* scene = importer->ReadFile(path, aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices);
+	const aiScene* scene = importer->ReadFile(path, aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices | aiProcess_CalcTangentSpace);
 	if (!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode)
 	{
 		std::cout << "ERROR::ASSIMdP::" << importer->GetErrorString() << std::endl;
@@ -51,6 +51,14 @@ void process_mesh(aiMesh* aimesh, const aiScene* scene, ::mesh* mesh)
 		vertex.normal.x = aimesh->mNormals[i].x;
 		vertex.normal.y = aimesh->mNormals[i].y;
 		vertex.normal.z = aimesh->mNormals[i].z;
+		
+		vertex.tangent.x = aimesh->mTangents[i].x;
+		vertex.tangent.y = aimesh->mTangents[i].y;
+		vertex.tangent.z = aimesh->mTangents[i].z;
+		
+		vertex.bitangent.x = aimesh->mBitangents[i].x;
+		vertex.bitangent.y = aimesh->mBitangents[i].y;
+		vertex.bitangent.z = aimesh->mBitangents[i].z;
 
 		vertex.tex_coords.x = aimesh->mTextureCoords[0][i].x;
 		vertex.tex_coords.y = aimesh->mTextureCoords[0][i].y;

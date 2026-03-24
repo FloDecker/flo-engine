@@ -1,4 +1,6 @@
 ﻿#pragma once
+#include <vec2.hpp>
+
 #include "abstract_material.h"
 
 #define PATH_TO_LIT_SHADER "EngineContent/Shader/LitShader.glsl"
@@ -50,7 +52,7 @@ public:
 
 private:
     sampler_single_value_float_3 color_ = sampler_single_value_float_3{.single_value = {1, 1, 1}};
-    sampler_single_value_float_3 normal_ = sampler_single_value_float_3{.single_value = {0, 1, 0}};
+    sampler_single_value_float_3 normal_ = sampler_single_value_float_3{.single_value = {0, 0, 1}};
     sampler_single_value_float_3 emission_ = sampler_single_value_float_3{.single_value = {0, 0, 0}};
 
     
@@ -62,7 +64,10 @@ private:
     
     void create_shader_definition(const sampler_single_value_float_3* val, std::string preprocessor_name) const;
     void create_shader_definition(const sampler_single_value_float* val, std::string preprocessor_name) const;
+    
+    void add_texture_if_required(const sampler_single_value_float_3* val, std::string preprocessor_name) const;
+    void add_texture_if_required(const sampler_single_value_float* val, std::string preprocessor_name) const;
 
-    bool build_material() const override;
-
+    bool build_material_pre_compilation() const override;
+    bool build_material_post_compilation() const override;
 };

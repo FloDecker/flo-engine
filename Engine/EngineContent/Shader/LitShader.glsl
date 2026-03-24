@@ -31,11 +31,6 @@ uniform sampler2D _ENGINE_AO_TEXTURE_SAMPLER;
 
 void main_u() {
 
-    //define defualt values 
-    gNormal = vec3(0.0,0.0,0.0);
-    gEmissive = vec3(0.0,0.0,0.0);
-    gAlbedoSpec = vec4(0.0,0.0,0.0,0.0);
-    gRoughnessMetallicAo = vec4(0.0,0.0,0.0,0.0);
 
     vec2 uv_scaled = uv;
     #ifdef __ENGINE_UV_SCALE_VALUE
@@ -58,7 +53,10 @@ void main_u() {
 
     #ifdef __ENGINE_NORMAL_TEXTURE
     gNormal.xyz = vec3(texture(_ENGINE_NORMAL_TEXTURE_SAMPLER, uv_scaled));
+    gNormal.xyz = gNormal.xyz * 2.0 - 1.0;   
     #endif
+    
+    gNormal.xyz = normalize(TBN * gNormal.xyz); 
 
     //emissive 
     #ifdef __ENGINE_EMISSIVE_VALUE

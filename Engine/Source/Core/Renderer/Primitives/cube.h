@@ -1,8 +1,5 @@
 ﻿#pragma once
-#include <GL/glew.h>
-
 #include "primitive.h"
-#include "../../CommonDataStructures/struct_vertex_array.h"
 
 
 class cube : public primitive
@@ -20,144 +17,144 @@ private:
 	vertex points_[24] = {
 		//bottom
 		{
-			glm::vec3(-0.5, 0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, 0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(-0.5, 0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
-		},
-
-
-		{
-			glm::vec3(-0.5, 0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
-		},
-		{
-			glm::vec3(0.5, 0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, 0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 
 
 		{
-			glm::vec3(0.5, 0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, 0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(0.5, 0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(0.5, 0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 
 
 		{
-			glm::vec3(0.5, 0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(0.5, 0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(-0.5, 0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(0.5, 0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
+		},
+
+
+		{
+			.position = glm::vec3(0.5, 0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
+		},
+		{
+		.position = 	glm::vec3(-0.5, 0.5, -0.5),
+		.normal = 	glm::vec3(0, 0, 0),
+		.tex_coords = 	glm::vec2(0, 0),
 		}
 		//middle
 		,
 		{
-			glm::vec3(0.5, 0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+		.position = 	glm::vec3(0.5, 0.5, 0.5),
+		.normal = 	glm::vec3(0, 0, 0),
+		.tex_coords = 	glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(0.5, -0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
-		},
-
-		{
-			glm::vec3(-0.5, 0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
-		},
-		{
-			glm::vec3(-0.5, -0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+		.position = 	glm::vec3(0.5, -0.5, 0.5),
+		.normal = 	glm::vec3(0, 0, 0),
+		.tex_coords = 	glm::vec2(0, 0),
 		},
 
 		{
-			glm::vec3(0.5, 0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, 0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(0.5, -0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, -0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
+		},
+
+		{
+			.position = glm::vec3(0.5, 0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
+		},
+		{
+			.position = glm::vec3(0.5, -0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 
 
 		{
-			glm::vec3(-0.5, 0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, 0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(-0.5, -0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, -0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 
 		//top
 		{
-			glm::vec3(-0.5, -0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, -0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(-0.5, -0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
-		},
-
-
-		{
-			glm::vec3(-0.5, -0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
-		},
-		{
-			glm::vec3(0.5, -0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, -0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 
 
 		{
-			glm::vec3(0.5, -0.5, 0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(-0.5, -0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(0.5, -0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(0.5, -0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 
 
 		{
-			glm::vec3(0.5, -0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(0.5, -0.5, 0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(-0.5, -0.5, -0.5),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(0.5, -0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
+		},
+
+
+		{
+			.position = glm::vec3(0.5, -0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
+		},
+		{
+			.position = glm::vec3(-0.5, -0.5, -0.5),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		}
 
 	};

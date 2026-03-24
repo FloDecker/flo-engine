@@ -6,8 +6,9 @@ abstract_material::abstract_material() = default;
 
 shader_program* abstract_material::compile_shader()
 {
-    build_material();
+    build_material_pre_compilation();
     shader_->compile_shader();
+    build_material_post_compilation();
     needs_to_be_compiled_ = false;
     return shader_.get();
 }
@@ -48,8 +49,14 @@ void abstract_material::set_needs_to_be_recompiled()
     needs_to_be_compiled_ = true;
 }
 
-bool abstract_material::build_material() const
+bool abstract_material::build_material_pre_compilation() const
 {
-    printf("build_material is not implemented!!");
+    printf("build_material_pre_compilation is not implemented!!");
+    return false;
+}
+
+bool abstract_material::build_material_post_compilation() const
+{
+    printf("build_material_post_compilation is not implemented!!");
     return false;
 }

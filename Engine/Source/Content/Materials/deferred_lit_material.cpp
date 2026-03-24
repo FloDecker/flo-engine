@@ -114,7 +114,6 @@ void deferred_lit_material::create_shader_definition(const sampler_single_value_
     else
     {
         shader_->insert_preprocessor_definition(std::format("__ENGINE_{}_TEXTURE", preprocessor_name), "");
-        shader_->addTexture(val->texture, std::format("_ENGINE_{}_TEXTURE_SAMPLER", preprocessor_name).c_str());
     }
 }
 
@@ -129,20 +128,48 @@ void deferred_lit_material::create_shader_definition(const sampler_single_value_
     else
     {
         shader_->insert_preprocessor_definition(std::format("__ENGINE_{}_VALUE", preprocessor_name), "");
+    }
+}
+
+void deferred_lit_material::add_texture_if_required(const sampler_single_value_float_3* val,
+    std::string preprocessor_name) const
+{
+    if (!val->using_single_value)
+    {
         shader_->addTexture(val->texture, std::format("_ENGINE_{}_TEXTURE_SAMPLER", preprocessor_name).c_str());
     }
 }
 
-bool deferred_lit_material::build_material() const
+void deferred_lit_material::add_texture_if_required(const sampler_single_value_float* val,
+                                                    std::string preprocessor_name) const
+{
+    if (!val->using_single_value)
+    {
+        shader_->addTexture(val->texture, std::format("_ENGINE_{}_TEXTURE_SAMPLER", preprocessor_name).c_str());
+    }
+}
+
+
+bool deferred_lit_material::build_material_pre_compilation() const
 {
     create_shader_definition(&color_, "ALBEDO");
     create_shader_definition(&normal_, "NORMAL");
     create_shader_definition(&emission_, "EMISSIVE");
-    
     create_shader_definition(&roughness_, "ROUGHNESS");
     create_shader_definition(&metallic_, "METALLIC");
     
     shader_->insert_preprocessor_definition("__ENGINE_UV_SCALE_VALUE", create_glsl_definition(uv_scale_));
+
+    return true;
+}
+
+bool deferred_lit_material::build_material_post_compilation() const
+{
+    add_texture_if_required(&color_, "ALBEDO");
+    add_texture_if_required(&normal_, "NORMAL");
+    add_texture_if_required(&emission_, "EMISSIVE");
+    add_texture_if_required(&roughness_, "ROUGHNESS");
+    add_texture_if_required(&metallic_, "METALLIC");
 
     return true;
 }

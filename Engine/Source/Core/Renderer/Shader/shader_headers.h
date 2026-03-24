@@ -18,13 +18,17 @@ auto VERTEX_SHADER_HEADER_BASE =
 "#define DEFAULT_VERTEX_SHADER\n"
 "layout (location = 0) in vec3 aPos;\n"
 "layout (location = 1) in vec3 aNormal;\n"
-"layout (location = 2) in vec2 aUV;\n"
+"layout (location = 2) in vec3 aVertexColor;\n"
+"layout (location = 3) in vec3 aTangent;\n"
+"layout (location = 4) in vec3 aBiTangent;\n"
+"layout (location = 5) in vec2 aUV;\n"
 "uniform mat4 mMatrix;\n"
 "uniform mat4 vMatrix;\n"
 "uniform mat4 pMatrix;\n"
 "uniform vec3 cameraPosWS;\n"
 "out vec3 pos_ws;\n"
 "out vec3 normal_ws;\n"
+"out mat3 TBN;\n"
 "out vec2 uv;\n";
 
 auto VERTEX_SHADER_FOOTER_BASE =
@@ -37,6 +41,10 @@ auto VERTEX_SHADER_FOOTER_BASE =
 "vec4 vertexCamSpace =vMatrix * mMatrix * vec4(pos_u, 1.0);\n"
 "gl_Position = pMatrix * vertexCamSpace;\n"
 "uv = aUV;\n"
+"vec3 T = normalize(vec3(mMatrix * vec4(aTangent,   0.0)));\n"
+"vec3 B = normalize(vec3(mMatrix * vec4(aBiTangent, 0.0)));\n"
+"vec3 N = normalize(vec3(mMatrix * vec4(aNormal,    0.0)));\n"
+"TBN = mat3(T, B, N);\n"
 "}\n";
 
 
@@ -73,6 +81,7 @@ auto FRAGMENT_SHADER_HEADER_DEFERRED_PASS =
 "#ifdef DEFAULT_VERTEX_SHADER\n"
 "in vec3 pos_ws;\n"
 "in vec3 normal_ws;\n"
+"in mat3 TBN;\n"
 "in vec2 uv;\n"
 "#endif\n";
 auto FRAGMENT_SHADER_FOOTHER_DEFERRED_PASS =
@@ -101,6 +110,7 @@ auto FRAGMENT_SHADER_HEADER_FORWARD =
 "#ifdef DEFAULT_VERTEX_SHADER\n"
 "in vec3 pos_ws;\n"
 "in vec3 normal_ws;\n"
+"in mat3 TBN;\n"
 "in vec2 uv;\n"
 "#endif\n";
 

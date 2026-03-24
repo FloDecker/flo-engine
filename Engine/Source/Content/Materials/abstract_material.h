@@ -29,5 +29,6 @@ protected:
 private:
     
     bool needs_to_be_compiled_ = true;
-    virtual bool build_material() const;
+    virtual bool build_material_pre_compilation() const;
+    virtual bool build_material_post_compilation() const;
 };

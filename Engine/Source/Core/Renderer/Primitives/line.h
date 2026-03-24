@@ -1,9 +1,5 @@
 ﻿#pragma once
-#include <GL/glew.h>
-
 #include "primitive.h"
-#include "../../CommonDataStructures/struct_vertex_array.h"
-
 
 class line : public primitive
 {
@@ -18,14 +14,14 @@ public:
 private:
 	vertex points_[2] = {
 		{
-			glm::vec3(0, 0, 0),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(0, 0, 0),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		},
 		{
-			glm::vec3(0, 0, 1),
-			glm::vec3(0, 0, 0),
-			glm::vec2(0, 0),
+			.position = glm::vec3(0, 0, 1),
+			.normal = glm::vec3(0, 0, 0),
+			.tex_coords = glm::vec2(0, 0),
 		}
 	};
 };

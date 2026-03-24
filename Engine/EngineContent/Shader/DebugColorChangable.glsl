@@ -7,5 +7,5 @@ void main_u() {
 
 uniform vec3 color;
 void main_u() {
-    gAlbedoSpec = vec4(color, 1.0);
+    gEmissive = color;
 }

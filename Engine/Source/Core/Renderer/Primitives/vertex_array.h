@@ -1,15 +1,6 @@
-//
-// Created by flode on 28/02/2023.
-//
-#ifndef ENGINE_VERTEXARRAY_H
-#define ENGINE_VERTEXARRAY_H
-
-
+#pragma once
 #include "primitive.h"
-#include "../Shader/abstract_shader_program.h"
-#include <glm.hpp>
 #include <vector>
-#include "../../CommonDataStructures/struct_vertex_array.h"
 
 
 class vertex_array : public primitive
@@ -32,4 +23,3 @@ public:
 	struct_vertex_array* get_vertex_array();
 	primitive_type get_primitive_type() override;
 };
-#endif //ENGINE_VERTEXARRAY_H
