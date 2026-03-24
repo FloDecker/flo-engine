@@ -102,6 +102,11 @@ void deferred_lit_material::set_uv_scale(glm::vec2 uv_scale)
     set_needs_to_be_recompiled();
 }
 
+void deferred_lit_material::set_uv_scale(float uv_scale)
+{
+    set_uv_scale({uv_scale,uv_scale});
+}
+
 
 void deferred_lit_material::create_shader_definition(const sampler_single_value_float_3* val,
                                                      std::string preprocessor_name) const
@@ -122,12 +127,12 @@ void deferred_lit_material::create_shader_definition(const sampler_single_value_
 {
     if (val->using_single_value)
     {
-        shader_->insert_preprocessor_definition(std::format("__ENGINE_{}_TEXTURE", preprocessor_name),
+        shader_->insert_preprocessor_definition(std::format("__ENGINE_{}_VALUE", preprocessor_name),
                                                 create_glsl_definition(val->single_value));
     }
     else
     {
-        shader_->insert_preprocessor_definition(std::format("__ENGINE_{}_VALUE", preprocessor_name), "");
+        shader_->insert_preprocessor_definition(std::format("__ENGINE_{}_TEXTURE", preprocessor_name), "");
     }
 }
 

@@ -199,11 +199,11 @@ int main()
 	//load textures 
 	auto textureBase = new texture_2d;
 	std::string pathTexture = "EngineContent/grass_base.png";
-	textureBase->loadFromDisk(&pathTexture);
+	textureBase->load_from_disk(pathTexture);
 
 	auto textureNormal = new texture_2d;
 	std::string pathTextureNormal = "EngineContent/grass_normal.png";
-	textureNormal->loadFromDisk(&pathTextureNormal);
+	textureNormal->load_from_disk(pathTextureNormal);
 
 
 	//load models 

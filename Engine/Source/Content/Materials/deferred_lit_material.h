@@ -48,6 +48,7 @@ public:
     
     
     void set_uv_scale(glm::vec2 uv_scale);
+    void set_uv_scale(float uv_scale);
 
 
 private:

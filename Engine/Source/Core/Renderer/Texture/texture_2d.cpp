@@ -12,6 +12,10 @@ void texture_2d::initialize_from_data(unsigned char* data)
 	{
 		std::cerr << "Texture2D width or height cannot be zero\n";
 	}
+	if (_channel_amount < 3 || _channel_amount > 4)
+	{
+		std::cerr << "texture needs 3 (RGB) or 4 (RGBA) channels \n";
+	}
 	glGenTextures(1, &texture_);
 	glBindTexture(GL_TEXTURE_2D, texture_);
 
@@ -19,8 +23,9 @@ void texture_2d::initialize_from_data(unsigned char* data)
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	
 
-	glTexImage2D(GL_TEXTURE_2D, 0,GL_RGBA8, width_, height_, 0,GL_RGBA,GL_UNSIGNED_BYTE, data);
+	glTexImage2D(GL_TEXTURE_2D, 0,GL_RGBA8, width_, height_, 0,(_channel_amount == 3) ? GL_RGB : GL_RGBA,GL_UNSIGNED_BYTE, data);
 	glGenerateMipmap(GL_TEXTURE_2D);
 	texture_type_ = IMAGE_TEXTURE;
 	initialized_ = true;
@@ -83,16 +88,17 @@ unsigned texture_2d::get_texture() const
 	return texture_;
 }
 
-void texture_2d::loadFromDisk(std::string* path)
+texture_2d* texture_2d::load_from_disk(const std::string& path)
 {
-	this->_path = path;
-	unsigned char* data = stbi_load(_path->c_str(), &width_, &height_, &_channleAmount, 0);
+	_path = path;
+	unsigned char* data = stbi_load(_path.c_str(), &width_, &height_, &_channel_amount, 0);
 	if (!data)
 	{
 		std::cerr << "couldn't load image " << _path << std::endl;
 	}
 	this->initialize_from_data(data);
 	stbi_image_free(data);
+	return this;
 }
 
 void texture_2d::resize(unsigned int width, unsigned int height)
