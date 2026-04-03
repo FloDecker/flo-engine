@@ -1,8 +1,8 @@
-[vertex]
+//[vertex]
 void main_u() {
 }
 
-[fragment]
+//[fragment]
 float SKY_SPHERE_SCALE = 512.0;
 vec3 COLOR_SKY_BOTTOM = vec3(0.2, 0.3, 0.4);
 vec3 COLOR_SKY_MIDDLE = vec3(0.5294, 0.8078, 0.9215);

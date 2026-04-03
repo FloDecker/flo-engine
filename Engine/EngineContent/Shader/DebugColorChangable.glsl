@@ -1,9 +1,9 @@
-[vertex]
+//[vertex]
 
 void main_u() {
 }
 
-[fragment]
+//[fragment]
 
 uniform vec3 color;
 void main_u() {

@@ -1,4 +1,4 @@
-[vertex]
+//[vertex]
 layout (location = 0) in vec2 aPos;
 layout (location = 1) in vec2 aUv;
 
@@ -10,7 +10,7 @@ void main()
     TexCoords = aUv;
 }
 
-[fragment]
+//[fragment]
 
 #define FLOAT_MAX 2000000.0
 #define MAX_LAYERS 9

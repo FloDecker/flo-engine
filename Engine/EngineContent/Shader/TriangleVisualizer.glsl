@@ -1,4 +1,4 @@
-[vertex]
+//[vertex]
 flat out vec3 random_color;
 
 
@@ -14,7 +14,7 @@ void main() {
     gl_Position = pMatrix * vertexCamSpace;
 }
 
-[fragment]
+//[fragment]
 flat in vec3 random_color;
 void main() {
     FragColor = vec4(random_color, 1.0);

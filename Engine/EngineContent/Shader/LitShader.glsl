@@ -1,9 +1,9 @@
-[vertex]
+//[vertex]
 
 void main_u() {
 }
 
-[fragment]
+//[fragment]
 
 #ifdef __ENGINE_ALBEDO_TEXTURE
 uniform sampler2D _ENGINE_ALBEDO_TEXTURE_SAMPLER;

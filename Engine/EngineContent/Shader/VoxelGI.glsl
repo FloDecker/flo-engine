@@ -1,4 +1,4 @@
-[vertex]
+//[vertex]
 out vec3 pos_ws;
 out vec3 normal_ws;
 out vec3 cam_pos_ws;
@@ -12,7 +12,7 @@ void main() {
     gl_Position = pMatrix * vertexCamSpace;
 }
 
-[fragment]
+//[fragment]
 in vec3 cam_pos_ws;
 
 in vec3 pos_ws;

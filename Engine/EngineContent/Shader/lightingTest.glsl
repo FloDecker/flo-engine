@@ -1,4 +1,4 @@
-[vertex]
+//[vertex]
 out vec3 cameraPosWs;
 out vec3 vertexPosWs;
 out vec3 normalWS;
@@ -13,7 +13,7 @@ void main() {
     gl_Position = pMatrix * vertexCamSpace;
 }
 
-[fragment]
+//[fragment]
 #define PI 3.14159265359
 in vec3 cameraPosWs;
 in vec3 vertexPosWs;

@@ -1,9 +1,9 @@
-[vertex]
+//[vertex]
 
 void main_u() {
 }
 
-[fragment]
+//[fragment]
 void main_u() {
     gAlbedoSpec = vec4(0,0,0,1);
     gEmissive = vec3(0,0,1);

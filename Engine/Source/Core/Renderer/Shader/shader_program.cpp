@@ -14,8 +14,8 @@
 
 
 class texture;
-auto vertexShaderTag = "[vertex]";
-auto fragmentShaderTag = "[fragment]";
+auto vertexShaderTag = "//[vertex]";
+auto fragmentShaderTag = "//[fragment]";
 
 void shader_program::createVertexShaderInstruction(std::string* strPointer) const
 {

@@ -1,4 +1,4 @@
-[vertex]
+//[vertex]
 out  vec3 posWS;
 flat out vec3 vertexColor;
 flat out vec3 normalWS;
@@ -13,7 +13,7 @@ void main() {
     vertexColor = vec3(rand(posWS.xy*200.0), rand(posWS.yz*200.+141.0), rand(posWS.xz*200+12.0));
 }
 
-[fragment]
+//[fragment]
 in vec3 posWS;
 flat in vec3 vertexColor;
 void main() {

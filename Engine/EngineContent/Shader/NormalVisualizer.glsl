@@ -1,4 +1,4 @@
-[vertex]
+//[vertex]
 
 flat out vec3 normal_ws;
 
@@ -8,7 +8,7 @@ void main() {
     gl_Position = pMatrix * vertexCamSpace;
 }
 
-[fragment]
+//[fragment]
 flat in vec3 normal_ws;
 
 void main() {
