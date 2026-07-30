@@ -40,7 +40,7 @@ void texture_2d::initialize_as_depth_map_render_target(const unsigned int width,
 	width_ = width;
 	height_ = height;
 
-	internalformat_ = GL_DEPTH_COMPONENT;
+	internalformat_ = GL_DEPTH_COMPONENT32;
 	format_ = GL_DEPTH_COMPONENT;
 	type_ = GL_FLOAT;
 	
@@ -50,8 +50,8 @@ void texture_2d::initialize_as_depth_map_render_target(const unsigned int width,
 	             width_, height_, 0, format_, type_, nullptr);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR_MIPMAP_LINEAR);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 	texture_type_ = FRAME_BUFFER_DEPTH;
 	initialized_ = true;
 }
@@ -127,6 +127,11 @@ void texture_2d::generate_mip_map() const
 {
 	glBindTexture(GL_TEXTURE_2D, texture_);
 	glGenerateMipmap(GL_TEXTURE_2D);
+}
+
+void texture_2d::bind() const
+{
+	glBindTexture(GL_TEXTURE_2D, texture_);
 }
 
 void texture_2d::get_pixel_value(unsigned int x, unsigned int y, void* pixel_out) const

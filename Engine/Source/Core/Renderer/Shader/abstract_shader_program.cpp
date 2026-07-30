@@ -3,7 +3,6 @@
 #include <iostream>
 #include <gtc/type_ptr.inl>
 
-//TODO: this can also be added before compilation
 void abstract_shader_program::addTexture(texture* texture, const GLchar* samplerName)
 {
 	use();

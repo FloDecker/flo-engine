@@ -444,7 +444,7 @@ void main()
     uint x = allocationMetadata[0].debug_int_32;
     vec3 bit_debug = debug_bits(x, TexCoords.xxx * 128.0);
     vec3 final_color = vec3(0.0);
-    LightPass = gamma_correction(LightPass);
+    //LightPass = gamma_correction(LightPass);
     FragColor = vec4(LightPass,  1.0);
     if (mode == 1) {
         FragColor= vec4(surfel_buffer.www,  1.0);

@@ -204,6 +204,23 @@ int main()
 	auto textureNormal = new texture_2d;
 	std::string pathTextureNormal = "EngineContent/grass_normal.png";
 	textureNormal->load_from_disk(pathTextureNormal);
+	
+	
+	//load pbr brick texture
+	
+	auto brick_diffuse = texture_2d().load_from_disk("EngineContent/BrickTexture/brick_wall_006_diff_2k.png");
+	auto brick_normal = texture_2d().load_from_disk("EngineContent/BrickTexture/brick_wall_006_nor_gl_2k.png");
+	auto brick_rough = texture_2d().load_from_disk("EngineContent/BrickTexture/brick_wall_006_rough_2k.png");
+	auto brick_ao = texture_2d().load_from_disk("EngineContent/BrickTexture/brick_wall_006_ao_2k.png");
+	
+	auto brick_material = deferred_lit_material();
+	brick_material.set_color(brick_diffuse);
+	brick_material.set_normal(brick_normal);
+	brick_material.set_roughness(brick_rough);
+	brick_material.set_ao(brick_ao);
+	brick_material.set_uv_scale(40);
+	brick_material.compile_shader();
+	
 
 
 	//load models 
@@ -258,15 +275,6 @@ int main()
 	emissive_shader->loadFromFile("EngineContent/Shader/BasicEmissive.glsl");
 	emissive_shader->compile_shader();
 	
-	
-	//load texture
-	auto m_test = deferred_lit_material();
-	m_test.set_color(textureBase);
-	m_test.set_normal(textureNormal);
-	m_test.set_uv_scale(glm::vec2(40,40));
-	m_test.set_ao(0);
-	m_test.compile_shader();
-	
 
 	/////ADD SCENE GEOMETRY:
 	
@@ -290,7 +298,7 @@ int main()
 
 	auto object_plane = new mesh_3d(current_scene->get_root(), plane);
 	object_plane->name = "plane_light";
-	object_plane->set_material(m_test.shader());
+	object_plane->set_material(brick_material.shader());
 	object_plane->set_position_global(0, 3, 0);
 	object_plane->set_rotation_local_degrees(-90, 0, 0);
 	object_plane->set_scale(255, 255, 1);
@@ -359,7 +367,7 @@ int main()
 	
 	//create framebuffer for camera
 	auto camera_render_target_texture = texture_2d();
-	camera_render_target_texture.initialize_as_frame_buffer(windowSize.x,windowSize.y,GL_RGBA16F, GL_RGBA, GL_FLOAT,GL_LINEAR);
+	camera_render_target_texture.initialize_as_frame_buffer(windowSize.x,windowSize.y,GL_RGB16F, GL_RGB, GL_FLOAT,GL_LINEAR);
 	
 	auto camera_render_target = framebuffer_object();
 	camera_render_target.attach_texture_as_color_buffer(&camera_render_target_texture,0);

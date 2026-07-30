@@ -39,10 +39,11 @@ void direct_light::draw_object_specific_ui()
 {
 	light::draw_object_specific_ui();
 	bool c = false;
-	c|= ImGui::DragFloat("Size", &size_);
+	c|= ImGui::DragFloat("Area covered by lightmapping", &size_);
 	c|= ImGui::DragFloat("Light to camera distance", &light_height_);
 	c|= ImGui::DragFloat("near plane", &near_plane_);
 	c|= ImGui::DragFloat("far plane", &far_plane_);
+	c|= ImGui::DragFloat("sun diameter expressed in degrees", &sun_diameter_);
 
 	if (c)
 	{
@@ -78,7 +79,7 @@ void direct_light::on_light_changed()
 		.light_direction = get_forward_vector(),
 		.light_intensity = intensity,
 		.light_color = color,
-		.light_angle = angle,
+		.light_angle = glm::radians(sun_diameter_),
 		.direct_light_light_space_matrix = light_matrix_,
 	};
 	direct_light_ubo_.update_uniform_buffer(&l);

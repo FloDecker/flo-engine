@@ -23,9 +23,13 @@ default_deferred_render_pipeline::default_deferred_render_pipeline(scene* scene)
 	auto framebuffer_texture_normal = new texture_2d();
 	framebuffer_texture_normal->initialize_as_frame_buffer(default_render_target_dimensions_.x, default_render_target_dimensions_.y, GL_RGB16F, GL_RGB, GL_FLOAT,GL_LINEAR);
 
+	//surface normal
+	auto framebuffer_texture_surface_normal = new texture_2d();
+	framebuffer_texture_surface_normal->initialize_as_frame_buffer(default_render_target_dimensions_.x, default_render_target_dimensions_.y, GL_RGB16F, GL_RGB, GL_FLOAT,GL_LINEAR);
+
 	//pos
 	auto framebuffer_texture_ws = new texture_2d();
-	framebuffer_texture_ws->initialize_as_frame_buffer(default_render_target_dimensions_.x, default_render_target_dimensions_.y, GL_RGB16F, GL_RGB, GL_FLOAT,GL_LINEAR);
+	framebuffer_texture_ws->initialize_as_frame_buffer(default_render_target_dimensions_.x, default_render_target_dimensions_.y, GL_RGB32F, GL_RGB, GL_FLOAT,GL_LINEAR);
 
 	//emissive
 	auto framebuffer_texture_emissive = new texture_2d();
@@ -46,6 +50,7 @@ default_deferred_render_pipeline::default_deferred_render_pipeline(scene* scene)
 	g_buffer_.attach_texture_as_color_buffer(framebuffer_render_flags, 3);
 	g_buffer_.attach_texture_as_color_buffer(framebuffer_texture_roughness_metallic_ao, 4);
 	g_buffer_.attach_texture_as_color_buffer(framebuffer_texture_emissive, 5);
+	g_buffer_.attach_texture_as_color_buffer(framebuffer_texture_surface_normal, 6);
 	g_buffer_.attach_texture_as_depth_buffer(framebuffer_texture_depth);
 	
 	
@@ -84,6 +89,7 @@ default_deferred_render_pipeline::default_deferred_render_pipeline(scene* scene)
 	light_pass_shader_->compile_shader();
 	light_pass_shader_->addTexture(framebuffer_texture_ws, "gPos");
 	light_pass_shader_->addTexture(framebuffer_texture_normal, "gNormal");
+	light_pass_shader_->addTexture(framebuffer_texture_surface_normal, "gSurfaceNormal");
 	light_pass_shader_->addTexture(framebuffer_texture_albedo, "gAlbedo");
 	light_pass_shader_->addTexture(framebuffer_texture_emissive, "gEmissive");
 	light_pass_shader_->addTexture(framebuffer_texture_depth, "dpeth_framebuffer");
@@ -99,6 +105,10 @@ default_deferred_render_pipeline::default_deferred_render_pipeline(scene* scene)
 
 void default_deferred_render_pipeline::render(camera* camera)
 {
+	
+	//TODO: find a better way to update shaders -> testing only
+	light_pass_shader_->recompile_if_changed();
+	post_processing_pass_shader_->recompile_if_changed();
 	
 	auto render_context = render_context::render_context();
 	render_context.camera = camera;
