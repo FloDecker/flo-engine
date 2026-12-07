@@ -29,6 +29,7 @@
 #include "Source/Core/GUI/object_info_gui.h"
 #include "Source/Core/GUI/scene_tree_gui.h"
 #include "Source/Core/PhysicsEngine/physics_engine.h"
+#include "Source/Core/Renderer/ssbo.h"
 #include "Source/Core/Renderer/Primitives/quad_fill_screen.h"
 #include "Source/Core/Renderer/RenderPipeline/default_deferred_render_pipeline.h"
 #include "Source/Core/Renderer/Shader/compute_shader.h"
@@ -39,6 +40,7 @@
 #include "Source/Core/Scene/Lighting/SkyBox/sky_box_simple_sky_sphere.h"
 #include "Source/Core/Scene/Modifiers/Implementations/Colliders/box_collider.h"
 #include "Source/Core/Scene/Primitive3D/plane_3d.h"
+#include "Source/Core/Scene/SceneTools/ShGi.h"
 #define WINDOW_HEIGHT (1080/2)
 #define WINDOW_WIDTH (1920/2)
 
@@ -275,6 +277,10 @@ int main()
 	emissive_shader->loadFromFile("EngineContent/Shader/BasicEmissive.glsl");
 	emissive_shader->compile_shader();
 	
+	auto* sh_test = new shader_program();
+	sh_test->loadFromFile("EngineContent/Shader/TestSphericalHarmonics.glsl");
+	sh_test->compile_shader();
+	
 
 	/////ADD SCENE GEOMETRY:
 	
@@ -346,10 +352,13 @@ int main()
 	
 	auto object_sphere = new mesh_3d(current_scene->get_root(), sphere);
 	object_sphere->name = "sphere";
-	object_sphere->set_material(grey_shader);
+	object_sphere->set_material(sh_test);
 	object_sphere->set_position_global(0,0,0);
 	object_sphere->set_rotation_local(0,0,0);
-
+	
+	//TEST:
+	auto spherical_harmonics = new sh_gi(current_scene);
+	
 
 	//WIDNOWS
 	//INTI GUI MANAGER
@@ -408,7 +417,7 @@ int main()
 			//draw engine UI
 			guiManager->tickGUI();
 		}
-		
+		sh_test->recompile_if_changed();
 		//PHYSICS
 		//if handler is attached to rigid body
 		//-> calculate velocity from dragging the object

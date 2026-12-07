@@ -667,6 +667,7 @@
     <ClCompile Include="Source\Core\Scene\scene.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="Source\Core\Scene\SceneTools\ShGi.cpp" />
     <ClCompile Include="Source\Core\Scene\SceneTools\SurfelManagerOctree.cpp">
       <RuntimeLibrary>MultiThreadedDebugDll</RuntimeLibrary>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -878,6 +879,7 @@
     <ClInclude Include="Source\Core\Scene\Primitive3D\plane_3d.h" />
     <ClInclude Include="Source\Core\Scene\ray_cast.h" />
     <ClInclude Include="Source\Core\Scene\scene.h" />
+    <ClInclude Include="Source\Core\Scene\SceneTools\ShGi.h" />
     <ClInclude Include="Source\Core\Scene\SceneTools\SurfelManagerOctree.h" />
     <ClInclude Include="Source\Core\Scene\SceneTools\VoxelizerTools\AbstractVoxelizer.h" />
     <ClInclude Include="Source\Core\Scene\SceneTools\VoxelizerTools\Voxelizer.h" />
@@ -938,6 +940,7 @@
     <Content Include="EngineContent\closedSpaceTest.fbx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="EngineContent\ComputeShader\CubeMapToSH.glsl" />
     <Content Include="EngineContent\ComputeShader\LowestPosFinder.glsl">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -1047,6 +1050,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="EngineContent\Shader\test2.glsl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="EngineContent\Shader\TestSphericalHarmonics.glsl">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="EngineContent\Shader\testVisualizeDepthMap.glsl">

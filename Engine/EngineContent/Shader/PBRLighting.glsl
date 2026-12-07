@@ -41,7 +41,9 @@ uniform vec3 cameraPosWs;
 
 #define PI 3.14159265359
 
-float bias = 0.01;
+#define AO_METHOD_SKYBOX
+
+float bias = 0.001;
 
 float random(vec2 st, float seed) {
     return clamp(fract(sin(dot(st.xy,
@@ -65,14 +67,18 @@ float kernel[9] = float[](
 1.0 / 16, 2.0 / 16, 1.0 / 16
 );
 
-vec3 get_ao_color() {
+#ifdef AO_METHOD_SKYBOX
+
+vec3 get_ao_color(vec3 world_pos, vec3 world_normal) {
+    return vec3(50.0 / 255.0, 156.0 / 255.0, 250.0 / 255.0) * 0.2f;
+}
+#else
+//default AO color
+vec3 get_ao_color(vec3 world_pos, vec3 world_normal) {
     return vec3(80.0 / 255.0, 156.0 / 255.0, 250.0 / 255.0) * 0.3f;
 }
+#endif
 
-float in_light_map_shadow() {
-    return 0;
-
-}
 
 //lightmapping
 
@@ -164,7 +170,7 @@ float in_light_map_shadow(vec3 vertexPosWs) {
 
 
 float random_shadow_samples(vec3 vertexPosWs, vec3 normalWs, float radius) {
-    const int amount = 4;
+    const int amount = 16;
 
     vec3 tangent = get_random_tangent(normalWs);
     vec3 bitangent = cross(normalWs, tangent);
@@ -184,6 +190,7 @@ float random_shadow_samples(vec3 vertexPosWs, vec3 normalWs, float radius) {
 }
 
 float get_shadow(vec3 vertexPosWs, vec3 normalWs) {
+    //return in_light_map_shadow(vertexPosWs);
     return random_shadow_samples(vertexPosWs,normalWs, 0.4);
 }
 
@@ -266,7 +273,7 @@ vec3 calculate_pbr_lighting(vec3 WorldPos, vec3 Normal, vec3 albedo, float rough
     Lo += max(kD * albedo / PI + specular, 0.0) * radiance * NdotL;
 
 
-    vec3 ambient = vec3(0.1) * ao * albedo;
+    vec3 ambient = get_ao_color(WorldPos, Normal) * ao * albedo;
     vec3 color = ambient + Lo + emissive;
     return vec3(color);
 }

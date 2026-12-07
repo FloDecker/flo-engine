@@ -17,46 +17,46 @@ class texture;
 auto vertexShaderTag = "//[vertex]";
 auto fragmentShaderTag = "//[fragment]";
 
-void shader_program::createVertexShaderInstruction(std::string* strPointer) const
+void shader_program::createVertexShaderInstruction(std::string* str_pointer) const
 {
-	strPointer->append(VERSION_430);
-	strPointer->append("\n");
+	str_pointer->append(VERSION_430);
+	str_pointer->append("\n");
 
 	if (flag_include_default_header_)
 	{
-		strPointer->append(VERTEX_SHADER_HEADER_BASE);
-		strPointer->append("\n");
+		str_pointer->append(VERTEX_SHADER_HEADER_BASE);
+		str_pointer->append("\n");
 	}
-	strPointer->append(this->vertexShader_);
+	str_pointer->append(this->vertexShader_);
 	
 	if (flag_include_default_header_)
 	{
-		strPointer->append(VERTEX_SHADER_FOOTER_BASE);
-		strPointer->append("\n");
+		str_pointer->append(VERTEX_SHADER_FOOTER_BASE);
+		str_pointer->append("\n");
 	}
 	
 }
 
-void shader_program::createFragmentShaderInstruction(std::string* strPointer) const
+void shader_program::createFragmentShaderInstruction(std::string* str_pointer) const
 {
-	strPointer->append(VERSION_430);
-	strPointer->append("\n");
+	str_pointer->append(VERSION_430);
+	str_pointer->append("\n");
 
 	
 	if (flag_include_default_header_)
 	{
-		strPointer->append(FRAGMENT_SHADER_HEADER_DEFINE_DEFAULT_VERTEX_SHADER);
-		strPointer->append("\n");
+		str_pointer->append(FRAGMENT_SHADER_HEADER_DEFINE_DEFAULT_VERTEX_SHADER);
+		str_pointer->append("\n");
 	}
 	
 	if (render_method == DEFERRED)
 	{
-		strPointer->append(FRAGMENT_SHADER_HEADER_DEFERRED_PASS);
-		strPointer->append("\n");
+		str_pointer->append(FRAGMENT_SHADER_HEADER_DEFERRED_PASS);
+		str_pointer->append("\n");
 	} else if (render_method == FORWARD)
 	{
-		strPointer->append(FRAGMENT_SHADER_HEADER_FORWARD);
-		strPointer->append("\n");
+		str_pointer->append(FRAGMENT_SHADER_HEADER_FORWARD);
+		str_pointer->append("\n");
 	}
 
 
@@ -64,39 +64,39 @@ void shader_program::createFragmentShaderInstruction(std::string* strPointer) co
 	
 	if (flag_include_dynamic_directional_light_)
 	{
-		strPointer->append(FRAGMENT_SHADER_HEADER_DIRECT_LIGHT);
-		strPointer->append("\n");
+		str_pointer->append(FRAGMENT_SHADER_HEADER_DIRECT_LIGHT);
+		str_pointer->append("\n");
 	}
 
 	if (flag_include_dynamic_ambient_light_)
 	{
-		strPointer->append(FRAGMENT_SHADER_HEADER_AMBIENT_LIGHT);
-		strPointer->append("\n");
+		str_pointer->append(FRAGMENT_SHADER_HEADER_AMBIENT_LIGHT);
+		str_pointer->append("\n");
 	}
 	
 	//insert user defined preprocessor definitions
 	for (auto const& [definition, val] : preprocessor_definitions())
 	{
-		strPointer->append("#define");
-		strPointer->append(" ");
-		strPointer->append(definition);
-		strPointer->append(" ");
-		strPointer->append(val);
-		strPointer->append("\n");
+		str_pointer->append("#define");
+		str_pointer->append(" ");
+		str_pointer->append(definition);
+		str_pointer->append(" ");
+		str_pointer->append(val);
+		str_pointer->append("\n");
 	}
 
 	//user programs 
-	strPointer->append(this->fragmentShader_);
+	str_pointer->append(this->fragmentShader_);
 
 	//add footer 
 	if (render_method == DEFERRED)
 	{
-		strPointer->append(FRAGMENT_SHADER_FOOTHER_DEFERRED_PASS);
-		strPointer->append("\n");
+		str_pointer->append(FRAGMENT_SHADER_FOOTHER_DEFERRED_PASS);
+		str_pointer->append("\n");
 	} else if (render_method == FORWARD)
 	{
-		strPointer->append(FRAGMENT_SHADER_FOOTER_FORWARD);
-		strPointer->append("\n");
+		str_pointer->append(FRAGMENT_SHADER_FOOTER_FORWARD);
+		str_pointer->append("\n");
 	}
 }
 

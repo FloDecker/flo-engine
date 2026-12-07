@@ -27,11 +27,8 @@ class shader_program: public abstract_shader_program
 	unsigned int vertexShaderID_;
 	unsigned int fragmentShaderID_;
 	
-	void createVertexShaderInstruction(std::string* strPointer) const;
-	void createFragmentShaderInstruction(std::string* strPointer) const;
-
-
-	
+	void createVertexShaderInstruction(std::string* str_pointer) const;
+	void createFragmentShaderInstruction(std::string* str_pointer) const;
 	//todo: may rework this
 	//flags
 	bool flag_include_default_header_ = true;

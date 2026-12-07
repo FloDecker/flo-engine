@@ -113,6 +113,7 @@ void default_deferred_render_pipeline::render(camera* camera)
 	auto render_context = render_context::render_context();
 	render_context.camera = camera;
 	render_context.light = scene_->get_scene_direct_light();
+	render_context.default_shader = scene_->get_global_context()->default_shader;
 	
 	
 	// DEPTH ONLY DIRECT LIGHT PASS :

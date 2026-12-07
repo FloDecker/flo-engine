@@ -45,6 +45,7 @@ void abstract_shader_program::initTextureUnits()
 }
 
 
+//TODO: deprecate
 void abstract_shader_program::addVoxelField(texture_3d* texture, const GLchar* samplerName)
 {
 	addTexture(texture, samplerName);

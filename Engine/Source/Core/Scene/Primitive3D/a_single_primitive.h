@@ -3,6 +3,8 @@
 #include "../object_3d.h"
 #include "../../Renderer/primitive_instance.h"
 
+//This is the scene association of a single primitive object
+
 class a_single_primitive : public object_3d, public i_set_material
 {
 public:
