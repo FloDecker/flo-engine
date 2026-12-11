@@ -1,21 +1,15 @@
 ﻿#include "texture_2d.h"
+
+#include <format>
 #include <GL/glew.h>
 #include <stb_image.h>
 
-void texture_2d::initialize_from_data(unsigned char* data)
+#include "../../Editor/global_context.h"
+
+void texture_2d::initialize_from_data(const unsigned char* data)
 {
-	if (initialized_)
-	{
-		std::cerr << "Texture2D already initialized\n";
-	}
-	if (width_ == 0 || height_ == 0)
-	{
-		std::cerr << "Texture2D width or height cannot be zero\n";
-	}
-	if (_channel_amount < 3 || _channel_amount > 4)
-	{
-		std::cerr << "texture needs 3 (RGB) or 4 (RGBA) channels \n";
-	}
+	if (!are_texture_values_valid()) return;
+	
 	glGenTextures(1, &texture_);
 	glBindTexture(GL_TEXTURE_2D, texture_);
 
@@ -23,12 +17,53 @@ void texture_2d::initialize_from_data(unsigned char* data)
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-	
 
-	glTexImage2D(GL_TEXTURE_2D, 0,GL_RGBA8, width_, height_, 0,(_channel_amount == 3) ? GL_RGB : GL_RGBA,GL_UNSIGNED_BYTE, data);
+
+	glTexImage2D(GL_TEXTURE_2D, 0,GL_RGBA8, width_, height_, 0, (channel_amount_ == 3) ? GL_RGB : GL_RGBA,
+	             GL_UNSIGNED_BYTE, data);
 	glGenerateMipmap(GL_TEXTURE_2D);
 	texture_type_ = IMAGE_TEXTURE;
 	initialized_ = true;
+}
+
+void texture_2d::initialize_from_data(const float* data)
+{
+	if (!are_texture_values_valid()) return;
+	
+	glGenTextures(1, &texture_);
+	glBindTexture(GL_TEXTURE_2D, texture_);
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+
+	glTexImage2D(GL_TEXTURE_2D, 0,GL_RGBA8, width_, height_, 0, (channel_amount_ == 3) ? GL_RGB : GL_RGBA,
+	             GL_FLOAT, data);
+	glGenerateMipmap(GL_TEXTURE_2D);
+	texture_type_ = IMAGE_TEXTURE_HDR;
+	initialized_ = true;
+}
+
+bool texture_2d::are_texture_values_valid() const
+{
+	if (initialized_)
+	{
+		std::cerr << "Texture2D already initialized\n";
+		return false;
+	}
+	if (width_ == 0 || height_ == 0)
+	{
+		std::cerr << "Texture2D width or height cannot be zero\n";
+		return false;
+	}
+	if (channel_amount_ < 3 || channel_amount_ > 4)
+	{
+		std::cerr << "texture needs 3 (RGB) or 4 (RGBA) channels \n";
+		return false;
+	}
+	return true;
 }
 
 void texture_2d::initialize_as_depth_map_render_target(const unsigned int width, const unsigned int height)
@@ -91,13 +126,27 @@ unsigned texture_2d::get_texture() const
 texture_2d* texture_2d::load_from_disk(const std::string& path)
 {
 	_path = path;
-	unsigned char* data = stbi_load(_path.c_str(), &width_, &height_, &_channel_amount, 0);
-	if (!data)
+	if (_path.ends_with(".hdr"))
 	{
-		std::cerr << "couldn't load image " << _path << std::endl;
+		std::printf("image %s loaded as an HDR image", _path.c_str());
+		float* data = stbi_loadf(_path.c_str(), &width_, &height_, &channel_amount_, 0);
+		if (!data)
+		{
+			std::cerr << "couldn't load image " << _path << '\n';
+		}
+		this->initialize_from_data(data);
+		stbi_image_free(data);
 	}
-	this->initialize_from_data(data);
-	stbi_image_free(data);
+	else
+	{
+		unsigned char* data = stbi_load(_path.c_str(), &width_, &height_, &channel_amount_, 0);
+		if (!data)
+		{
+			std::cerr << "couldn't load image " << _path << std::endl;
+		}
+		this->initialize_from_data(data);
+		stbi_image_free(data);
+	}
 	return this;
 }
 

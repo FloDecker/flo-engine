@@ -7,6 +7,7 @@
 enum texture_type
 {
 	IMAGE_TEXTURE,
+	IMAGE_TEXTURE_HDR,
 	FRAME_BUFFER_COLOR,
 	FRAME_BUFFER_DEPTH,
 };
@@ -14,12 +15,15 @@ enum texture_type
 class texture_2d : public texture
 {
 	std::string _path;
-	void initialize_from_data(unsigned char* data);
+	void initialize_from_data(const unsigned char* data);
+	void initialize_from_data(const float* data);
+	
+	bool are_texture_values_valid() const;
 
-	//dimentions
+	//dimensions
 	int width_ = 0;
 	int height_ = 0;
-	int _channel_amount = 0;
+	int channel_amount_ = 0;
 	
 	texture_type texture_type_;
 

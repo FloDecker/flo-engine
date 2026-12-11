@@ -37,6 +37,7 @@
 #include "Source/Core/Scene/DebugPrimitives/line_3d.h"
 #include "Source/External/eventpp/include/eventpp/callbacklist.h"
 #include "Source/Core/Scene/Lighting/SkyBox/sky_box_atmospheric_scattering.h"
+#include "Source/Core/Scene/Lighting/SkyBox/sky_box_hdr.h"
 #include "Source/Core/Scene/Lighting/SkyBox/sky_box_simple_sky_sphere.h"
 #include "Source/Core/Scene/Modifiers/Implementations/Colliders/box_collider.h"
 #include "Source/Core/Scene/Primitive3D/plane_3d.h"
@@ -207,6 +208,11 @@ int main()
 	std::string pathTextureNormal = "EngineContent/grass_normal.png";
 	textureNormal->load_from_disk(pathTextureNormal);
 	
+	//load HDR texture
+	
+	auto textureHDR = new texture_2d;
+	std::string pathTextureHDR = "EngineContent/sundowner_overlook_4k.hdr";
+	textureHDR->load_from_disk(pathTextureHDR);
 	
 	//load pbr brick texture
 	
@@ -284,7 +290,8 @@ int main()
 
 	/////ADD SCENE GEOMETRY:
 	
-	auto sky_sphere = new sky_box_simple_sky_sphere(current_scene->get_root());
+	auto sky_sphere = new sky_box_hdr(current_scene->get_root(),textureHDR);
+	//auto sky_sphere = new sky_box_simple_sky_sphere(current_scene->get_root());
 	//auto sky_sphere = new sky_box_atmospheric_scattering(current_scene->get_root());
 	
 	//TODO: this call should be automatically called when changing the scene
@@ -358,6 +365,7 @@ int main()
 	
 	//TEST:
 	auto spherical_harmonics = new sh_gi(current_scene);
+	spherical_harmonics->load_cube_map_into_buffer(textureHDR,0);
 	
 
 	//WIDNOWS
@@ -418,6 +426,7 @@ int main()
 			guiManager->tickGUI();
 		}
 		sh_test->recompile_if_changed();
+		spherical_harmonics->update_shaders();
 		//PHYSICS
 		//if handler is attached to rigid body
 		//-> calculate velocity from dragging the object

@@ -20,3 +20,9 @@ void sh_gi::load_cube_map_into_buffer(texture_2d* texture, const unsigned int po
     transform_texture_to_sh_->addTexture(texture, "cubemap");
     transform_texture_to_sh_->setUniformInt("insert_pos", static_cast<int>(position));
 }
+
+void sh_gi::update_shaders() const
+{
+    transform_texture_to_sh_->recompile_if_changed();
+    transform_texture_to_sh_->dispatch();
+}

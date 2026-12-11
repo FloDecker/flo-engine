@@ -547,6 +547,7 @@
     <ClCompile Include="Source\Core\Scene\Lighting\SkyBox\sky_box_atmospheric_scattering.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="Source\Core\Scene\Lighting\SkyBox\sky_box_hdr.cpp" />
     <ClCompile Include="Source\Core\Scene\Lighting\SkyBox\sky_box_simple_sky_sphere.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NDEBUG</PreprocessorDefinitions>
     </ClCompile>
@@ -864,6 +865,7 @@
     <ClInclude Include="Source\Core\Scene\Lighting\point_light.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\SkyBox\sky_box.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\SkyBox\sky_box_atmospheric_scattering.h" />
+    <ClInclude Include="Source\Core\Scene\Lighting\SkyBox\sky_box_hdr.h" />
     <ClInclude Include="Source\Core\Scene\Lighting\SkyBox\sky_box_simple_sky_sphere.h" />
     <ClInclude Include="Source\Core\Scene\Modifiers\Implementations\Colliders\box_collider.h" />
     <ClInclude Include="Source\Core\Scene\Modifiers\Implementations\Colliders\collider_modifier.h" />
@@ -1043,6 +1045,9 @@
     <Content Include="EngineContent\Shader\SkySphere.glsl">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="EngineContent\Shader\SkySphereHDR.glsl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="EngineContent\Shader\SurfelPass.glsl">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -1085,6 +1090,7 @@
     <Content Include="EngineContent\Substance_graph_output.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="EngineContent\sundowner_overlook_4k.hdr" />
     <Content Include="EngineContent\temple.fbx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

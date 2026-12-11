@@ -333,6 +333,10 @@ float random (vec2 st, float seed) {
     seed);
 }
 
+layout(std430, binding = 10) readonly buffer SHBuffer {
+    float test_sh[];
+};
+
 vec3 float_to_heat_map (float f) {
     //return mix(
     //    vec3(235.0 / 255.0 ,64.0 / 255.0 , 52.0/ 255.0) ,
@@ -530,6 +534,8 @@ void main()
     //FragColor = debug_data.gggg/1000.0f;
     //FragColor = vec4(float_to_heat_map(1.0-debug_data.g/500.0),1.0);
     #endif 
+
+    FragColor = vec4(test_sh[0].x);
     return;
     if(TexCoords.y < 0.1f) {
         FragColor = vec4(bit_debug, 1.0);
